@@ -1,0 +1,5 @@
+NAME                                            READY   STATUS    RESTARTS   AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+etcd-k8s-lab-control-plane                      1/1     Running   0          13m   172.19.0.2   k8s-lab-control-plane   <none>           <none>
+kube-apiserver-k8s-lab-control-plane            1/1     Running   0          13m   172.19.0.2   k8s-lab-control-plane   <none>           <none>
+kube-controller-manager-k8s-lab-control-plane   1/1     Running   0          13m   172.19.0.2   k8s-lab-control-plane   <none>           <none>
+kube-scheduler-k8s-lab-control-plane            1/1     Running   0          13m   172.19.0.2   k8s-lab-control-plane   <none>           <none>

@@ -1,0 +1,3 @@
+The Deployment "vote" is invalid: 
+* spec.template.metadata.labels: Invalid value: {"app":"vote"}: `selector` does not match template `labels`
+* spec.selector: Invalid value: {"matchLabels":{"app.kubernetes.io/name":"vote"}}: field is immutable

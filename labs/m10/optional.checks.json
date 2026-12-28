@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "demo-pods-are-gone",
+      "describe": "The demonstration Pods of the optional sections are removed",
+      "run": "kubectl --context kind-k8s-lab get pod order-sidecar order-regular adapter-demo -n instavote --ignore-not-found -o name | wc -l",
+      "assert": {
+        "matches": "^ *0$"
+      },
+      "hint": "Delete them: kubectl delete pod order-sidecar order-regular adapter-demo -n instavote"
+    },
+    {
+      "id": "worker-still-waits-for-db",
+      "describe": "The Pod worker is the finished one: its init container waits for db and the Pod is Ready",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.spec.initContainers[?(@.name==\"wait-for-db\")].args[0]} {.status.conditions[?(@.type==\"Ready\")].status}' | tr '\\n' ' '",
+      "assert": {
+        "matches": "nc -z -w 2 db 5432.*True *$"
+      },
+      "hint": "Replace the Pod with the finished file: kubectl replace --force -f labs/m10/solution/pod-worker.yaml"
+    },
+    {
+      "id": "native-sidecar-stops-after-main",
+      "describe": "In a Pod with a native sidecar, the sidecar receives the stop signal after the main container has exited",
+      "run": "bash labs/m10/check.sh sidecar-stop-order",
+      "assert": {
+        "contains": "after"
+      },
+      "hint": "Apply labs/m10/optional/pod-order-sidecar.yaml, delete the Pod with --wait=false and follow its logs with --all-containers --prefix"
+    },
+    {
+      "id": "regular-containers-stop-together",
+      "describe": "In a Pod with two regular containers, both receive the stop signal at the same time",
+      "run": "bash labs/m10/check.sh regular-stop-order",
+      "assert": {
+        "contains": "together"
+      },
+      "hint": "Apply labs/m10/optional/pod-order-regular.yaml, delete the Pod with --wait=false and follow its logs with --all-containers --prefix"
+    },
+    {
+      "id": "adapter-prints-plain-text",
+      "describe": "The adapter sidecar prints each JSON log line as plain text",
+      "run": "bash labs/m10/check.sh adapter-output",
+      "assert": {
+        "contains": "plain"
+      },
+      "hint": "Apply labs/m10/optional/pod-adapter-demo.yaml and read kubectl logs adapter-demo -c log-adapter -n instavote"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "database-is-running",
+      "describe": "The Deployment db in instavote has one ready pod and the Service db has an address",
+      "run": "kubectl --context kind-k8s-lab get deployment db -n instavote -o jsonpath='{.status.readyReplicas}'; kubectl --context kind-k8s-lab get endpointslices -n instavote -l kubernetes.io/service-name=db -o jsonpath='{.items[*].endpoints[*].addresses[0]}' | wc -w",
+      "assert": {
+        "matches": "^1 *1$"
+      },
+      "hint": "Apply the database: kubectl apply -f labs/m10/supplied/db.yaml"
+    },
+    {
+      "id": "init-container-waits-for-db",
+      "describe": "The Pod worker has an init container named wait-for-db that finished with exit code 0",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.status.initContainerStatuses[?(@.name==\"wait-for-db\")].state.terminated.exitCode}'",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "TODO 1 of the Pod file adds the init container; replace the Pod with kubectl replace --force -f labs/m10/starter/pod-worker.yaml"
+    },
+    {
+      "id": "log-shipper-is-a-native-sidecar",
+      "describe": "log-shipper is an init container with restartPolicy Always and it is running",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.spec.initContainers[?(@.name==\"log-shipper\")].restartPolicy}{\" \"}{.status.initContainerStatuses[?(@.name==\"log-shipper\")].state.running.startedAt}'",
+      "assert": {
+        "matches": "^Always 20[0-9-]+T"
+      },
+      "hint": "TODO 2 of the Pod file: move log-viewer under initContainers, name it log-shipper and add restartPolicy: Always"
+    },
+    {
+      "id": "start-order-is-sidecar-then-wait-then-worker",
+      "describe": "The sidecar started first, the wait finished, and only then the worker container started",
+      "run": "bash labs/m10/check.sh start-order",
+      "assert": {
+        "contains": "ordered"
+      },
+      "hint": "Read the times: kubectl get pod worker -n instavote -o json"
+    },
+    {
+      "id": "pod-is-ready-with-two-containers",
+      "describe": "The Pod worker is Ready and reports two ready containers (the sidecar and the worker)",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].status} {range .status.initContainerStatuses[*]}{.ready}{end}{range .status.containerStatuses[*]}{.ready}{end}'",
+      "assert": {
+        "matches": "^True truetruetrue$"
+      },
+      "hint": "Wait for the Pod: kubectl wait --for=condition=Ready pod/worker -n instavote"
+    },
+    {
+      "id": "file-and-cluster-agree",
+      "describe": "kubectl diff finds no difference between the finished Pod file and the cluster",
+      "run": "kubectl --context kind-k8s-lab diff -f labs/m10/solution/pod-worker.yaml",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Run kubectl diff -f labs/m10/solution/pod-worker.yaml and read the + and - lines"
+    },
+    {
+      "id": "sidecar-ships-the-worker-log",
+      "describe": "The sidecar prints the worker's log: the worker connected to the database",
+      "run": "bash labs/m10/check.sh worker-log",
+      "assert": {
+        "contains": "connected"
+      },
+      "hint": "The worker could not reach the database; read kubectl exec worker -c worker -n instavote -- cat /shared/worker.log"
+    },
+    {
+      "id": "vote-travels-queue-worker-database",
+      "describe": "A vote pushed to the queue reaches the database through the worker",
+      "run": "bash labs/m10/check.sh vote-chain",
+      "assert": {
+        "contains": "stored"
+      },
+      "hint": "Read the worker log through the sidecar: kubectl logs worker -c log-shipper -n instavote"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+kind-k8s-lab
+NAME                    STATUS   ROLES           AGE   VERSION
+k8s-lab-control-plane   Ready    control-plane   42m   v1.38.0
+k8s-lab-worker          Ready    <none>          41m   v1.38.0
+k8s-lab-worker2         Ready    <none>          41m   v1.38.0
+k8s-lab-worker3         Ready    <none>          41m   v1.38.0

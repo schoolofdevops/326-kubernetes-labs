@@ -1,0 +1,4 @@
+IMAGE                                ID             DISK USAGE   CONTENT SIZE   EXTRA
+localhost:5001/instavote/result:v1   4c4f18fa2ed4        363MB         83.2MB        
+localhost:5001/instavote/vote:v1     cf0a00327b03        216MB         46.4MB        
+localhost:5001/instavote/worker:v1   970e5f97d146         37MB           12MB        

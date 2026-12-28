@@ -1,0 +1,7 @@
+deployment.apps/vote-cli created
+deployment.apps/vote-cli scaled
+Waiting for deployment "vote-cli" rollout to finish: 0 of 3 updated replicas are available...
+Waiting for deployment "vote-cli" rollout to finish: 1 of 3 updated replicas are available...
+deployment "vote-cli" successfully rolled out
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+vote-cli   3/3     3            3           1s

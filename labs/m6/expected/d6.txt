@@ -1,0 +1,2 @@
+NAME   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE     LABELS
+vote   ClusterIP   10.96.171.101   <none>        80/TCP    3m38s   app=vote

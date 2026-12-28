@@ -1,0 +1,14 @@
+# Part of the directory applied in the optional section "Apply a directory and prune removed objects".
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-internal
+  labels:
+    app: vote
+    lab: m8-prune
+spec:
+  selector:
+    app: vote
+  ports:
+    - port: 80
+      targetPort: 8080

@@ -1,0 +1,9 @@
+# Your kubectl preferences for this lab. kubectl reads this file when the KUBERC variable points to it.
+# Fill in the two places marked TODO, then follow the lab.
+apiVersion: kubectl.config.k8s.io/v1
+kind: Preference
+aliases:
+  # TODO 1: an alias named vp that runs "get pods" (the command is get, the argument pods goes first),
+  # with two default options: selector app=vote and output wide.
+defaults:
+  # TODO 2: for the command get, turn the option show-labels on (its value is "true", in quotes).

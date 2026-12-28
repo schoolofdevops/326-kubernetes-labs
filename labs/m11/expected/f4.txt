@@ -1,0 +1,4 @@
+FAIL  startup-probe-is-back  (Add the startupProbe block from labs/m11/solution/deployment-vote.yaml to labs/m11/work-deployment-vote.yaml and apply it)
+FAIL  three-web-pods-ready  (Wait for the rollout: kubectl rollout status deployment/vote -n instavote)
+FAIL  rollout-finished  (A pod that restarts before it is up keeps the rollout open; read the events: kubectl get events -n instavote --field-selector reason=Unhealthy)
+0/3 checks passed

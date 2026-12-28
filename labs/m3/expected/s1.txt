@@ -1,0 +1,7 @@
+==> Docker engine 26.1.5+dfsg1, kind v0.33.0, kubectl v1.38.0
+==> registry container kind-registry is already running
+==> waiting for the registry to answer
+registry ready at localhost:5001
+==> image localhost:5001/instavote/vote:v1 is already built
+==> tag v1 is already in the registry
+module 3 is ready: localhost:5001/instavote/vote:v1 is built and in the registry on localhost:5001

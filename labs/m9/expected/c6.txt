@@ -1,0 +1,6 @@
+deployment.apps "vote" deleted from default namespace
+service "vote" deleted from default namespace
+pod "vote-55478dd7f8-6x4rc" deleted from default namespace
+pod "vote-55478dd7f8-7fq5b" deleted from default namespace
+pod "vote-55478dd7f8-hqbw6" deleted from default namespace
+pod "worker" deleted from default namespace

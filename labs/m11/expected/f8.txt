@@ -1,0 +1,4 @@
+pass  startup-probe-is-back
+pass  three-web-pods-ready
+pass  rollout-finished
+3/3 checks passed

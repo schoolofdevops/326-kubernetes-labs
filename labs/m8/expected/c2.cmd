@@ -1,0 +1,1 @@
+kubectl patch deployment vote --type=merge --dry-run=server -o jsonpath='{.spec.template.spec.containers[0].ports[0].containerPort}' -p '{"spec":{"template":{"spec":{"containers":[{"name":"vote","image":"localhost:5001/instavote/vote:v2"}]}}}}'

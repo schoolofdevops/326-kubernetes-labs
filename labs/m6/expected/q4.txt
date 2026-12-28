@@ -1,0 +1,5 @@
+NAME                    STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                 CONTAINER-RUNTIME
+k8s-lab-control-plane   Ready    control-plane   5m19s   v1.38.0   172.19.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.12.122+deb13-amd64 (amd64)   containerd://2.3.4
+k8s-lab-worker          Ready    <none>          5m10s   v1.38.0   172.19.0.3    <none>        Debian GNU/Linux 13 (trixie)   6.12.122+deb13-amd64 (amd64)   containerd://2.3.4
+k8s-lab-worker2         Ready    <none>          5m10s   v1.38.0   172.19.0.5    <none>        Debian GNU/Linux 13 (trixie)   6.12.122+deb13-amd64 (amd64)   containerd://2.3.4
+k8s-lab-worker3         Ready    <none>          5m10s   v1.38.0   172.19.0.4    <none>        Debian GNU/Linux 13 (trixie)   6.12.122+deb13-amd64 (amd64)   containerd://2.3.4

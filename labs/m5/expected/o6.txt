@@ -1,0 +1,6 @@
+node/k8s-lab-worker3 condition met
+NAME                    STATUS   ROLES           AGE   VERSION
+k8s-lab-control-plane   Ready    control-plane   14m   v1.38.0
+k8s-lab-worker          Ready    <none>          13m   v1.38.0
+k8s-lab-worker2         Ready    <none>          13m   v1.38.0
+k8s-lab-worker3         Ready    <none>          13m   v1.38.0

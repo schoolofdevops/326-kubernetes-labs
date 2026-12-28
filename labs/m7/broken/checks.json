@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "id": "manifest-passes-server-validation",
+      "describe": "The server accepts labs/m7/worker-broken.yaml as a dry run",
+      "run": "kubectl --context kind-k8s-lab apply --dry-run=server -f labs/m7/worker-broken.yaml",
+      "assert": { "exit": 0 },
+      "hint": "Read the error: it names the field the server does not know. Look the field up with kubectl explain pod.spec.containers"
+    },
+    {
+      "id": "dry-run-says-created",
+      "describe": "The dry run reports the Pod as created",
+      "run": "kubectl --context kind-k8s-lab apply --dry-run=server -f labs/m7/worker-broken.yaml 2>&1",
+      "assert": { "contains": "pod/worker-broken created (server dry run)" },
+      "hint": "The server only prints this line when every field in the file is a field of a Pod"
+    },
+    {
+      "id": "container-has-a-command",
+      "describe": "The container of the manifest carries a command field",
+      "run": "kubectl --context kind-k8s-lab apply --dry-run=server -f labs/m7/worker-broken.yaml -o jsonpath='{.spec.containers[0].command[0]}'",
+      "assert": { "contains": "sh" },
+      "hint": "The field is command, written in full, under the container"
+    }
+  ]
+}

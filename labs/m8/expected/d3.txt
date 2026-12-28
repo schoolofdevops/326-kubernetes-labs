@@ -1,0 +1,5 @@
+kubectl-last-applied  Apply
+kubectl  Apply
+kubectl-label  Update
+kube-controller-manager  Update
+kubectl-patch  Update

@@ -1,0 +1,1 @@
+{"hostname":"vote-55478dd7f8-z4gwt","service":"vote","version":"v3"}

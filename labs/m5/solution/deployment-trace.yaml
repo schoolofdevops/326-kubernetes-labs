@@ -1,0 +1,23 @@
+# A small Deployment used to watch one request travel through the cluster: three copies of the web front end.
+# The name trace is used only in this module; the lab deletes it at the end of the core path.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trace
+  labels:
+    app: trace
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: trace
+  template:
+    metadata:
+      labels:
+        app: trace
+    spec:
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v2
+          ports:
+            - containerPort: 8080

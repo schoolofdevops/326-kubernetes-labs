@@ -1,0 +1,2 @@
+module 8 is ready: cluster k8s-lab with 4 nodes, Deployment vote with 4 ready pods, images vote:v2, vote:v3 and worker:v1 in the registry
+current context: kind-k8s-lab

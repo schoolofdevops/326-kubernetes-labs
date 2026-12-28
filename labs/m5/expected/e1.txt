@@ -1,0 +1,4 @@
+deployment.apps "trace" deleted from default namespace
+pod/trace-bcf44489b-96ctd condition met
+pod/trace-bcf44489b-blxg7 condition met
+pod/trace-bcf44489b-q8g5x condition met

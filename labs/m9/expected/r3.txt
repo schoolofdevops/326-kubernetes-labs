@@ -1,0 +1,2 @@
+NAME         ADDRESSTYPE   PORTS   ENDPOINTS                             AGE
+vote-n8xrq   IPv4          8080    10.244.3.51,10.244.1.54,10.244.2.60   24s

@@ -1,0 +1,3 @@
+deployment.apps/vote created
+pod/worker created
+service/vote created

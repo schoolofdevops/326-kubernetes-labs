@@ -1,0 +1,1 @@
+kubectl get pods -n instavote -l app.kubernetes.io/name=vote -o jsonpath='{range .items[*]}{.metadata.name}{"  "}{.status.containerStatuses[0].lastState.terminated.reason}{" "}{.status.containerStatuses[0].lastState.terminated.exitCode}{"\n"}{end}'

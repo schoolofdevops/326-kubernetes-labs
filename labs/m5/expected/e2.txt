@@ -1,0 +1,8 @@
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/vote   4/4     4            4           12m
+
+NAME                        READY   STATUS    RESTARTS   AGE
+pod/vote-74f4f9dccc-2dzpd   1/1     Running   0          12m
+pod/vote-74f4f9dccc-lkzcl   1/1     Running   0          12m
+pod/vote-74f4f9dccc-pw8x9   1/1     Running   0          12m
+pod/vote-74f4f9dccc-qrft9   1/1     Running   0          12m

@@ -1,0 +1,5 @@
+pass  log-reachable-over-localhost
+pass  worker-port-is-not-open
+pass  command-change-is-refused
+pass  label-change-is-allowed
+4/4 checks passed

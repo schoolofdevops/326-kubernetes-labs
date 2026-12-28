@@ -1,0 +1,2 @@
+NAME            TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)   AGE
+vote-internal   ClusterIP   10.96.17.38   <none>        80/TCP    1s

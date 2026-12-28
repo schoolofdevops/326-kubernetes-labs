@@ -1,0 +1,2 @@
+IMAGE                                           TAG                  IMAGE ID            SIZE
+localhost:5001/instavote/vote                   v1                   789c71a54eeea       132MB

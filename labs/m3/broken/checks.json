@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "After the repair the current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": { "matches": "^kind-k8s-lab$" },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "current-context-sees-four-nodes",
+      "describe": "kubectl, with no --context flag, lists four nodes",
+      "run": "kubectl get nodes -o name | wc -l | tr -d ' '",
+      "assert": { "matches": "^4$" },
+      "hint": "Read kubectl config current-context first; the cluster you are talking to is the one in that context"
+    },
+    {
+      "id": "current-context-has-zones",
+      "describe": "kubectl, with no --context flag, finds the worker in zone-a",
+      "run": "kubectl get nodes -l topology.kubernetes.io/zone=zone-a -o name | wc -l | tr -d ' '",
+      "assert": { "matches": "^1$" },
+      "hint": "Only the standard lab cluster has the zone labels"
+    }
+  ]
+}

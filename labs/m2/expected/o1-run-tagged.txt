@@ -1,0 +1,4 @@
+v1: Pulling from instavote/vote
+Digest: sha256:86b98ababd966962cd1711dc2708cd795fa3cdea08221875af209a6da060b4bc
+Status: Downloaded newer image for localhost:5001/instavote/vote:v1
+aae767b3467a03a8cbf5f45bb8e8daf9cce3e1c13d2207c0c51b5298fb26f3c0

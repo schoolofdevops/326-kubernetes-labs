@@ -1,0 +1,20 @@
+Name:                   vote
+Namespace:              default
+CreationTimestamp:      Mon, 28 Dec 2026 05:10:22 +0000
+Labels:                 app=vote
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=vote
+Replicas:               4 desired | 4 updated | 4 total | 4 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=vote
+  Containers:
+   vote:
+    Image:         localhost:5001/instavote/vote:v2
+    Port:          8080/TCP
+    Host Port:     0/TCP
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>

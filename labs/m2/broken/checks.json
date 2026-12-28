@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "id": "tagged-container-removed",
+      "describe": "The container that ran the moved tag (m2-tagged) is gone",
+      "run": "docker inspect m2-tagged",
+      "assert": { "exit": 1 },
+      "hint": "Remove it with docker rm -f m2-tagged"
+    },
+    {
+      "id": "container-uses-saved-digest",
+      "describe": "m2-pinned runs the same digest reference as m2-vote",
+      "run": "test \"$(docker inspect -f '{{.Config.Image}}' m2-pinned)\" = \"$(docker inspect -f '{{.Config.Image}}' m2-vote)\" && echo same",
+      "assert": { "contains": "same" },
+      "hint": "Start m2-pinned with the digest reference taken from m2-vote, not with the tag"
+    },
+    {
+      "id": "container-serves-v1",
+      "describe": "m2-pinned serves version v1",
+      "run": "curl -fs http://127.0.0.1:18081/version",
+      "assert": { "contains": "\"version\":\"v1\"" },
+      "hint": "Publish m2-pinned on 127.0.0.1:18081 and wait a few seconds"
+    }
+  ]
+}

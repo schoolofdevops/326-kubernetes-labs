@@ -1,0 +1,6 @@
+pass  image-is-back-to-v2
+pass  rollout-completes
+pass  no-pod-waits-on-an-image
+pass  four-pods-ready-again
+4/4 checks passed
+0

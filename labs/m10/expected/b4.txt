@@ -1,0 +1,4 @@
+nc: bad address 'db'
+waiting for db:5432
+nc: bad address 'db'
+waiting for db:5432

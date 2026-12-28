@@ -1,0 +1,5 @@
+NAME                    READY   STATUS    RESTARTS   AGE   NAME
+vote-7ddf5cf4bb-q8td9   1/1     Running   0          8s    vote
+vote-7ddf5cf4bb-sstjm   1/1     Running   0          29s   vote
+vote-7ddf5cf4bb-v2sxg   1/1     Running   0          29s   vote
+worker                  2/2     Running   0          29s   worker

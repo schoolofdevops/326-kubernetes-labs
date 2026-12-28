@@ -1,0 +1,1 @@
+pod "worker" deleted from default namespace

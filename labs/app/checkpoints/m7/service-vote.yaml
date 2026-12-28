@@ -1,0 +1,13 @@
+# The Service in front of the web front end pods: port 80 on the Service, port 8080 in the container.
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote
+  labels:
+    app: vote
+spec:
+  selector:
+    app: vote
+  ports:
+    - port: 80
+      targetPort: 8080

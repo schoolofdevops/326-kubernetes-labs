@@ -1,0 +1,2 @@
+nc: bad address 'database'
+waiting for database:5432

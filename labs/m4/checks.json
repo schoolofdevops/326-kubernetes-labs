@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": "deployment-has-four-ready-copies",
+      "describe": "The Deployment vote asks for four replicas and all four are ready and up to date",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.spec.replicas}/{.status.readyReplicas}/{.status.updatedReplicas}'",
+      "assert": {
+        "matches": "^4/4/4$"
+      },
+      "hint": "Set replicas: 4 in labs/m4/starter/deployment-vote.yaml, apply it, and wait with: kubectl rollout status deployment/vote"
+    },
+    {
+      "id": "deployment-runs-image-v2",
+      "describe": "The pods run the web front end image tag v2",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.spec.template.spec.containers[0].image}'",
+      "assert": {
+        "matches": "^localhost:5001/instavote/vote:v2$"
+      },
+      "hint": "Change the image tag in labs/m4/starter/deployment-vote.yaml from v1 to v2 and apply the file again"
+    },
+    {
+      "id": "four-running-pods-carry-the-label",
+      "describe": "Exactly four pods that are not being deleted carry the label app=vote and are Running",
+      "run": "kubectl --context kind-k8s-lab get pods -l app=vote -o json | jq '[.items[] | select(.metadata.deletionTimestamp==null and .status.phase==\"Running\")] | length'",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "Look at: kubectl get pods -l app=vote. A pod that is still Terminating is counted out; wait a few seconds and run this again"
+    },
+    {
+      "id": "service-selects-the-label-and-maps-the-port",
+      "describe": "The Service vote selects app=vote and maps port 80 to container port 8080",
+      "run": "kubectl --context kind-k8s-lab get service vote -o jsonpath='{.spec.selector.app}:{.spec.ports[0].port}:{.spec.ports[0].targetPort}'",
+      "assert": {
+        "matches": "^vote:80:8080$"
+      },
+      "hint": "Fill in the selector and the targetPort in labs/m4/starter/service-vote.yaml and apply it"
+    },
+    {
+      "id": "service-has-four-ready-endpoints",
+      "describe": "The Service lists four ready pod addresses behind it",
+      "run": "kubectl --context kind-k8s-lab get endpointslices -l kubernetes.io/service-name=vote -o json | jq '[.items[].endpoints[] | select(.conditions.ready==true)] | length'",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "The Service finds pods by label. If the count is below four, compare the selector of the Service with the labels of the pods: kubectl get pods --show-labels"
+    },
+    {
+      "id": "service-answers-with-v2-inside-the-cluster",
+      "describe": "A request to the Service name from inside the cluster is answered by version v2",
+      "run": "kubectl --context kind-k8s-lab exec deploy/vote -- python -c 'import json,urllib.request as u; [print(u.urlopen(\"http://vote/version\").read().decode().strip()) for _ in range(1)]'",
+      "assert": {
+        "contains": "\"version\":\"v2\""
+      },
+      "hint": "Ask the Service by name: the pods must be Ready and the image tag must be v2"
+    },
+    {
+      "id": "service-spreads-requests-over-pods",
+      "describe": "Twelve requests to the Service are answered by at least two different pods",
+      "run": "kubectl --context kind-k8s-lab exec deploy/vote -- python -c 'import json,urllib.request as u; [print(u.urlopen(\"http://vote/version\").read().decode().strip()) for _ in range(12)]' | jq -r .hostname | sort -u | wc -l | tr -d ' '",
+      "assert": {
+        "matches": "^[2-9]$"
+      },
+      "hint": "A Service sends each new connection to one of its ready pods; with four ready pods you should see several different names"
+    },
+    {
+      "id": "objects-were-applied-from-files",
+      "describe": "The Deployment and the Service were created with kubectl apply from a file",
+      "run": "(kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.metadata.annotations}'; echo; kubectl --context kind-k8s-lab get service vote -o jsonpath='{.metadata.annotations}'; echo) | grep -c last-applied-configuration",
+      "assert": {
+        "matches": "^2$"
+      },
+      "hint": "Create both objects with kubectl apply -f labs/m4/starter/<file>"
+    },
+    {
+      "id": "image-v2-is-in-the-registry",
+      "describe": "The local registry holds the tag v2 of the web front end",
+      "run": "curl -fs http://127.0.0.1:5001/v2/instavote/vote/tags/list",
+      "assert": {
+        "contains": "\"v2\""
+      },
+      "hint": "Run labs/m4/setup.sh, it builds and pushes the image"
+    },
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    }
+  ]
+}

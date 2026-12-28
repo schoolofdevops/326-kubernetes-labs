@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "startup-probe-on-health",
+      "describe": "The container vote has a startup probe on /health, port 8080",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].startupProbe.httpGet.path}';kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].startupProbe.httpGet.port}'",
+      "assert": {
+        "matches": "^/health *8080$"
+      },
+      "hint": "TODO 1 of labs/m11/starter/deployment-vote.yaml adds the startupProbe; apply the file again"
+    },
+    {
+      "id": "readiness-probe-on-ready",
+      "describe": "The container vote has a readiness probe on /ready, port 8080",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].readinessProbe.httpGet.path}';kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].readinessProbe.httpGet.port}'",
+      "assert": {
+        "matches": "^/ready *8080$"
+      },
+      "hint": "TODO 2 adds the readinessProbe on /ready"
+    },
+    {
+      "id": "liveness-probe-on-health",
+      "describe": "The container vote has a liveness probe on /health with a 2 second timeout",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].livenessProbe.httpGet.path}'; kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].livenessProbe.timeoutSeconds}'",
+      "assert": {
+        "matches": "^/health *2$"
+      },
+      "hint": "TODO 3 adds the livenessProbe on /health with timeoutSeconds 2"
+    },
+    {
+      "id": "deployment-equals-solution",
+      "describe": "The Deployment in the cluster matches labs/m11/solution/deployment-vote.yaml",
+      "run": "kubectl --context kind-k8s-lab diff -f labs/m11/solution/deployment-vote.yaml >/dev/null 2>&1; echo $?",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "Compare your file with labs/m11/solution/deployment-vote.yaml: kubectl diff -f labs/m11/starter/deployment-vote.yaml"
+    },
+    {
+      "id": "three-web-pods-ready",
+      "describe": "The Deployment vote has three ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "Wait for the rollout: kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "service-has-three-addresses",
+      "describe": "The Service vote has three ready addresses",
+      "run": "kubectl --context kind-k8s-lab get endpointslices -n instavote -l kubernetes.io/service-name=vote -o jsonpath='{.items[*].endpoints[?(@.conditions.ready==true)].addresses[0]}' | wc -w",
+      "assert": {
+        "matches": "^ *3$"
+      },
+      "hint": "A pod that is not Ready is not in the list: kubectl get pods -n instavote"
+    },
+    {
+      "id": "queue-is-back",
+      "describe": "The queue (Deployment redis) has one ready pod again",
+      "run": "kubectl --context kind-k8s-lab get deployment redis -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^1$"
+      },
+      "hint": "Part C scaled it to 0: kubectl scale deployment/redis -n instavote --replicas=1"
+    },
+    {
+      "id": "liveness-probe-restarted-a-container",
+      "describe": "At least one web pod was restarted by the liveness probe",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=vote -o jsonpath='{.items[*].status.containerStatuses[0].restartCount}'",
+      "assert": {
+        "matches": "[1-9]"
+      },
+      "hint": "Part D hangs one pod; the restart count of the pod rises to 1"
+    },
+    {
+      "id": "request-through-service-answers",
+      "describe": "A request through the Service vote is answered",
+      "run": "kubectl --context kind-k8s-lab exec worker -c worker -n instavote -- wget -qO- -T 5 http://vote/version",
+      "assert": {
+        "contains": "vote"
+      },
+      "hint": "Is the Service vote there and are the pods Ready? kubectl get pods,endpointslices -n instavote"
+    }
+  ]
+}

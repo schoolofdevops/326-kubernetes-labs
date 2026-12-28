@@ -1,0 +1,1 @@
+pod "vote-7ddf5cf4bb-rdr9x" deleted from instavote namespace

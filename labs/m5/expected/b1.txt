@@ -1,0 +1,4 @@
+NAME                    READY   STATUS    RESTARTS   AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+trace-bcf44489b-96ctd   1/1     Running   0          5s    10.244.2.7   k8s-lab-worker2   <none>           <none>
+trace-bcf44489b-blxg7   1/1     Running   0          5s    10.244.3.7   k8s-lab-worker3   <none>           <none>
+trace-bcf44489b-q8g5x   1/1     Running   0          5s    10.244.1.8   k8s-lab-worker    <none>           <none>

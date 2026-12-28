@@ -1,0 +1,8 @@
+deleting vote-74f4f9dccc-9sl2d
+pod "vote-74f4f9dccc-9sl2d" deleted from default namespace
+NAME                    READY   STATUS        RESTARTS   AGE
+vote-74f4f9dccc-9bq4m   0/1     Pending       0          0s
+vote-74f4f9dccc-9sl2d   1/1     Terminating   0          7s
+vote-74f4f9dccc-gbnt7   1/1     Running       0          9s
+vote-74f4f9dccc-ktppj   1/1     Running       0          9s
+vote-74f4f9dccc-xgn86   1/1     Running       0          7s

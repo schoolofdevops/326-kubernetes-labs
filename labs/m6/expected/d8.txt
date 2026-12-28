@@ -1,0 +1,11 @@
+pass  context-is-lab
+pass  all-four-nodes-ready
+pass  application-is-running-v2
+pass  jsonpath-lists-four-pod-names
+pass  custom-columns-print-node-versions
+pass  explain-reads-the-api-schema
+pass  kuberc-solution-file-is-valid
+pass  alias-vp-lists-the-vote-pods
+pass  default-adds-the-labels-column
+pass  explicit-flag-beats-the-default
+10/10 checks passed

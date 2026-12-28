@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "all-four-nodes-ready",
+      "describe": "All four nodes of the lab cluster are Ready",
+      "run": "kubectl --context kind-k8s-lab get nodes -o jsonpath='{range .items[*]}{.status.conditions[?(@.type==\"Ready\")].status}{\"\\n\"}{end}' | grep -c True",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "Run labs/m6/setup.sh; a node that is not Ready must come back before you go on"
+    },
+    {
+      "id": "application-is-running-v2",
+      "describe": "The Deployment vote runs the image tag v2 with four ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.spec.template.spec.containers[0].image} {.status.readyReplicas}'",
+      "assert": {
+        "matches": "^localhost:5001/instavote/vote:v2 4$"
+      },
+      "hint": "Run labs/m6/setup.sh to bring the application back to the state module 5 leaves"
+    },
+    {
+      "id": "jsonpath-lists-four-pod-names",
+      "describe": "A JSONPath range over the pods prints four lines",
+      "run": "kubectl --context kind-k8s-lab get pods -l app=vote -o jsonpath='{range .items[*]}{.metadata.name}{\"\\n\"}{end}' | wc -l | tr -d ' '",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "Check the label with: kubectl get pods --show-labels"
+    },
+    {
+      "id": "custom-columns-print-node-versions",
+      "describe": "A custom-columns table of nodes has a row per node",
+      "run": "kubectl --context kind-k8s-lab get nodes -o custom-columns='NODE:.metadata.name,KUBELET:.status.nodeInfo.kubeletVersion' --no-headers | grep -c v1.38",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "Column specs are NAME:.json.path; the path starts at one item, so it begins with .metadata or .status"
+    },
+    {
+      "id": "explain-reads-the-api-schema",
+      "describe": "kubectl explain answers from the cluster's API schema",
+      "run": "kubectl --context kind-k8s-lab explain deployment.spec.replicas",
+      "assert": {
+        "contains": "replicas"
+      },
+      "hint": "explain asks the API server; check that the cluster answers: kubectl get nodes"
+    },
+    {
+      "id": "kuberc-solution-file-is-valid",
+      "describe": "The finished kuberc file is accepted by kubectl and holds the alias vp and a default for get",
+      "run": "kubectl kuberc view --kuberc labs/m6/solution/kuberc -o json | jq -r '[.aliases[0].name, .defaults[0].command] | join(\" \")'",
+      "assert": {
+        "matches": "^vp get$"
+      },
+      "hint": "Compare your labs/m6/starter/kuberc with labs/m6/solution/kuberc; indent with spaces, never tabs"
+    },
+    {
+      "id": "alias-vp-lists-the-vote-pods",
+      "describe": "The alias vp lists the four vote pods",
+      "run": "KUBERC=labs/m6/solution/kuberc kubectl vp --context kind-k8s-lab --no-headers | wc -l | tr -d ' '",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "The alias needs name, command, prependArgs and options as in labs/m6/solution/kuberc; it is found through the KUBERC variable"
+    },
+    {
+      "id": "default-adds-the-labels-column",
+      "describe": "The default show-labels=true for get adds a LABELS column",
+      "run": "kubectl --context kind-k8s-lab --kuberc labs/m6/solution/kuberc get service vote",
+      "assert": {
+        "contains": "LABELS"
+      },
+      "hint": "Under defaults: the command is get and the option is show-labels with the value \"true\" in quotes"
+    },
+    {
+      "id": "explicit-flag-beats-the-default",
+      "describe": "A flag typed on the command line wins over the default",
+      "run": "kubectl --context kind-k8s-lab --kuberc labs/m6/solution/kuberc get service vote --show-labels=false",
+      "assert": {
+        "absent": "LABELS"
+      },
+      "hint": "An option you type on the command line always takes precedence over kuberc"
+    }
+  ]
+}

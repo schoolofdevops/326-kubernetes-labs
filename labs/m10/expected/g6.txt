@@ -1,0 +1,6 @@
+[pod/order-regular/main] 13:06:40 main started
+[pod/order-regular/main] 13:06:48 main received the stop signal
+[pod/order-regular/sidecar] 13:06:40 sidecar started
+[pod/order-regular/sidecar] 13:06:48 sidecar received the stop signal
+[pod/order-regular/main] 13:06:51 main exits
+[pod/order-regular/sidecar] 13:06:51 sidecar exits

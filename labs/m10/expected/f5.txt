@@ -1,0 +1,1 @@
+29:          until nc -z -w 2 database 5432; do echo "waiting for database:5432"; sleep 2; done

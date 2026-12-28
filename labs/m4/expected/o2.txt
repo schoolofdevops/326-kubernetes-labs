@@ -1,0 +1,3 @@
+Waiting for deployment "vote" rollout to finish: 2 out of 4 new replicas have been updated...
+error: timed out waiting for the condition
+rollout-exit=1

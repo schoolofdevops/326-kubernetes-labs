@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "fixed-script-prints-the-image",
+      "describe": "The script labs/m6/show-images.sh prints the image of the web front end",
+      "run": "bash labs/m6/show-images.sh",
+      "assert": {
+        "contains": "localhost:5001/instavote/vote:v2"
+      },
+      "hint": "Read the object with kubectl get deployment vote -o yaml: the image sits under spec.template.spec.containers"
+    },
+    {
+      "id": "field-selector-finds-running-pods",
+      "describe": "A field selector with a label selector finds the four running vote pods",
+      "run": "kubectl --context kind-k8s-lab get pods -l app=vote --field-selector status.phase=Running -o name | wc -l | tr -d ' '",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "Field selectors take a field path such as status.phase=Running; label selectors take app=vote"
+    },
+    {
+      "id": "sort-by-groups-pods-by-node",
+      "describe": "--sort-by orders the pods by the node they run on",
+      "run": "kubectl --context kind-k8s-lab get pods -l app=vote --sort-by=.spec.nodeName -o jsonpath='{range .items[*]}{.spec.nodeName}{\"\\n\"}{end}' | sort -c && echo sorted",
+      "assert": {
+        "contains": "sorted"
+      },
+      "hint": "--sort-by takes a JSONPath such as .spec.nodeName"
+    },
+    {
+      "id": "set-writes-a-default-that-takes-effect",
+      "describe": "kubectl kuberc set writes a default that changes the output of get nodes",
+      "run": "f=$(mktemp); printf 'apiVersion: kubectl.config.k8s.io/v1\\nkind: Preference\\n' > \"$f\"; kubectl kuberc set --kuberc \"$f\" --section defaults --command get --option output=wide >/dev/null; kubectl --context kind-k8s-lab --kuberc \"$f\" get nodes | head -1; rm -f \"$f\"",
+      "assert": {
+        "contains": "INTERNAL-IP"
+      },
+      "hint": "The file must start with apiVersion and kind; then kubectl kuberc set adds the default"
+    }
+  ]
+}

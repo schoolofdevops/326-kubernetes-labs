@@ -1,0 +1,63 @@
+# The worker after TODO 2: a native sidecar prints the log file; an init container waits for the database.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: worker
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: worker
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: worker
+    app.kubernetes.io/version: v1
+spec:
+  terminationGracePeriodSeconds: 5
+  initContainers:
+    - name: log-shipper
+      image: localhost:5001/instavote/worker:v1
+      restartPolicy: Always
+      command: ["tail"]
+      args: ["-F", "/shared/worker.log"]
+      volumeMounts:
+        - name: shared
+          mountPath: /shared
+          readOnly: true
+    - name: wait-for-db
+      image: localhost:5001/instavote/worker:v1
+      command: ["sh", "-c"]
+      args:
+        - |
+          until nc -z -w 2 db 5432; do echo "waiting for db:5432"; sleep 2; done
+          echo "db:5432 accepts connections"
+  containers:
+    - name: worker
+      image: localhost:5001/instavote/worker:v1
+      command: ["sh", "-c"]
+      args:
+        - |
+          echo "starting the worker program; its output goes to /shared/worker.log"
+          ./worker > /shared/worker.log 2>&1
+          echo "$?" > /shared/worker.exit
+          echo "the worker program stopped with exit code $(cat /shared/worker.exit); this container stays up so you can read the log"
+          sleep 86400
+      env:
+        - name: REDIS_HOST
+          value: redis
+        - name: REDIS_PORT
+          value: "6379"
+        - name: POSTGRES_HOST
+          value: db
+        - name: POSTGRES_USER
+          value: instavote
+        - name: POSTGRES_PASSWORD
+          value: lab-only-password
+        - name: POSTGRES_DB
+          value: votes
+      ports:
+        - name: health
+          containerPort: 8081
+      volumeMounts:
+        - name: shared
+          mountPath: /shared
+  volumes:
+    - name: shared
+      emptyDir: {}

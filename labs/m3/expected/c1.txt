@@ -1,0 +1,4 @@
+pod/vote created
+NAME   READY   STATUS             RESTARTS   AGE
+vote   0/1     ImagePullBackOff   0          21s
+  Warning  Failed     3s (x2 over 18s)  kubelet            spec.containers{vote}: Failed to pull image "localhost:5001/instavote/vote:v1": failed to pull and unpack image "localhost:5001/instavote/vote:v1": failed to resolve reference "localhost:5001/instavote/vote:v1": failed to do request: Head "https://localhost:5001/v2/instavote/vote/manifests/v1": dial tcp [::1]:5001: connect: connection refused

@@ -1,0 +1,3 @@
+/etc/kubernetes/manifests/etcd.yaml
+/etc/kubernetes/manifests/kube-apiserver.yaml
+    - --etcd-servers=https://127.0.0.1:2379

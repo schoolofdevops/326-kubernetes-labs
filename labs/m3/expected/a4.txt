@@ -1,0 +1,4 @@
+NAMES                   IMAGE                              STATUS
+k8s-lab-worker2         schoolofdevops/kind-node:v1.38.0   Up 46 seconds
+k8s-lab-worker          schoolofdevops/kind-node:v1.38.0   Up 46 seconds
+k8s-lab-control-plane   schoolofdevops/kind-node:v1.38.0   Up 46 seconds

@@ -1,0 +1,6 @@
+pass  demo-pods-are-gone
+pass  worker-still-waits-for-db
+pass  native-sidecar-stops-after-main
+pass  regular-containers-stop-together
+pass  adapter-prints-plain-text
+5/5 checks passed

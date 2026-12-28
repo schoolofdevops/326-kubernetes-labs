@@ -1,0 +1,1 @@
+pod "vote" deleted from default namespace

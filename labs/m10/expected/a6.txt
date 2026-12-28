@@ -1,0 +1,3 @@
+{"concurrency":1,"health_port":"8081","level":"info","message":"Worker starting","postgres_host":"db","redis_host":"redis","service":"worker","timestamp":"2026-12-28T13:04:56Z"}
+{"host":"redis","level":"info","message":"Connected to Redis","port":"6379","service":"worker","timestamp":"2026-12-28T13:04:56Z"}
+{"error":"failed to connect to database: dial tcp: lookup db on 10.96.0.10:53: server misbehaving","level":"error","message":"Failed to create worker","service":"worker","timestamp":"2026-12-28T13:05:04Z"}

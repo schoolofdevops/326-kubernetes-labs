@@ -1,0 +1,2 @@
+NAME                      STATUS   ROLES           AGE     VERSION
+k8s-lab-2-control-plane   Ready    control-plane   2m39s   v1.38.0

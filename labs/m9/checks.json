@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "namespace-exists",
+      "describe": "The namespace instavote exists and carries the label the API server adds",
+      "run": "kubectl --context kind-k8s-lab get namespace instavote -o jsonpath='{.metadata.labels.kubernetes\\.io/metadata\\.name}'",
+      "assert": {
+        "matches": "^instavote$"
+      },
+      "hint": "Create it: kubectl apply -f labs/m9/supplied/namespace-instavote.yaml"
+    },
+    {
+      "id": "context-sets-default-namespace",
+      "describe": "The context instavote makes instavote the default namespace",
+      "run": "kubectl config view -o jsonpath='{.contexts[?(@.name==\"instavote\")].context.namespace}'",
+      "assert": {
+        "matches": "^instavote$"
+      },
+      "hint": "Run kubectl config set-context instavote --cluster=kind-k8s-lab --user=kind-k8s-lab --namespace=instavote"
+    },
+    {
+      "id": "nothing-left-in-default",
+      "describe": "No Deployment, Service or Pod labelled app is left in the default namespace",
+      "run": "kubectl --context kind-k8s-lab get deployment,service,pod -n default -l app -o name | wc -l",
+      "assert": {
+        "matches": "^ *0$"
+      },
+      "hint": "Delete the old objects: kubectl delete deployment,service,pod -l app -n default"
+    },
+    {
+      "id": "three-pods-ready",
+      "describe": "The Deployment vote in instavote has three ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "Apply the finished files: kubectl apply -f labs/m9/solution/, then wait with kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "every-object-has-the-label-set",
+      "describe": "The Deployment, the Service and every Pod in instavote carry app.kubernetes.io/part-of=instavote (six objects)",
+      "run": "kubectl --context kind-k8s-lab get deployment,service,pod -n instavote -l app.kubernetes.io/part-of=instavote -o name | wc -l",
+      "assert": {
+        "matches": "^ *6$"
+      },
+      "hint": "Compare your files with labs/m9/solution/ (TODO 2 of each file)"
+    },
+    {
+      "id": "selector-is-the-name-label-only",
+      "describe": "The Deployment selects its pods by app.kubernetes.io/name and nothing else",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.selector.matchLabels}'",
+      "assert": {
+        "matches": "^\\{\"app\\.kubernetes\\.io/name\":\"vote\"\\}$"
+      },
+      "hint": "TODO 4 of the Deployment file: the selector holds one label"
+    },
+    {
+      "id": "service-selects-three-pods",
+      "describe": "The Service vote has three ready addresses behind it",
+      "run": "kubectl --context kind-k8s-lab get endpointslices -n instavote -l kubernetes.io/service-name=vote -o jsonpath='{.items[*].endpoints[*].addresses[0]}' | wc -w",
+      "assert": {
+        "matches": "^ *3$"
+      },
+      "hint": "The Service selector must equal the pod label app.kubernetes.io/name: vote"
+    },
+    {
+      "id": "annotation-holds-the-runbook",
+      "describe": "The Deployment carries the runbook annotation",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.metadata.annotations.runbook}'",
+      "assert": {
+        "matches": "^https://wiki\\.lab\\.local/instavote/vote$"
+      },
+      "hint": "TODO 3 of the Deployment file adds the annotations; apply the file again"
+    },
+    {
+      "id": "file-and-cluster-agree",
+      "describe": "kubectl diff finds no difference between the finished files and the cluster",
+      "run": "kubectl --context kind-k8s-lab diff -f labs/m9/solution/",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Run kubectl diff -f labs/m9/solution/ and read the + and - lines"
+    },
+    {
+      "id": "web-front-end-answers-through-the-service",
+      "describe": "The web front end answers through its Service from the Pod worker and reports tag v3",
+      "run": "kubectl --context kind-k8s-lab exec worker -c worker -n instavote -- wget -qO- -T 5 http://vote/version",
+      "assert": {
+        "contains": "v3"
+      },
+      "hint": "Wait for the rollout: kubectl rollout status deployment/vote -n instavote"
+    }
+  ]
+}

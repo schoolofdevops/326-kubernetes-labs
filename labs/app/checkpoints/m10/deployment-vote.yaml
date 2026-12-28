@@ -1,0 +1,33 @@
+# The web front end after module 9: in the instavote namespace, with the recommended labels.
+# The selector uses one label only: app.kubernetes.io/name. Module 10 starts from this state.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+  annotations:
+    runbook: https://wiki.lab.local/instavote/vote
+    owner: web team, reachable at web@lab.local
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vote
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vote
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: frontend
+        app.kubernetes.io/version: v3
+    spec:
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v3
+          ports:
+            - containerPort: 8080

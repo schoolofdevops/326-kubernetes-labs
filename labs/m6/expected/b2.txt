@@ -1,0 +1,5 @@
+NODE                    ZONE     KUBELET   CPU
+k8s-lab-control-plane   <none>   v1.38.0   4
+k8s-lab-worker          zone-a   v1.38.0   4
+k8s-lab-worker2         zone-b   v1.38.0   4
+k8s-lab-worker3         zone-c   v1.38.0   4

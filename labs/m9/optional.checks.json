@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "set-based-in-selects-four",
+      "describe": "The selector 'name in (vote,worker)' picks four pods",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l 'app.kubernetes.io/name in (vote,worker)' -o name | wc -l",
+      "assert": {
+        "matches": "^ *4$"
+      },
+      "hint": "Run the first command of the set-based section"
+    },
+    {
+      "id": "set-based-notin-selects-the-worker",
+      "describe": "The selector 'name notin (vote)' picks only the Pod worker",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l 'app.kubernetes.io/name notin (vote)' -o name",
+      "assert": {
+        "matches": "^pod/worker$"
+      },
+      "hint": "Run the second command of the set-based section"
+    },
+    {
+      "id": "field-selector-narrows-the-set",
+      "describe": "A label selector and a field selector together pick the Pod worker only",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l 'app.kubernetes.io/name in (vote,worker)' --field-selector metadata.name=worker -o name",
+      "assert": {
+        "matches": "^pod/worker$"
+      },
+      "hint": "Combine -l and --field-selector as the section shows"
+    },
+    {
+      "id": "namespace-rebuilt-three-pods",
+      "describe": "After the delete and rebuild the Deployment has three ready pods again",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "Rebuild from the manifests: apply the namespace file, then kubectl apply -f labs/m9/solution/"
+    },
+    {
+      "id": "namespace-rebuilt-worker-ready",
+      "describe": "After the rebuild the Pod worker is Ready",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].status}'",
+      "assert": {
+        "matches": "^True$"
+      },
+      "hint": "Wait with kubectl wait --for=condition=Ready pod/worker -n instavote"
+    }
+  ]
+}

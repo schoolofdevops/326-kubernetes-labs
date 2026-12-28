@@ -1,0 +1,4 @@
+FAIL  file-and-cluster-no-diff  (Read kubectl diff -f labs/m8/drift-deployment.yaml. The file and the cluster disagree on replicas)
+FAIL  file-has-the-new-count  (Edit replicas in labs/m8/drift-deployment.yaml so the file holds the count the cluster should have)
+FAIL  cluster-count-matches-the-file  (Edit replicas in the file to the count the cluster should have, then apply it: kubectl apply -f labs/m8/drift-deployment.yaml)
+0/3 checks passed

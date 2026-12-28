@@ -1,0 +1,14 @@
+Switched to context "lab-system".
+NAME                                            READY   STATUS    RESTARTS   AGE
+coredns-5bd47d7fd4-66dzr                        0/1     Running   0          22s
+coredns-5bd47d7fd4-dpjzn                        1/1     Running   0          22s
+etcd-k8s-lab-control-plane                      1/1     Running   0          30s
+kindnet-5rn76                                   1/1     Running   0          16s
+kindnet-d97vv                                   1/1     Running   0          22s
+kindnet-rhdnk                                   1/1     Running   0          16s
+kube-apiserver-k8s-lab-control-plane            1/1     Running   0          30s
+kube-controller-manager-k8s-lab-control-plane   1/1     Running   0          30s
+kube-proxy-rcr2r                                1/1     Running   0          22s
+kube-proxy-rrp6x                                1/1     Running   0          16s
+kube-proxy-s8kch                                1/1     Running   0          16s
+kube-scheduler-k8s-lab-control-plane            1/1     Running   0          30s

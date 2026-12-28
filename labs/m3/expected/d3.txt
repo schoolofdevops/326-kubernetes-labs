@@ -1,0 +1,7 @@
+==> registry container kind-registry is already running
+==> waiting for the registry to answer
+registry ready at localhost:5001
+==> creating cluster k8s-lab (multi) from schoolofdevops/kind-node:v1.38.0; this takes one to a few minutes
+==> waiting for every node to be Ready
+cluster k8s-lab is ready (4 nodes)
+current context: kind-k8s-lab

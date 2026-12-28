@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "rollout-history-holds-three-revisions",
+      "describe": "The Deployment keeps at least three ReplicaSets: the first tag, the second tag and the tag that failed",
+      "run": "kubectl --context kind-k8s-lab get replicasets -l app=vote -o name | wc -l | tr -d ' '",
+      "assert": {
+        "matches": "^([3-9]|[1-9][0-9])$"
+      },
+      "hint": "Run the break-it section: each image change leaves one ReplicaSet behind, which is what a rollback uses"
+    },
+    {
+      "id": "command-line-deployment-is-removed",
+      "describe": "The Deployment vote-cli that the dry-run section creates is gone again",
+      "run": "kubectl --context kind-k8s-lab get deployments -o name",
+      "assert": {
+        "absent": "vote-cli"
+      },
+      "hint": "Remove it with: kubectl delete deployment vote-cli"
+    },
+    {
+      "id": "service-addresses-match-pod-addresses",
+      "describe": "The addresses behind the Service are exactly the addresses of the running pods",
+      "run": "a=$(kubectl --context kind-k8s-lab get pods -l app=vote -o json | jq -r '[.items[] | select(.metadata.deletionTimestamp==null) | .status.podIP] | sort | join(\",\")'); b=$(kubectl --context kind-k8s-lab get endpointslices -l kubernetes.io/service-name=vote -o json | jq -r '[.items[].endpoints[] | select(.conditions.ready==true) | .addresses[0]] | sort | join(\",\")'); test -n \"$a\" && test \"$a\" = \"$b\" && echo same",
+      "assert": {
+        "contains": "same"
+      },
+      "hint": "Wait a few seconds after a pod is deleted: the Service list follows the pods, not the other way round"
+    }
+  ]
+}

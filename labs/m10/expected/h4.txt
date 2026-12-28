@@ -1,0 +1,1 @@
+pod "adapter-demo" deleted from instavote namespace

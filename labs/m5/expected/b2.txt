@@ -1,0 +1,17 @@
+REASON              OBJECT                  FROM
+Scheduled           trace-bcf44489b-q8g5x   default-scheduler
+Scheduled           trace-bcf44489b-96ctd   default-scheduler
+ScalingReplicaSet   trace                   deployment-controller
+SuccessfulCreate    trace-bcf44489b         replicaset-controller
+Scheduled           trace-bcf44489b-blxg7   default-scheduler
+SuccessfulCreate    trace-bcf44489b         replicaset-controller
+SuccessfulCreate    trace-bcf44489b         replicaset-controller
+Pulled              trace-bcf44489b-q8g5x   kubelet
+Created             trace-bcf44489b-blxg7   kubelet
+Created             trace-bcf44489b-q8g5x   kubelet
+Pulled              trace-bcf44489b-96ctd   kubelet
+Pulled              trace-bcf44489b-blxg7   kubelet
+Created             trace-bcf44489b-96ctd   kubelet
+Started             trace-bcf44489b-blxg7   kubelet
+Started             trace-bcf44489b-q8g5x   kubelet
+Started             trace-bcf44489b-96ctd   kubelet

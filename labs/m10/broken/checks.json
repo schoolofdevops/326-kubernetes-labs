@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "init-container-waits-for-the-right-host",
+      "describe": "The init container of the Pod worker waits for the Service db",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.spec.initContainers[?(@.name==\"wait-for-db\")].args[0]}'",
+      "assert": {
+        "contains": "nc -z -w 2 db 5432"
+      },
+      "hint": "Compare the host name in the until line with the Services: kubectl get services -n instavote"
+    },
+    {
+      "id": "worker-pod-is-ready",
+      "describe": "The Pod worker is Ready",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].status}'",
+      "assert": {
+        "matches": "^True$"
+      },
+      "hint": "Fix the host name in labs/m10/work-pod-worker.yaml, then kubectl replace --force -f labs/m10/work-pod-worker.yaml"
+    },
+    {
+      "id": "worker-reached-the-database",
+      "describe": "The worker log, read through the sidecar, shows the connection to the database",
+      "run": "bash labs/m10/check.sh worker-log",
+      "assert": {
+        "contains": "connected"
+      },
+      "hint": "Read the init container's log: kubectl logs worker -c wait-for-db -n instavote"
+    }
+  ]
+}

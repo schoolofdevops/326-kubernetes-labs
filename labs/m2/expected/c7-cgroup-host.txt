@@ -1,0 +1,6 @@
+cgroup folder: /sys/fs/cgroup/docker/b613c416bbeee537adaebea0d78856c6d55a03f85248e9890eef4b95e7e2b727
+memory.max      134217728
+cpu.max         50000 100000
+pids.max        max
+memory.current  82386944
+pids.current    3

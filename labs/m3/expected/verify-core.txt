@@ -1,0 +1,12 @@
+pass  learner-config-has-two-workers
+pass  lab-has-four-nodes
+pass  nodes-ready
+pass  kubernetes-version-pinned
+pass  zone-labels
+pass  host-port-mapped
+pass  registry-documented
+pass  registry-has-vote-v1
+pass  pod-pulls-from-registry
+pass  context-is-lab
+10/10 checks passed
+0

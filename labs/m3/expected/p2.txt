@@ -1,0 +1,6 @@
+node/k8s-lab-2-control-plane condition met
+node/k8s-lab-2-worker condition met
+NAME                      STATUS   ROLES           AGE   VERSION   TIER
+k8s-lab-2-control-plane   Ready    control-plane   31s   v1.38.0   
+k8s-lab-2-worker          Ready    <none>          22s   v1.38.0   frontend
+30090/tcp -> 127.0.0.1:8090

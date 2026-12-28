@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "script-prints-the-image",
+      "describe": "The script prints the image tag of the web front end",
+      "run": "bash labs/m6/show-images.sh",
+      "assert": {
+        "contains": "localhost:5001/instavote/vote:v2"
+      },
+      "hint": "The output is empty because the path is wrong. Read the object: kubectl get deployment vote -o yaml, and edit labs/m6/show-images.sh"
+    },
+    {
+      "id": "script-path-goes-through-template",
+      "describe": "The expression reaches the container through spec.template",
+      "run": "grep -c 'spec.template.spec.containers' labs/m6/show-images.sh",
+      "assert": {
+        "matches": "^1$"
+      },
+      "hint": "Pod fields sit under spec.template in a Deployment"
+    },
+    {
+      "id": "script-prints-exactly-one-line",
+      "describe": "The script prints one line",
+      "run": "bash labs/m6/show-images.sh | grep -c .",
+      "assert": {
+        "matches": "^1$"
+      },
+      "hint": "Keep the expression for the first container only: containers[0]"
+    }
+  ]
+}

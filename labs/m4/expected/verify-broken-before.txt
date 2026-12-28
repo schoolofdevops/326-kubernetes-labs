@@ -1,0 +1,6 @@
+FAIL  image-is-back-to-v2  (Undo the change: kubectl rollout undo deployment/vote)
+FAIL  rollout-completes  (Read the pod events: kubectl describe pod, then undo the change that stalled the rollout)
+FAIL  no-pod-waits-on-an-image  (kubectl get pods shows ErrImagePull or ImagePullBackOff while the bad tag is still in use)
+FAIL  four-pods-ready-again  (Wait for the rollout: kubectl rollout status deployment/vote)
+0/4 checks passed
+1

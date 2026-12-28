@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "startup-probe-is-back",
+      "describe": "The Deployment vote has a startup probe",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].startupProbe.httpGet.path}'",
+      "assert": {
+        "matches": "^/health$"
+      },
+      "hint": "Add the startupProbe block from labs/m11/solution/deployment-vote.yaml to labs/m11/work-deployment-vote.yaml and apply it"
+    },
+    {
+      "id": "three-web-pods-ready",
+      "describe": "The Deployment vote has three ready pods and no old ones left",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas} {.status.replicas}'",
+      "assert": {
+        "matches": "^3 3$"
+      },
+      "hint": "Wait for the rollout: kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "rollout-finished",
+      "describe": "The rollout of the Deployment vote has finished",
+      "run": "kubectl --context kind-k8s-lab rollout status deployment/vote -n instavote --timeout=5s >/dev/null 2>&1; echo $?",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "A pod that restarts before it is up keeps the rollout open; read the events: kubectl get events -n instavote --field-selector reason=Unhealthy"
+    }
+  ]
+}

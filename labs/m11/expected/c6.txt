@@ -1,0 +1,3 @@
+pod/vote-7b79c758df-8krt2 condition met
+pod/vote-7b79c758df-gv7pf condition met
+pod/vote-7b79c758df-vf2jf condition met

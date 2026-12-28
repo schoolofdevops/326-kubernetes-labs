@@ -1,0 +1,4 @@
+kubectl-label  Update
+kubectl-client-side-apply  Update
+kube-controller-manager  Update
+kubectl-patch  Update

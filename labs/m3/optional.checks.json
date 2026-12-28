@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "id": "extra-cluster-ready",
+      "describe": "The second cluster k8s-lab-2 has all its nodes Ready",
+      "run": "kubectl --context kind-k8s-lab-2 wait --for=condition=Ready nodes --all --timeout=60s",
+      "assert": { "exit": 0 },
+      "hint": "Create it with: kind create cluster --config labs/m3/optional/kind-extra.yaml --image \"$KIND_NODE_IMAGE\""
+    },
+    {
+      "id": "extra-worker-labelled",
+      "describe": "Exactly one node of k8s-lab-2 carries the label tier=frontend",
+      "run": "kubectl --context kind-k8s-lab-2 get nodes -l tier=frontend -o name | wc -l | tr -d ' '",
+      "assert": { "matches": "^1$" },
+      "hint": "Add labels: tier: frontend to the worker in labs/m3/optional/kind-extra.yaml and recreate the cluster"
+    },
+    {
+      "id": "extra-port-published",
+      "describe": "Node port 30090 of the k8s-lab-2 worker is published on 127.0.0.1:8090",
+      "run": "docker port k8s-lab-2-worker 30090/tcp | head -1",
+      "assert": { "contains": "127.0.0.1:8090" },
+      "hint": "Add an extraPortMappings entry (containerPort 30090, hostPort 8090, listenAddress 127.0.0.1) to the worker and recreate the cluster"
+    }
+  ]
+}

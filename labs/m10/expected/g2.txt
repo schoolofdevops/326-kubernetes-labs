@@ -1,0 +1,2 @@
+pod/order-sidecar condition met
+pod/order-regular condition met

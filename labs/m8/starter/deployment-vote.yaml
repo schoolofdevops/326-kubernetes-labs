@@ -1,0 +1,25 @@
+# The web front end as a Deployment, the way it runs now: four pods, image tag v2.
+# Part B of the lab asks you to edit this file. Do not apply the edits before the lab tells you to.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote
+  labels:
+    app: vote
+spec:
+  # TODO 1: run three copies of the pod instead of four.
+  replicas: 4
+  selector:
+    matchLabels:
+      app: vote
+  template:
+    metadata:
+      labels:
+        app: vote
+    spec:
+      containers:
+        - name: vote
+          # TODO 2: move the web front end to image tag v3.
+          image: localhost:5001/instavote/vote:v2
+          ports:
+            - containerPort: 8080

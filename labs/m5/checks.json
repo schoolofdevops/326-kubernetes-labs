@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "four-nodes-ready",
+      "describe": "All four nodes are Ready",
+      "run": "kubectl --context kind-k8s-lab get nodes -o json | jq '[.items[] | select(.status.conditions[] | select(.type==\"Ready\" and .status==\"True\"))] | length'",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "Run kubectl get nodes. If a worker is NotReady, start its kubelet again: docker exec <node> systemctl start kubelet"
+    },
+    {
+      "id": "four-control-plane-pods-run",
+      "describe": "etcd, the API server, the scheduler and the controller manager each run as a pod in kube-system",
+      "run": "kubectl --context kind-k8s-lab -n kube-system get pods -l tier=control-plane -o json | jq '[.items[] | select(.status.phase==\"Running\")] | length'",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "Look at: kubectl get pods -n kube-system -l tier=control-plane"
+    },
+    {
+      "id": "control-plane-manifests-are-files",
+      "describe": "The control plane node holds one manifest file for each of the four components",
+      "run": "docker exec k8s-lab-control-plane ls /etc/kubernetes/manifests | wc -l | tr -d ' '",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "The four files are etcd.yaml, kube-apiserver.yaml, kube-controller-manager.yaml and kube-scheduler.yaml in /etc/kubernetes/manifests on the node k8s-lab-control-plane"
+    },
+    {
+      "id": "control-plane-pods-are-mirror-pods",
+      "describe": "The API server pod is a mirror of a static pod: its owner is the Node",
+      "run": "kubectl --context kind-k8s-lab -n kube-system get pod kube-apiserver-k8s-lab-control-plane -o jsonpath='{.metadata.ownerReferences[0].kind}'",
+      "assert": {
+        "matches": "^Node$"
+      },
+      "hint": "Read the owner of the pod: kubectl get pod kube-apiserver-k8s-lab-control-plane -n kube-system -o yaml"
+    },
+    {
+      "id": "kubelet-and-containerd-run-on-a-node",
+      "describe": "The kubelet and the container runtime run as services on a worker node",
+      "run": "docker exec k8s-lab-worker systemctl is-active kubelet containerd | paste -sd, -",
+      "assert": {
+        "matches": "^active,active$"
+      },
+      "hint": "On a kind node both run under systemd: docker exec k8s-lab-worker systemctl status kubelet"
+    },
+    {
+      "id": "trace-deployment-is-removed",
+      "describe": "The Deployment trace of this module is deleted again",
+      "run": "kubectl --context kind-k8s-lab get deployments -o name",
+      "assert": {
+        "absent": "trace"
+      },
+      "hint": "Remove it with: kubectl delete deployment trace"
+    },
+    {
+      "id": "vote-has-four-ready-copies",
+      "describe": "The Deployment vote still has four ready copies on v2",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.spec.replicas}/{.status.readyReplicas}/{.spec.template.spec.containers[0].image}'",
+      "assert": {
+        "matches": "^4/4/localhost:5001/instavote/vote:v2$"
+      },
+      "hint": "Run labs/m5/setup.sh to bring the application back to its starting state"
+    },
+    {
+      "id": "vote-service-has-four-ready-endpoints",
+      "describe": "The Service vote has four ready pod addresses behind it",
+      "run": "kubectl --context kind-k8s-lab get endpointslices -l kubernetes.io/service-name=vote -o json | jq '[.items[].endpoints[] | select(.conditions.ready==true)] | length'",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "Wait a few seconds and run this again; the Service list follows the pods"
+    }
+  ]
+}

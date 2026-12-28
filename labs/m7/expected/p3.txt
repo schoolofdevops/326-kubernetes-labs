@@ -1,0 +1,2 @@
+NAME     READY   STATUS    RESTARTS   AGE   LABELS
+worker   2/2     Running   0          19s   app=worker,tier=backend,topology.kubernetes.io/zone=zone-b

@@ -1,0 +1,49 @@
+# The worker as a hand-written Pod: one container for the worker program, one container that serves its log,
+# and a folder (an emptyDir volume) that both containers mount.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: worker
+  labels:
+    app: worker
+spec:
+  # The default wait before a forced stop is 30 seconds; module 12 explains why. Five keeps the lab quick.
+  terminationGracePeriodSeconds: 5
+  containers:
+    - name: worker
+      image: localhost:5001/instavote/worker:v1
+      # command replaces the image's ENTRYPOINT (the image has none); args replaces its CMD (./worker).
+      command: ["sh", "-c"]
+      args:
+        - |
+          echo "starting the worker program; its output goes to /shared/worker.log"
+          ./worker > /shared/worker.log 2>&1
+          echo "$?" > /shared/worker.exit
+          echo "the worker program stopped with exit code $(cat /shared/worker.exit); this container stays up so you can read the log"
+          sleep 86400
+      env:
+        - name: REDIS_HOST
+          value: redis
+        - name: REDIS_PORT
+          value: "6379"
+      ports:
+        - name: health
+          containerPort: 8081
+      volumeMounts:
+        - name: shared
+          mountPath: /shared
+    - name: log-viewer
+      image: localhost:5001/instavote/worker:v1
+      # A tiny server: anyone who connects to port 8080 is sent the log file, then the connection closes.
+      command: ["nc"]
+      args: ["-lk", "-p", "8080", "-e", "cat", "/shared/worker.log"]
+      ports:
+        - name: log
+          containerPort: 8080
+      volumeMounts:
+        - name: shared
+          mountPath: /shared
+          readOnly: true
+  volumes:
+    - name: shared
+      emptyDir: {}

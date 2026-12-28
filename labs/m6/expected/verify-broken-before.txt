@@ -1,0 +1,5 @@
+FAIL  script-prints-the-image  (The output is empty because the path is wrong. Read the object: kubectl get deployment vote -o yaml, and edit labs/m6/show-images.sh)
+FAIL  script-path-goes-through-template  (Pod fields sit under spec.template in a Deployment)
+FAIL  script-prints-exactly-one-line  (Keep the expression for the first container only: containers[0])
+0/3 checks passed
+1

@@ -1,0 +1,5 @@
+tail: can't open '/shared/app.log': No such file or directory
+tail: /shared/app.log has appeared; following end of new file
+2026-12-28T13:17:03Z info vote number 1 processed
+2026-12-28T13:17:05Z info vote number 2 processed
+2026-12-28T13:17:07Z info vote number 3 processed

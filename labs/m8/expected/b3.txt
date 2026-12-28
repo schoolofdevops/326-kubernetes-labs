@@ -1,0 +1,1 @@
+deployment.apps/vote configured (dry run)

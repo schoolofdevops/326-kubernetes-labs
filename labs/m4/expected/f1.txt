@@ -1,0 +1,11 @@
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/vote   4/4     4            4           22s
+
+NAME           TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/vote   ClusterIP   10.96.255.233   <none>        80/TCP    21s
+
+NAME                        READY   STATUS    RESTARTS   AGE
+pod/vote-74f4f9dccc-9bq4m   1/1     Running   0          6s
+pod/vote-74f4f9dccc-gbnt7   1/1     Running   0          15s
+pod/vote-74f4f9dccc-ktppj   1/1     Running   0          15s
+pod/vote-74f4f9dccc-xgn86   1/1     Running   0          13s

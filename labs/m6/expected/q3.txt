@@ -1,0 +1,8 @@
+aliases: []
+apiVersion: kubectl.config.k8s.io/v1
+defaults:
+- command: get
+  options:
+  - default: wide
+    name: output
+kind: Preference

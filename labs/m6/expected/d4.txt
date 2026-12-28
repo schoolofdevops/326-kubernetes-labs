@@ -1,0 +1,17 @@
+aliases:
+- command: get
+  name: vp
+  options:
+  - default: app=vote
+    name: selector
+  - default: wide
+    name: output
+  prependArgs:
+  - pods
+apiVersion: kubectl.config.k8s.io/v1
+defaults:
+- command: get
+  options:
+  - default: "true"
+    name: show-labels
+kind: Preference

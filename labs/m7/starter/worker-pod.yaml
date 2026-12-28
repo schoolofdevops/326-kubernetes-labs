@@ -1,0 +1,14 @@
+# The worker as a hand-written Pod. Complete the steps marked TODO, one at a time, as the lab page says.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: worker
+  labels:
+    app: worker
+spec:
+  containers:
+    - name: worker
+      # TODO 1: the image of the worker, localhost:5001/instavote/worker:v1
+      image: ""
+      # TODO 2: command and args for this container, then env and ports (step 2 of the lab page)
+  # TODO 3: a second container named log-viewer, and a volumes list with an emptyDir named shared (step 3 of the lab page)

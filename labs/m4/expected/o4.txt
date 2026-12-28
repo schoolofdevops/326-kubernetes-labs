@@ -1,0 +1,19 @@
+REASON   MESSAGE
+Failed   Failed to pull image "localhost:5001/instavote/vote:v4": rpc error: code = NotFound desc = failed to pull and unpack image "localhost:5001/instavote/vote:v4": failed to resolve reference "localhost:5001/instavote/vote:v4": localhost:5001/instavote/vote:v4: not found
+Failed   Error: ErrImagePull
+Failed   Error: ImagePullBackOff
+Failed   Failed to pull image "localhost:5001/instavote/vote:v4": rpc error: code = NotFound desc = failed to pull and unpack image "localhost:5001/instavote/vote:v4": failed to resolve reference "localhost:5001/instavote/vote:v4": localhost:5001/instavote/vote:v4: not found
+Failed   Error: ErrImagePull
+Failed   Error: ImagePullBackOff
+Failed   Failed to pull image "localhost:5001/instavote/vote:v4": rpc error: code = NotFound desc = failed to pull and unpack image "localhost:5001/instavote/vote:v4": failed to resolve reference "localhost:5001/instavote/vote:v4": localhost:5001/instavote/vote:v4: not found
+Failed   Error: ErrImagePull
+Failed   Error: ImagePullBackOff
+Failed   Failed to pull image "localhost:5001/instavote/vote:v4": rpc error: code = NotFound desc = failed to pull and unpack image "localhost:5001/instavote/vote:v4": failed to resolve reference "localhost:5001/instavote/vote:v4": localhost:5001/instavote/vote:v4: not found
+Failed   Error: ErrImagePull
+Failed   Error: ImagePullBackOff
+Failed   Failed to pull image "localhost:5001/instavote/vote:v4": rpc error: code = NotFound desc = failed to pull and unpack image "localhost:5001/instavote/vote:v4": failed to resolve reference "localhost:5001/instavote/vote:v4": localhost:5001/instavote/vote:v4: not found
+Failed   Error: ErrImagePull
+Failed   Error: ImagePullBackOff
+Failed   Failed to pull image "localhost:5001/instavote/vote:v4": rpc error: code = NotFound desc = failed to pull and unpack image "localhost:5001/instavote/vote:v4": failed to resolve reference "localhost:5001/instavote/vote:v4": localhost:5001/instavote/vote:v4: not found
+Failed   Error: ErrImagePull
+Failed   Error: ImagePullBackOff

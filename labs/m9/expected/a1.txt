@@ -1,0 +1,5 @@
+NAME                    READY   STATUS    RESTARTS   AGE   LABELS
+vote-55478dd7f8-6x4rc   1/1     Running   0          2s    app=vote,pod-template-hash=55478dd7f8,topology.kubernetes.io/zone=zone-a
+vote-55478dd7f8-7fq5b   1/1     Running   0          2s    app=vote,pod-template-hash=55478dd7f8,topology.kubernetes.io/zone=zone-b
+vote-55478dd7f8-hqbw6   1/1     Running   0          2s    app=vote,pod-template-hash=55478dd7f8,topology.kubernetes.io/zone=zone-c
+worker                  2/2     Running   0          2s    app=worker,topology.kubernetes.io/zone=zone-a

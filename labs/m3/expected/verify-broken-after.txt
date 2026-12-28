@@ -1,0 +1,5 @@
+pass  context-is-lab
+pass  current-context-sees-four-nodes
+pass  current-context-has-zones
+3/3 checks passed
+0

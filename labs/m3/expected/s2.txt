@@ -1,0 +1,4 @@
+26.1.5+dfsg1
+kind v0.33.0 go1.26.7 linux/amd64
+Client Version: v1.38.0
+Kustomize Version: v5.8.3

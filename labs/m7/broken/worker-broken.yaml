@@ -1,0 +1,13 @@
+# A worker Pod with one misspelled field. It is applied only as a dry run: nothing is created.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: worker-broken
+  labels:
+    app: worker
+spec:
+  containers:
+    - name: worker
+      image: localhost:5001/instavote/worker:v1
+      comand: ["sh", "-c"]
+      args: ["echo the worker would start here; sleep 60"]

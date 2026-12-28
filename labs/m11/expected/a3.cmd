@@ -1,0 +1,1 @@
+kubectl exec worker -c worker -n instavote -- sh -c 'for i in 1 2 3 4 5 6 7 8 9 10; do if wget -qO- -T 2 http://vote/version >/dev/null 2>&1; then echo "request $i: answered"; else echo "request $i: refused"; fi; sleep 1; done'

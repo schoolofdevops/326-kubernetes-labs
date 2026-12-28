@@ -1,0 +1,2 @@
+module 9 is ready: cluster k8s-lab with 4 nodes, Deployment vote with 3 ready pods and the Pod worker in the default namespace
+current context: kind-k8s-lab

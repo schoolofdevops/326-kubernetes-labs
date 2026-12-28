@@ -1,0 +1,25 @@
+# Three control planes and three workers. kind adds a load balancer container in front of the API servers.
+# Create it with: labs/tools/cluster.sh create ha
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: k8s-lab
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 8080
+        listenAddress: "127.0.0.1"
+      - containerPort: 30443
+        hostPort: 8443
+        listenAddress: "127.0.0.1"
+  - role: control-plane
+  - role: control-plane
+  - role: worker
+    labels:
+      topology.kubernetes.io/zone: zone-a
+  - role: worker
+    labels:
+      topology.kubernetes.io/zone: zone-b
+  - role: worker
+    labels:
+      topology.kubernetes.io/zone: zone-c

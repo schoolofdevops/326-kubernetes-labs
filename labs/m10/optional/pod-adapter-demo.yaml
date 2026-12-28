@@ -1,0 +1,44 @@
+# An adapter: the main container writes log lines as JSON, and a native sidecar rewrites each line as plain text
+# ("time level message") on its own output, so the log collector of the cluster sees one format.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: adapter-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: adapter-demo
+    app.kubernetes.io/part-of: instavote
+spec:
+  terminationGracePeriodSeconds: 3
+  volumes:
+    - name: shared
+      emptyDir: {}
+  initContainers:
+    - name: log-adapter
+      image: localhost:5001/instavote/worker:v1
+      restartPolicy: Always
+      command: ["sh", "-c"]
+      args:
+        - |
+          tail -F /shared/app.log | while IFS= read -r line; do
+            echo "$line" | sed -E 's/.*"level":"([a-z]+)","message":"([^"]*)".*"timestamp":"([^"]*)".*/\3 \1 \2/'
+          done
+      volumeMounts:
+        - name: shared
+          mountPath: /shared
+          readOnly: true
+  containers:
+    - name: app
+      image: localhost:5001/instavote/worker:v1
+      command: ["sh", "-c"]
+      args:
+        - |
+          n=0
+          while true; do
+            n=$((n + 1))
+            printf '{"level":"info","message":"vote number %s processed","service":"demo","timestamp":"%s"}\n' "$n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /shared/app.log
+            sleep 2
+          done
+      volumeMounts:
+        - name: shared
+          mountPath: /shared

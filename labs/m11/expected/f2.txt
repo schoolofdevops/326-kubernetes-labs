@@ -1,0 +1,5 @@
+NAME                    READY   STATUS    RESTARTS        AGE
+vote-5867ff6884-pqzzv   1/1     Running   0               27s
+vote-5867ff6884-wp74c   0/1     Running   1 (18s ago)     50s
+vote-7b79c758df-8krt2   1/1     Running   1 (4m55s ago)   6m59s
+vote-7b79c758df-vf2jf   1/1     Running   0               6m24s

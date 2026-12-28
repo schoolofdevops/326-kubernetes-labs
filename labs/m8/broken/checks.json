@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "file-and-cluster-no-diff",
+      "describe": "kubectl diff finds no difference between the working manifest and the cluster",
+      "run": "kubectl --context kind-k8s-lab diff -f labs/m8/drift-deployment.yaml",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Read kubectl diff -f labs/m8/drift-deployment.yaml. The file and the cluster disagree on replicas"
+    },
+    {
+      "id": "file-has-the-new-count",
+      "describe": "The working manifest asks for the number of pods the team needs now (more than three)",
+      "run": "kubectl --context kind-k8s-lab apply --dry-run=client -f labs/m8/drift-deployment.yaml -o jsonpath='{.spec.replicas}'",
+      "assert": {
+        "matches": "^([4-9]|[1-9][0-9])$"
+      },
+      "hint": "Edit replicas in labs/m8/drift-deployment.yaml so the file holds the count the cluster should have"
+    },
+    {
+      "id": "cluster-count-matches-the-file",
+      "describe": "The Deployment asks for the replica count held in the working manifest",
+      "run": "[ \"$(kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.spec.replicas}')\" = \"$(kubectl --context kind-k8s-lab apply --dry-run=client -f labs/m8/drift-deployment.yaml -o jsonpath='{.spec.replicas}')\" ]",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Edit replicas in the file to the count the cluster should have, then apply it: kubectl apply -f labs/m8/drift-deployment.yaml"
+    }
+  ]
+}

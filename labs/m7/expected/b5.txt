@@ -1,0 +1,2 @@
+starting the worker program; its output goes to /shared/worker.log
+the worker program stopped with exit code 1; this container stays up so you can read the log

@@ -1,0 +1,4 @@
+pass  force-applied-file-wins
+pass  kubectl-owns-replicas
+pass  pruned-services-gone
+3/3 checks passed

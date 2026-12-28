@@ -1,0 +1,18 @@
+==> registry container kind-registry is already running
+==> waiting for the registry to answer
+registry ready at localhost:5001
+==> cluster k8s-lab already exists; leaving it as it is
+==> waiting for every node to be Ready
+cluster k8s-lab is ready (4 nodes)
+current context: kind-k8s-lab
+==> registry container kind-registry is already running
+==> waiting for the registry to answer
+registry ready at localhost:5001
+==> localhost:5001/instavote/vote:v2 is already in the registry
+images ready in localhost:5001/instavote
+==> applying the web front end (no change when it is already running)
+deployment.apps/vote unchanged
+service/vote unchanged
+deployment "vote" successfully rolled out
+module 6 is ready: cluster k8s-lab with 4 nodes, Deployment vote with 4 ready pods
+current context: kind-k8s-lab

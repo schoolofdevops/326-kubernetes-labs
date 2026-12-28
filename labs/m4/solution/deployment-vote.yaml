@@ -1,0 +1,23 @@
+# The web front end as a Deployment, as it stands at the end of the core path:
+# four copies of the pod, running image tag v2.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote
+  labels:
+    app: vote
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: vote
+  template:
+    metadata:
+      labels:
+        app: vote
+    spec:
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v2
+          ports:
+            - containerPort: 8080

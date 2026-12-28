@@ -1,0 +1,6 @@
+REASON      MESSAGE
+Scheduled   Successfully assigned default/vote to k8s-lab-worker
+Pulling     Pulling image "localhost:5001/instavote/vote:v1"
+Pulled      Successfully pulled image "localhost:5001/instavote/vote:v1" in 44.473s (44.473s including waiting). Image size: 47113749 bytes.
+Created     Container created
+Started     Container started

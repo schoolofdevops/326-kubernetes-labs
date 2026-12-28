@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "id": "images-built",
+      "describe": "The web front end, the worker and the results page are built under localhost:5001/instavote/",
+      "run": "docker image inspect localhost:5001/instavote/vote:v1 localhost:5001/instavote/worker:v1 localhost:5001/instavote/result:v1 >/dev/null",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Build the missing image with docker build -t localhost:5001/instavote/<service>:v1 labs/app/src/<service> (the worker also needs -f labs/m2/starter/Dockerfile.worker)"
+    },
+    {
+      "id": "registry-lists-tags",
+      "describe": "The registry lists the tags v1 and v2 of the web front end",
+      "run": "curl -fs http://127.0.0.1:5001/v2/instavote/vote/tags/list",
+      "assert": {
+        "matches": "\"v1\".*\"v2\""
+      },
+      "hint": "Push both tags with docker push localhost:5001/instavote/vote:v1 and :v2"
+    },
+    {
+      "id": "digests-differ",
+      "describe": "v1 and v2 of the web front end have different digests in the registry",
+      "run": "a=$(docker buildx imagetools inspect localhost:5001/instavote/vote:v1 --format '{{.Manifest.Digest}}'); b=$(docker buildx imagetools inspect localhost:5001/instavote/vote:v2 --format '{{.Manifest.Digest}}'); test -n \"$a\" && test \"$a\" != \"$b\" && echo differ",
+      "assert": {
+        "contains": "differ"
+      },
+      "hint": "Build v2 with --build-arg APP_VERSION=v2 and push it"
+    },
+    {
+      "id": "worker-has-no-go",
+      "describe": "The worker image holds the compiled program only: no Go toolchain",
+      "run": "docker run --rm --entrypoint sh localhost:5001/instavote/worker:v1 -c 'command -v go || echo no-go'",
+      "assert": {
+        "contains": "no-go"
+      },
+      "hint": "The final stage must start from alpine:3.22 and copy only /app/worker from the builder stage"
+    },
+    {
+      "id": "run-by-digest",
+      "describe": "Container m2-vote was started from a digest reference",
+      "run": "docker inspect -f '{{.Config.Image}}' m2-vote",
+      "assert": {
+        "contains": "@sha256:"
+      },
+      "hint": "Start it with the reference that ends in @sha256:..., not with a tag"
+    },
+    {
+      "id": "limits-set",
+      "describe": "m2-vote has a 128 MiB memory limit and half a CPU",
+      "run": "docker inspect -f '{{.HostConfig.Memory}} {{.HostConfig.NanoCpus}}' m2-vote",
+      "assert": {
+        "contains": "134217728 500000000"
+      },
+      "hint": "Run it with --memory 128m --cpus 0.5"
+    },
+    {
+      "id": "serves-version",
+      "describe": "The web front end answers /version on 127.0.0.1:18080",
+      "run": "curl -fs http://127.0.0.1:18080/version",
+      "assert": {
+        "contains": "\"service\":\"vote\""
+      },
+      "hint": "Publish the port with -p 127.0.0.1:18080:8080 and wait a few seconds for gunicorn to start"
+    },
+    {
+      "id": "kernel-memory-limit",
+      "describe": "memory.max inside the container equals the limit",
+      "run": "docker exec m2-vote cat /sys/fs/cgroup/memory.max",
+      "assert": {
+        "matches": "^134217728$"
+      },
+      "hint": "The limit is set when the container is created; recreate it with --memory 128m"
+    },
+    {
+      "id": "kernel-cpu-limit",
+      "describe": "cpu.max inside the container is half a CPU (50000 of every 100000 microseconds)",
+      "run": "docker exec m2-vote cat /sys/fs/cgroup/cpu.max",
+      "assert": {
+        "matches": "^50000 100000$"
+      },
+      "hint": "Recreate the container with --cpus 0.5"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+NAME                    READY   STATUS    RESTARTS   AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+vote-74f4f9dccc-2dzpd   1/1     Running   0          13m   10.244.3.2   k8s-lab-worker3   <none>           <none>
+vote-74f4f9dccc-lkzcl   1/1     Running   0          13m   10.244.1.3   k8s-lab-worker    <none>           <none>
+vote-74f4f9dccc-pw8x9   1/1     Running   0          13m   10.244.2.2   k8s-lab-worker2   <none>           <none>
+vote-74f4f9dccc-qrft9   1/1     Running   0          13m   10.244.1.2   k8s-lab-worker    <none>           <none>
+3

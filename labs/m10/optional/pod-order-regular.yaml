@@ -1,0 +1,28 @@
+# The same two containers, both listed under containers: (no native sidecar).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: order-regular
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: order-regular
+    app.kubernetes.io/part-of: instavote
+spec:
+  terminationGracePeriodSeconds: 30
+  containers:
+    - name: sidecar
+      image: localhost:5001/instavote/worker:v1
+      command: ["sh", "-c"]
+      args:
+        - |
+          trap 'echo "$(date +%T) sidecar received the stop signal"; sleep 3; echo "$(date +%T) sidecar exits"; exit 0' TERM
+          echo "$(date +%T) sidecar started"
+          while true; do sleep 1 & wait $!; done
+    - name: main
+      image: localhost:5001/instavote/worker:v1
+      command: ["sh", "-c"]
+      args:
+        - |
+          trap 'echo "$(date +%T) main received the stop signal"; sleep 3; echo "$(date +%T) main exits"; exit 0' TERM
+          echo "$(date +%T) main started"
+          while true; do sleep 1 & wait $!; done

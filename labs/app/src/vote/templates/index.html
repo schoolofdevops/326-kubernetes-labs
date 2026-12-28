@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Voting App</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: {{ colour }};
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 90%;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        .options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .option {
+            flex: 1;
+            min-width: 200px;
+            padding: 40px 20px;
+            background: #f8f9fa;
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        .option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        .option.selected {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+        .option-icon {
+            font-size: 4em;
+            margin-bottom: 10px;
+        }
+        .option-label {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .message {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.1em;
+            display: none;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .footer { text-align: center; color: #999; margin-top: 30px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Voting App</h1>
+        <div class="subtitle">Which do you prefer?</div>
+
+        <div class="options">
+            <div class="option" data-choice="cats">
+                <div class="option-icon">🐱</div>
+                <div class="option-label">Cats</div>
+            </div>
+            <div class="option" data-choice="dogs">
+                <div class="option-icon">🐶</div>
+                <div class="option-label">Dogs</div>
+            </div>
+        </div>
+
+        <div class="message" id="message"></div>
+        <div class="footer">version {{ version }} · served by {{ hostname }}</div>
+    </div>
+
+    <script>
+        // Generate or retrieve voter ID
+        let voterId = localStorage.getItem('voterId');
+        if (!voterId) {
+            voterId = 'voter-' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem('voterId', voterId);
+        }
+
+        // Handle voting
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', async function() {
+                const choice = this.getAttribute('data-choice');
+
+                // Visual feedback
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                this.classList.add('selected');
+
+                try {
+                    const response = await fetch('/vote', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Voter-ID': voterId
+                        },
+                        body: JSON.stringify({ choice: choice })
+                    });
+
+                    const data = await response.json();
+                    const messageEl = document.getElementById('message');
+
+                    if (response.ok) {
+                        messageEl.textContent = `Vote recorded for ${choice}!`;
+                        messageEl.className = 'message success show';
+                    } else {
+                        messageEl.textContent = 'Failed to record vote. Please try again.';
+                        messageEl.className = 'message error show';
+                    }
+
+                    setTimeout(() => {
+                        messageEl.classList.remove('show');
+                    }, 3000);
+
+                } catch (error) {
+                    const messageEl = document.getElementById('message');
+                    messageEl.textContent = 'Service unavailable. Please try again.';
+                    messageEl.className = 'message error show';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

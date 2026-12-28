@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "force-applied-file-wins",
+      "describe": "After the forced server-side apply the replica count is the file's three",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.spec.replicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "Run kubectl apply --server-side --force-conflicts -f labs/m8/solution/deployment-vote.yaml"
+    },
+    {
+      "id": "kubectl-owns-replicas",
+      "describe": "The manager kubectl (Apply) owns spec.replicas",
+      "run": "kubectl --context kind-k8s-lab get deployment vote --show-managed-fields -o jsonpath='{.metadata.managedFields[?(@.manager==\"kubectl\")].fieldsV1.f:spec}'",
+      "assert": {
+        "contains": "f:replicas"
+      },
+      "hint": "Force the apply: kubectl apply --server-side --force-conflicts -f labs/m8/solution/deployment-vote.yaml"
+    },
+    {
+      "id": "pruned-services-gone",
+      "describe": "No Service labelled lab=m8-prune is left",
+      "run": "kubectl --context kind-k8s-lab get service -l lab=m8-prune -o name | wc -l",
+      "assert": {
+        "matches": "^ *0$"
+      },
+      "hint": "Run the clean-up commands at the end of the prune section"
+    }
+  ]
+}

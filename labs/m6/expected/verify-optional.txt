@@ -1,0 +1,6 @@
+pass  fixed-script-prints-the-image
+pass  field-selector-finds-running-pods
+pass  sort-by-groups-pods-by-node
+pass  set-writes-a-default-that-takes-effect
+4/4 checks passed
+0

@@ -1,0 +1,2 @@
+Switched to context "kind-k8s-lab".
+No resources found in default namespace.

@@ -1,0 +1,2 @@
+NAME     READY   STATUS    RESTARTS   AGE
+worker   2/2     Running   0          29s

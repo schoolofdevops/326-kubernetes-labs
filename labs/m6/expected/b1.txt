@@ -1,0 +1,5 @@
+POD                     NODE              IMAGE
+vote-74f4f9dccc-2dzpd   k8s-lab-worker3   localhost:5001/instavote/vote:v2
+vote-74f4f9dccc-lkzcl   k8s-lab-worker    localhost:5001/instavote/vote:v2
+vote-74f4f9dccc-pw8x9   k8s-lab-worker2   localhost:5001/instavote/vote:v2
+vote-74f4f9dccc-qrft9   k8s-lab-worker    localhost:5001/instavote/vote:v2

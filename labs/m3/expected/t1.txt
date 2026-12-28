@@ -1,0 +1,4 @@
+==> deleting cluster k8s-lab-2
+==> delete did not finish (attempt 1 of 5); waiting 10 seconds and trying again
+==> delete did not finish (attempt 2 of 5); waiting 10 seconds and trying again
+current context: none

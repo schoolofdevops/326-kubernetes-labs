@@ -1,0 +1,1 @@
+pod/adapter-demo created

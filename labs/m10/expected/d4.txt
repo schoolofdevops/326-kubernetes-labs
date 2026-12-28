@@ -1,0 +1,8 @@
+tail: can't open '/shared/worker.log': No such file or directory
+tail: /shared/worker.log has appeared; following end of new file
+{"concurrency":1,"health_port":"8081","level":"info","message":"Worker starting","postgres_host":"db","redis_host":"redis","service":"worker","timestamp":"2026-12-28T13:06:00Z"}
+{"host":"redis","level":"info","message":"Connected to Redis","port":"6379","service":"worker","timestamp":"2026-12-28T13:06:00Z"}
+{"database":"votes","host":"db","level":"info","message":"Connected to PostgreSQL","port":"5432","service":"worker","timestamp":"2026-12-28T13:06:00Z"}
+{"concurrency":1,"level":"info","message":"Starting worker","service":"worker","timestamp":"2026-12-28T13:06:00Z"}
+{"level":"info","message":"Health server started","port":"8081","service":"worker","timestamp":"2026-12-28T13:06:00Z"}
+{"level":"info","message":"Worker started","service":"worker","timestamp":"2026-12-28T13:06:00Z","worker_id":0}

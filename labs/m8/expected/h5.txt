@@ -1,0 +1,1 @@
+service "vote-internal" deleted from default namespace

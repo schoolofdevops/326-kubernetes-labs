@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "workers-run-a-kubelet",
+      "describe": "The kubelet is active on all three workers (the break-and-fix section started it again)",
+      "run": "for n in k8s-lab-worker k8s-lab-worker2 k8s-lab-worker3; do docker exec $n systemctl is-active kubelet; done | sort | uniq -c | tr -s ' '",
+      "assert": {
+        "contains": "3 active"
+      },
+      "hint": "Start it: docker exec <node> systemctl start kubelet"
+    },
+    {
+      "id": "etcd-holds-the-vote-deployment",
+      "describe": "etcd holds a key for the Deployment vote",
+      "run": "kubectl --context kind-k8s-lab -n kube-system exec etcd-k8s-lab-control-plane -- etcdctl --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/server.crt --key=/etc/kubernetes/pki/etcd/server.key get /registry/deployments/default/vote --keys-only",
+      "assert": {
+        "contains": "/registry/deployments/default/vote"
+      },
+      "hint": "Run the command of the etcd section from inside the etcd pod"
+    },
+    {
+      "id": "only-the-api-server-is-given-etcd",
+      "describe": "Of the four control plane manifests only the etcd and API server manifests mention etcd; the scheduler and controller manager manifests do not",
+      "run": "docker exec k8s-lab-control-plane sh -c 'grep -l etcd /etc/kubernetes/manifests/*.yaml' | xargs -n1 basename | paste -sd, -",
+      "assert": {
+        "matches": "^etcd.yaml,kube-apiserver.yaml$"
+      },
+      "hint": "Compare: grep etcd /etc/kubernetes/manifests/*.yaml on the control plane node"
+    },
+    {
+      "id": "coredns-and-proxies-run",
+      "describe": "CoreDNS has two ready copies and kube-proxy and the pod network agent run on every node",
+      "run": "kubectl --context kind-k8s-lab -n kube-system get deployment coredns -o jsonpath='{.status.readyReplicas} '; kubectl --context kind-k8s-lab -n kube-system get daemonset kube-proxy kindnet -o jsonpath='{range .items[*]}{.status.numberReady} {end}'",
+      "assert": {
+        "matches": "^2 4 4 $"
+      },
+      "hint": "Look at: kubectl get deployments,daemonsets -n kube-system"
+    }
+  ]
+}

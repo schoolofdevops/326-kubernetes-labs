@@ -1,0 +1,18 @@
+NAME   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+vote   ClusterIP   10.96.255.233   <none>        80/TCP    1s
+Name:                     vote
+Namespace:                default
+Labels:                   app=vote
+Annotations:              <none>
+Selector:                 app=vote
+Type:                     ClusterIP
+IP Family Policy:         SingleStack
+IP Families:              IPv4
+IP:                       10.96.255.233
+IPs:                      10.96.255.233
+Port:                     <unset>  80/TCP
+TargetPort:               8080/TCP
+Endpoints:                10.244.1.26:8080,10.244.2.15:8080
+Session Affinity:         None
+Internal Traffic Policy:  Cluster
+Events:                   <none>

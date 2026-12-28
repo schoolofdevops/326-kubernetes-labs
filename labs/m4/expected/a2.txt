@@ -1,0 +1,12 @@
+Waiting for deployment "vote" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "vote" rollout to finish: 1 of 2 updated replicas are available...
+deployment "vote" successfully rolled out
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/vote   2/2     2            2           1s
+
+NAME                              DESIRED   CURRENT   READY   AGE
+replicaset.apps/vote-58995d4468   2         2         2       1s
+
+NAME                        READY   STATUS    RESTARTS   AGE
+pod/vote-58995d4468-89j56   1/1     Running   0          1s
+pod/vote-58995d4468-xs5gl   1/1     Running   0          1s

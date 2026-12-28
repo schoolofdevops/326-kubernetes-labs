@@ -1,0 +1,5 @@
+pod "vote" deleted from default namespace
+pod/vote created
+pod/vote condition met
+NAME   READY   STATUS    RESTARTS   AGE
+vote   1/1     Running   0          1s

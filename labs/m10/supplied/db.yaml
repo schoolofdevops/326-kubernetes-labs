@@ -1,0 +1,61 @@
+# The database: a Deployment and a Service named db, given ready-made. The login is the fixed lab value of the course
+# (it protects nothing outside your own machine); module 22 moves it into a Secret. The data folder is an emptyDir,
+# so the data goes away with the pod; module 59 and later give the database real storage.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: db
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: database
+    app.kubernetes.io/version: "17"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: db
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: db
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: database
+        app.kubernetes.io/version: "17"
+    spec:
+      containers:
+        - name: db
+          image: postgres:17-alpine
+          env:
+            - name: POSTGRES_DB
+              value: votes
+            - name: POSTGRES_USER
+              value: instavote
+            - name: POSTGRES_PASSWORD
+              value: lab-only-password
+          ports:
+            - containerPort: 5432
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: db
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: database
+    app.kubernetes.io/version: "17"
+spec:
+  selector:
+    app.kubernetes.io/name: db
+  ports:
+    - port: 5432
+      targetPort: 5432

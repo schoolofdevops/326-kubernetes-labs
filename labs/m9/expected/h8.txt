@@ -1,0 +1,6 @@
+pass  set-based-in-selects-four
+pass  set-based-notin-selects-the-worker
+pass  field-selector-narrows-the-set
+pass  namespace-rebuilt-three-pods
+pass  namespace-rebuilt-worker-ready
+5/5 checks passed

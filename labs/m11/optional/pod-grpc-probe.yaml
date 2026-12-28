@@ -1,0 +1,17 @@
+# Only used with --dry-run=server: it shows the shape of a gRPC probe. The application has no gRPC service, so this Pod is
+# never started. A gRPC probe calls the standard grpc.health.v1.Health service on the given port.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: grpc-demo
+  namespace: instavote
+spec:
+  containers:
+    - name: demo
+      image: registry.k8s.io/pause:3.10
+      ports:
+        - containerPort: 9000
+      livenessProbe:
+        grpc:
+          port: 9000
+        periodSeconds: 10

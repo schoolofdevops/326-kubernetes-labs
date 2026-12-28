@@ -1,0 +1,4 @@
+pass  init-container-waits-for-the-right-host
+pass  worker-pod-is-ready
+pass  worker-reached-the-database
+3/3 checks passed

@@ -1,0 +1,5 @@
+ voter_id | choice 
+----------+--------
+ lab-1    | cats
+(1 row)
+

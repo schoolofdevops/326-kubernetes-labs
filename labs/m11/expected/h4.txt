@@ -1,0 +1,6 @@
+pass  db-has-tcp-readiness-probe
+pass  db-has-exec-liveness-probe
+pass  db-is-ready
+pass  grpc-demo-pod-was-not-created
+pass  liveness-restart-was-sigkill
+5/5 checks passed

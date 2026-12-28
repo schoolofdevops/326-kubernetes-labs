@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "id": "learner-config-has-two-workers",
+      "describe": "Your cluster file labs/m3/starter/kind-lab.yaml lists one control plane and two workers",
+      "run": "echo \"cp=$(grep -c 'role: control-plane' labs/m3/starter/kind-lab.yaml) workers=$(grep -c 'role: worker' labs/m3/starter/kind-lab.yaml)\"",
+      "assert": { "contains": "cp=1 workers=2" },
+      "hint": "Add three nodes under nodes: one with role: control-plane and two with role: worker"
+    },
+    {
+      "id": "lab-has-four-nodes",
+      "describe": "The standard lab cluster k8s-lab has four nodes: one control plane and three workers",
+      "run": "kubectl --context kind-k8s-lab get nodes -o name | wc -l | tr -d ' '",
+      "assert": { "matches": "^4$" },
+      "hint": "Create it with labs/tools/cluster.sh create (use cluster.sh reset to start over)"
+    },
+    {
+      "id": "nodes-ready",
+      "describe": "Every node reports the Ready condition as True",
+      "run": "kubectl --context kind-k8s-lab wait --for=condition=Ready nodes --all --timeout=60s",
+      "assert": { "exit": 0 },
+      "hint": "Look at kubectl get nodes; a node that stays NotReady is usually still starting, wait a minute and run this again"
+    },
+    {
+      "id": "kubernetes-version-pinned",
+      "describe": "Every node runs the Kubernetes version pinned in labs/versions.env",
+      "run": ". ./labs/versions.env; v=$(kubectl --context kind-k8s-lab get nodes -o jsonpath='{.items[*].status.nodeInfo.kubeletVersion}' | tr ' ' '\\n' | sort -u); test \"$v\" = \"$K8S_VERSION\" && echo pinned",
+      "assert": { "contains": "pinned" },
+      "hint": "Create the cluster with --image set to KIND_NODE_IMAGE from labs/versions.env"
+    },
+    {
+      "id": "zone-labels",
+      "describe": "The three workers carry the zone labels zone-a, zone-b and zone-c",
+      "run": "kubectl --context kind-k8s-lab get nodes -o jsonpath='{range .items[*]}{.metadata.labels.topology\\.kubernetes\\.io/zone}{\"\\n\"}{end}' | sort | tr '\\n' ' '",
+      "assert": { "contains": "zone-a zone-b zone-c" },
+      "hint": "Recreate the cluster with labs/tools/cluster.sh reset; the zone labels come from labs/clusters/kind-multi.yaml"
+    },
+    {
+      "id": "host-port-mapped",
+      "describe": "Node port 30080 of the control-plane container is published on 127.0.0.1 at the HTTP port you chose",
+      "run": "test \"$(docker port k8s-lab-control-plane 30080/tcp | head -1)\" = \"127.0.0.1:${LAB_HTTP_PORT:-8080}\" && echo mapped",
+      "assert": { "contains": "mapped" },
+      "hint": "If you created the cluster with LAB_HTTP_PORT set, set the same value before running this check"
+    },
+    {
+      "id": "registry-documented",
+      "describe": "The cluster publishes the local registry address localhost:5001 in the ConfigMap local-registry-hosting",
+      "run": "kubectl --context kind-k8s-lab -n kube-public get configmap local-registry-hosting -o jsonpath='{.data.localRegistryHosting\\.v1}'",
+      "assert": { "contains": "localhost:5001" },
+      "hint": "labs/tools/cluster.sh create writes this ConfigMap; run it again on the existing cluster"
+    },
+    {
+      "id": "registry-has-vote-v1",
+      "describe": "The local registry holds the tag v1 of the web front end",
+      "run": "curl -fs http://127.0.0.1:5001/v2/instavote/vote/tags/list",
+      "assert": { "contains": "\"v1\"" },
+      "hint": "Run labs/m3/setup.sh, it builds and pushes the image"
+    },
+    {
+      "id": "pod-pulls-from-registry",
+      "describe": "A pod started from localhost:5001/instavote/vote:v1 with pull policy Always becomes Ready",
+      "run": "kubectl --context kind-k8s-lab delete pod m3-check --ignore-not-found --now >/dev/null; kubectl --context kind-k8s-lab run m3-check --image=localhost:5001/instavote/vote:v1 --image-pull-policy=Always --restart=Never >/dev/null && kubectl --context kind-k8s-lab wait --for=condition=Ready pod/m3-check --timeout=90s; rc=$?; kubectl --context kind-k8s-lab delete pod m3-check --now --wait=false >/dev/null; exit $rc",
+      "assert": { "exit": 0 },
+      "hint": "Describe the pod: kubectl describe pod m3-check. The nodes pull localhost:5001 through the registry that cluster.sh connected to the kind network"
+    },
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": { "matches": "^kind-k8s-lab$" },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    }
+  ]
+}

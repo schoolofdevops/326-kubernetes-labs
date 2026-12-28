@@ -1,0 +1,6 @@
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/coredns   2/2     2            2           14m
+
+NAME                        DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+daemonset.apps/kindnet      4         4         4       4            4           kubernetes.io/os=linux   14m
+daemonset.apps/kube-proxy   4         4         4       4            4           kubernetes.io/os=linux   14m

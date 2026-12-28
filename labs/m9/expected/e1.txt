@@ -1,0 +1,12 @@
+pass  context-is-lab
+pass  namespace-exists
+pass  context-sets-default-namespace
+pass  nothing-left-in-default
+pass  three-pods-ready
+pass  every-object-has-the-label-set
+pass  selector-is-the-name-label-only
+pass  service-selects-three-pods
+pass  annotation-holds-the-runbook
+pass  file-and-cluster-agree
+pass  web-front-end-answers-through-the-service
+11/11 checks passed

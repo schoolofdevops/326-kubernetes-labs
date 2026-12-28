@@ -1,0 +1,5 @@
+FAIL  manifest-passes-server-validation  (Read the error: it names the field the server does not know. Look the field up with kubectl explain pod.spec.containers)
+FAIL  dry-run-says-created  (The server only prints this line when every field in the file is a field of a Pod)
+FAIL  container-has-a-command  (The field is command, written in full, under the container)
+0/3 checks passed
+1

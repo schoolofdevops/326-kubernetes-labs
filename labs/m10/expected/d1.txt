@@ -1,0 +1,2 @@
+deployment.apps/db created
+service/db created

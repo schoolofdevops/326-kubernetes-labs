@@ -1,0 +1,17 @@
+LAST SEEN   TYPE     REASON              OBJECT             MESSAGE
+0s          Normal   ScalingReplicaSet   deployment/trace   Scaled up replica set trace-bcf44489b from 0 to 3
+0s          Normal   SuccessfulCreate    replicaset/trace-bcf44489b   Created pod: trace-bcf44489b-96ctd
+0s          Normal   Scheduled           pod/trace-bcf44489b-96ctd    Successfully assigned default/trace-bcf44489b-96ctd to k8s-lab-worker2
+0s          Normal   SuccessfulCreate    replicaset/trace-bcf44489b   Created pod: trace-bcf44489b-q8g5x
+0s          Normal   SuccessfulCreate    replicaset/trace-bcf44489b   Created pod: trace-bcf44489b-blxg7
+0s          Normal   Scheduled           pod/trace-bcf44489b-blxg7    Successfully assigned default/trace-bcf44489b-blxg7 to k8s-lab-worker3
+0s          Normal   Scheduled           pod/trace-bcf44489b-q8g5x    Successfully assigned default/trace-bcf44489b-q8g5x to k8s-lab-worker
+0s          Normal   Pulled              pod/trace-bcf44489b-96ctd    Container image "localhost:5001/instavote/vote:v2" already present on machine and can be accessed by the pod
+0s          Normal   Pulled              pod/trace-bcf44489b-q8g5x    Container image "localhost:5001/instavote/vote:v2" already present on machine and can be accessed by the pod
+0s          Normal   Pulled              pod/trace-bcf44489b-blxg7    Container image "localhost:5001/instavote/vote:v2" already present on machine and can be accessed by the pod
+0s          Normal   Created             pod/trace-bcf44489b-96ctd    Container created
+0s          Normal   Created             pod/trace-bcf44489b-q8g5x    Container created
+0s          Normal   Created             pod/trace-bcf44489b-blxg7    Container created
+0s          Normal   Started             pod/trace-bcf44489b-96ctd    Container started
+0s          Normal   Started             pod/trace-bcf44489b-q8g5x    Container started
+0s          Normal   Started             pod/trace-bcf44489b-blxg7    Container started

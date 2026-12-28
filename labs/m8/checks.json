@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "three-pods-ready",
+      "describe": "The Deployment vote has three ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "Apply the finished file: kubectl apply -f labs/m8/solution/deployment-vote.yaml, then wait with kubectl rollout status deployment/vote"
+    },
+    {
+      "id": "image-is-v3",
+      "describe": "The Deployment runs image tag v3",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.spec.template.spec.containers[0].image}'",
+      "assert": {
+        "matches": "^localhost:5001/instavote/vote:v3$"
+      },
+      "hint": "TODO 2 changes the image tag to v3; apply the file again"
+    },
+    {
+      "id": "file-and-cluster-agree",
+      "describe": "kubectl diff finds no difference between the finished file and the cluster",
+      "run": "kubectl --context kind-k8s-lab diff -f labs/m8/solution/deployment-vote.yaml",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Run kubectl diff -f labs/m8/solution/deployment-vote.yaml and read the + and - lines"
+    },
+    {
+      "id": "server-side-manager-recorded",
+      "describe": "The field managers include kubectl as an Apply manager (server-side apply was used)",
+      "run": "kubectl --context kind-k8s-lab get deployment vote --show-managed-fields -o jsonpath='{range .metadata.managedFields[*]}{.manager}{\"  \"}{.operation}{\"\\n\"}{end}'",
+      "assert": {
+        "contains": "kubectl  Apply"
+      },
+      "hint": "Run kubectl apply --server-side -f labs/m8/starter/deployment-vote.yaml (Part D)"
+    },
+    {
+      "id": "patch-annotation-kept",
+      "describe": "The annotation team=web set by the JSON patch is still on the Deployment",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.metadata.annotations.team}'",
+      "assert": {
+        "matches": "^web$"
+      },
+      "hint": "Run the JSON patch of Part C again"
+    },
+    {
+      "id": "hand-label-survived-apply",
+      "describe": "The label tier=web added by hand is still on the Deployment after apply",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.metadata.labels.tier}'",
+      "assert": {
+        "matches": "^web$"
+      },
+      "hint": "Add it with kubectl label deployment vote tier=web (Part A), then apply the file"
+    },
+    {
+      "id": "web-front-end-answers-v3",
+      "describe": "The web front end answers through its Service and reports tag v3",
+      "run": "kubectl --context kind-k8s-lab exec worker -c worker -- wget -qO- -T 5 http://vote/version",
+      "assert": {
+        "contains": "v3"
+      },
+      "hint": "Wait for the rollout: kubectl rollout status deployment/vote"
+    }
+  ]
+}

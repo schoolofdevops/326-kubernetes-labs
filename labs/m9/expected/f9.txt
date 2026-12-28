@@ -1,0 +1,4 @@
+pass  service-selector-matches-the-pods
+pass  service-has-three-endpoints
+pass  web-front-end-answers-again
+3/3 checks passed

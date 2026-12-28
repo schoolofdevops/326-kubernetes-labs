@@ -1,0 +1,9 @@
+pass  context-is-lab
+pass  three-pods-ready
+pass  image-is-v3
+pass  file-and-cluster-agree
+pass  server-side-manager-recorded
+pass  patch-annotation-kept
+pass  hand-label-survived-apply
+pass  web-front-end-answers-v3
+8/8 checks passed

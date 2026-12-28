@@ -1,0 +1,5 @@
+NAME                    READY   STATUS    RESTARTS   AGE
+vote-546cf77df6-lslcn   1/1     Running   0          43s
+vote-546cf77df6-pv7h5   1/1     Running   0          44s
+vote-546cf77df6-z2mt2   1/1     Running   0          42s
+vote-7b79c758df-gv7pf   0/1     Running   0          5s

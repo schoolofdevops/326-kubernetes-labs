@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "db-has-tcp-readiness-probe",
+      "describe": "The Deployment db has a TCP readiness probe on 5432",
+      "run": "kubectl --context kind-k8s-lab get deployment db -n instavote -o jsonpath='{.spec.template.spec.containers[0].readinessProbe.tcpSocket.port}'",
+      "assert": {
+        "matches": "^5432$"
+      },
+      "hint": "Apply the patch: kubectl patch deployment db -n instavote --patch-file labs/m11/optional/db-probes.yaml"
+    },
+    {
+      "id": "db-has-exec-liveness-probe",
+      "describe": "The Deployment db has an exec liveness probe that runs pg_isready",
+      "run": "kubectl --context kind-k8s-lab get deployment db -n instavote -o jsonpath='{.spec.template.spec.containers[0].livenessProbe.exec.command[0]}'",
+      "assert": {
+        "matches": "^pg_isready$"
+      },
+      "hint": "The patch file labs/m11/optional/db-probes.yaml holds both probes"
+    },
+    {
+      "id": "db-is-ready",
+      "describe": "The database pod is Ready",
+      "run": "kubectl --context kind-k8s-lab get deployment db -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^1$"
+      },
+      "hint": "kubectl rollout status deployment/db -n instavote"
+    },
+    {
+      "id": "grpc-demo-pod-was-not-created",
+      "describe": "The gRPC demonstration Pod does not exist (it is only validated)",
+      "run": "kubectl --context kind-k8s-lab get pod grpc-demo -n instavote --ignore-not-found -o name | wc -l",
+      "assert": {
+        "matches": "^ *0$"
+      },
+      "hint": "The page uses --dry-run=server; delete a real one with kubectl delete pod grpc-demo -n instavote"
+    },
+    {
+      "id": "liveness-restart-was-sigkill",
+      "describe": "The restarted web container shows exit code 137 as its last state",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=vote -o jsonpath='{.items[*].status.containerStatuses[0].lastState.terminated.exitCode}'",
+      "assert": {
+        "matches": "137"
+      },
+      "hint": "Run Part D of the core path first; it restarts one pod"
+    }
+  ]
+}

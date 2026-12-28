@@ -1,0 +1,11 @@
+pass  context-is-lab
+pass  startup-probe-on-health
+pass  readiness-probe-on-ready
+pass  liveness-probe-on-health
+pass  deployment-equals-solution
+pass  three-web-pods-ready
+pass  service-has-three-addresses
+pass  queue-is-back
+pass  liveness-probe-restarted-a-container
+pass  request-through-service-answers
+10/10 checks passed

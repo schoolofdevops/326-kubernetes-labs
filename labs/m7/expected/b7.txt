@@ -1,0 +1,5 @@
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/vote   4/4     4            4           14m
+
+NAME           TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/vote   ClusterIP   10.96.160.106   <none>        80/TCP    14m

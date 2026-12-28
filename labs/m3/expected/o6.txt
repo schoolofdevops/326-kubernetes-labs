@@ -1,0 +1,6 @@
+NAMES                     PORTS
+k8s-lab-2-control-plane   127.0.0.1:46491->6443/tcp, 127.0.0.1:33823->30080/tcp, 127.0.0.1:46841->30443/tcp
+k8s-lab-control-plane     127.0.0.1:39039->6443/tcp, 127.0.0.1:18080->30080/tcp, 127.0.0.1:18443->30443/tcp
+k8s-lab-worker            
+k8s-lab-worker3           
+k8s-lab-worker2           

@@ -1,0 +1,6 @@
+NAME                    READY   STATUS             RESTARTS   AGE
+vote-74f4f9dccc-gbnt7   1/1     Running            0          2m18s
+vote-74f4f9dccc-ktppj   1/1     Running            0          2m18s
+vote-74f4f9dccc-xgn86   1/1     Running            0          2m16s
+vote-7cfbd84d9f-h9w2k   0/1     ImagePullBackOff   0          2m1s
+vote-7cfbd84d9f-v7vjd   0/1     ErrImagePull       0          2m1s

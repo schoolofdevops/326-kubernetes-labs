@@ -1,0 +1,23 @@
+# A small Deployment used to watch one request travel through the cluster: three copies of the web front end.
+# Fill in the two places marked TODO, then apply the file.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trace
+  labels:
+    app: trace
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      # TODO 1: the label of the pods this Deployment looks after: app: trace
+  template:
+    metadata:
+      labels:
+        # TODO 2: give every pod the same label, app: trace
+    spec:
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v2
+          ports:
+            - containerPort: 8080

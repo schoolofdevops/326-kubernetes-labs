@@ -1,0 +1,32 @@
+# The web front end as it runs now in the default namespace: three pods, image tag v3.
+# The lab asks you to complete the four TODO markers. Do not apply the file before they are done.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote
+  # TODO 1: put the Deployment in the namespace instavote.
+  labels:
+    # TODO 2: replace "app: vote" with the four recommended labels:
+    #   app.kubernetes.io/name: vote, app.kubernetes.io/part-of: instavote,
+    #   app.kubernetes.io/component: frontend, app.kubernetes.io/version: v3
+    app: vote
+  # TODO 3: add two annotations (they hold text that a label may not hold):
+  #   runbook: https://wiki.lab.local/instavote/vote
+  #   owner: web team, reachable at web@lab.local
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      # TODO 4: select by the one label app.kubernetes.io/name: vote (the labels of the pod
+      # template below must carry the same four labels as TODO 2).
+      app: vote
+  template:
+    metadata:
+      labels:
+        app: vote
+    spec:
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v3
+          ports:
+            - containerPort: 8080

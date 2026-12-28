@@ -1,0 +1,2 @@
+NAME     READY   STATUS     RESTARTS   AGE
+worker   0/2     Init:0/1   0          1s

@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "image-is-back-to-v2",
+      "describe": "The Deployment uses the image tag v2 again",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.spec.template.spec.containers[0].image}'",
+      "assert": {
+        "matches": "^localhost:5001/instavote/vote:v2$"
+      },
+      "hint": "Undo the change: kubectl rollout undo deployment/vote"
+    },
+    {
+      "id": "rollout-completes",
+      "describe": "The rollout of the Deployment finishes",
+      "run": "kubectl --context kind-k8s-lab rollout status deployment/vote --timeout=90s",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Read the pod events: kubectl describe pod, then undo the change that stalled the rollout"
+    },
+    {
+      "id": "no-pod-waits-on-an-image",
+      "describe": "No pod of the web front end is waiting on an image pull",
+      "run": "kubectl --context kind-k8s-lab get pods -l app=vote -o json | jq '[.items[].status.containerStatuses[]?.state.waiting.reason // empty] | length'",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "kubectl get pods shows ErrImagePull or ImagePullBackOff while the bad tag is still in use"
+    },
+    {
+      "id": "four-pods-ready-again",
+      "describe": "All four replicas are ready",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.spec.replicas}/{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^4/4$"
+      },
+      "hint": "Wait for the rollout: kubectl rollout status deployment/vote"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+pass  context-is-lab
+pass  database-is-running
+pass  init-container-waits-for-db
+pass  log-shipper-is-a-native-sidecar
+pass  start-order-is-sidecar-then-wait-then-worker
+pass  pod-is-ready-with-two-containers
+pass  file-and-cluster-agree
+pass  sidecar-ships-the-worker-log
+pass  vote-travels-queue-worker-database
+9/9 checks passed

@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "worker-pod-is-running",
+      "describe": "The Pod worker is in the phase Running",
+      "run": "kubectl --context kind-k8s-lab get pod worker -o jsonpath='{.status.phase}'",
+      "assert": {
+        "matches": "^Running$"
+      },
+      "hint": "Apply the finished manifest: kubectl apply -f labs/m7/starter/worker-pod.yaml, after you completed all three TODO steps"
+    },
+    {
+      "id": "both-containers-ready",
+      "describe": "Both containers of the Pod are ready",
+      "run": "kubectl --context kind-k8s-lab get pod worker -o jsonpath='{.status.containerStatuses[*].ready}'",
+      "assert": {
+        "matches": "^true true$"
+      },
+      "hint": "Read kubectl describe pod worker. The Pod needs the second container, log-viewer, from TODO 3"
+    },
+    {
+      "id": "worker-image-and-command",
+      "describe": "The worker container runs the worker image with its own command",
+      "run": "kubectl --context kind-k8s-lab get pod worker -o jsonpath='{.spec.containers[?(@.name==\"worker\")].image} {.spec.containers[?(@.name==\"worker\")].command[0]}'",
+      "assert": {
+        "matches": "^localhost:5001/instavote/worker:v1 sh$"
+      },
+      "hint": "TODO 1 sets the image, TODO 2 sets command and args"
+    },
+    {
+      "id": "args-are-set",
+      "describe": "The worker container has args that start the worker program",
+      "run": "kubectl --context kind-k8s-lab get pod worker -o jsonpath='{.spec.containers[?(@.name==\"worker\")].args[0]}'",
+      "assert": {
+        "contains": "./worker"
+      },
+      "hint": "args holds the script that runs ./worker"
+    },
+    {
+      "id": "pod-is-labeled",
+      "describe": "The Pod carries the label app=worker",
+      "run": "kubectl --context kind-k8s-lab get pod worker -o jsonpath='{.metadata.labels.app}'",
+      "assert": {
+        "matches": "^worker$"
+      },
+      "hint": "The label sits under metadata.labels in the manifest"
+    },
+    {
+      "id": "volume-is-an-emptydir",
+      "describe": "The Pod has a volume named shared of type emptyDir",
+      "run": "kubectl --context kind-k8s-lab get pod worker -o jsonpath='{.spec.volumes[?(@.name==\"shared\")].emptyDir}'",
+      "assert": {
+        "matches": "^\\{.*\\}$"
+      },
+      "hint": "TODO 3 adds a volumes list with an emptyDir named shared"
+    },
+    {
+      "id": "containers-share-the-volume",
+      "describe": "The log-viewer container reads the log the worker container wrote",
+      "run": "kubectl --context kind-k8s-lab exec worker -c log-viewer -- sh -c 'for i in $(seq 1 30); do [ -f /shared/worker.exit ] && break; sleep 2; done; cat /shared/worker.log'",
+      "assert": {
+        "contains": "Worker starting"
+      },
+      "hint": "Both containers need a volumeMounts entry for the volume shared, with mountPath /shared"
+    },
+    {
+      "id": "manifest-is-accepted",
+      "describe": "The finished manifest passes server validation",
+      "run": "kubectl --context kind-k8s-lab apply --dry-run=server -f labs/m7/solution/worker-pod.yaml",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Compare your file with labs/m7/solution/worker-pod.yaml"
+    },
+    {
+      "id": "web-front-end-untouched",
+      "describe": "The Deployment vote still runs v2 with four ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -o jsonpath='{.spec.template.spec.containers[0].image} {.status.readyReplicas}'",
+      "assert": {
+        "matches": "^localhost:5001/instavote/vote:v2 4$"
+      },
+      "hint": "This module does not change the web front end. Run labs/m7/setup.sh"
+    }
+  ]
+}

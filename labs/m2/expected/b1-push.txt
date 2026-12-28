@@ -1,0 +1,23 @@
+The push refers to repository [localhost:5001/instavote/vote]
+a71c8def6bfd: Pushed
+0c2e7a4bd168: Pushed
+34e4eeb6a213: Pushed
+c1531af80a77: Pushed
+6a1be8c87e21: Pushed
+2c52ae780bd5: Pushed
+1b282ffb122b: Pushed
+d4a86f6dbc68: Pushed
+54c837e714af: Pushed
+9ecb652be573: Pushed
+v1: digest: sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653 size: 856
+1a918ca48885: Pushed
+9ecb652be573: Layer already exists
+5d507a8f5fa1: Pushed
+1b282ffb122b: Layer already exists
+31327de0c045: Pushed
+6a1be8c87e21: Layer already exists
+379babf4e58e: Pushed
+0674e69798be: Pushed
+0c2e7a4bd168: Layer already exists
+11dce60bfb75: Pushed
+v2: digest: sha256:86b98ababd966962cd1711dc2708cd795fa3cdea08221875af209a6da060b4bc size: 856

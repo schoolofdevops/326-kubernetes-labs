@@ -1,0 +1,22 @@
+# The web front end after module 8: three pods, image tag v3. Module 9 starts from this state.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote
+  labels:
+    app: vote
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: vote
+  template:
+    metadata:
+      labels:
+        app: vote
+    spec:
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v3
+          ports:
+            - containerPort: 8080

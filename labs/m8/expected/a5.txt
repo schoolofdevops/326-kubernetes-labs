@@ -1,0 +1,2 @@
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE   LABELS
+vote   4/4     4            4           3s    app=vote

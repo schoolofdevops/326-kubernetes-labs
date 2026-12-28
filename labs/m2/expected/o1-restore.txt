@@ -1,0 +1,10 @@
+#1 [internal] pushing localhost:5001/instavote/vote
+#1 0.000 copying sha256:cb4e3fb30f60f7d1acaa566370ea1d723cf7857144e0e2834bf00e684d63387b from localhost:5001/instavote/vote@sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653 to localhost:5001/instavote/vote
+#1 0.000 copying sha256:0fb71916e57f274a27e9fe7c514a0747922afea51c204f0a3142207db1e44639 from localhost:5001/instavote/vote@sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653 to localhost:5001/instavote/vote
+#1 0.016 pushing sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653 to localhost:5001/instavote/vote:v1
+#1 DONE 0.0s
+Digest:    sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653
+v1: Pulling from instavote/vote
+Digest: sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653
+Status: Downloaded newer image for localhost:5001/instavote/vote:v1
+localhost:5001/instavote/vote:v1

@@ -1,0 +1,3 @@
+NAME                    READY   STATUS    RESTARTS   AGE
+vote-74f4f9dccc-lkzcl   1/1     Running   0          4m33s
+vote-74f4f9dccc-qrft9   1/1     Running   0          4m33s

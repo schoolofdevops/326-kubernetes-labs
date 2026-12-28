@@ -1,0 +1,5 @@
+==> Docker engine 29.5.2
+==> creating the registry container kind-registry on 127.0.0.1:5001
+==> waiting for the registry to answer
+registry ready at localhost:5001
+module 2 is ready: build with docker, push to localhost:5001

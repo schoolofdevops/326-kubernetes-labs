@@ -1,0 +1,4 @@
+FAIL  service-selector-matches-the-pods  (Compare the selector of the Service with the labels of the pods: kubectl get pods -n instavote -L app.kubernetes.io/name)
+FAIL  service-has-three-endpoints  (Read kubectl get endpointslices -n instavote -l kubernetes.io/service-name=vote)
+FAIL  web-front-end-answers-again  (Fix the selector in labs/m9/work-service-vote.yaml, then kubectl apply -f labs/m9/work-service-vote.yaml)
+0/3 checks passed

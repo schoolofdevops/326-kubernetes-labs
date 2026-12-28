@@ -1,0 +1,5 @@
+pass  rollout-history-holds-three-revisions
+pass  command-line-deployment-is-removed
+pass  service-addresses-match-pod-addresses
+3/3 checks passed
+0

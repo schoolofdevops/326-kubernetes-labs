@@ -1,0 +1,11 @@
+pass  context-is-lab
+pass  worker-pod-is-running
+pass  both-containers-ready
+pass  worker-image-and-command
+pass  args-are-set
+pass  pod-is-labeled
+pass  volume-is-an-emptydir
+pass  containers-share-the-volume
+pass  manifest-is-accepted
+pass  web-front-end-untouched
+10/10 checks passed

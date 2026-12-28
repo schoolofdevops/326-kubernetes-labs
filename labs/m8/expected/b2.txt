@@ -1,0 +1,6 @@
+-  generation: 3
++  generation: 4
+-  replicas: 4
++  replicas: 3
+-      - image: localhost:5001/instavote/vote:v2
++      - image: localhost:5001/instavote/vote:v3

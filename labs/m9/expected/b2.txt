@@ -1,0 +1,2 @@
+NAME        STATUS   AGE   LABELS
+instavote   Active   0s    app.kubernetes.io/part-of=instavote,kubernetes.io/metadata.name=instavote

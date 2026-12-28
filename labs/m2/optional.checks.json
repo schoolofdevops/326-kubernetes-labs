@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "pinned-uses-digest",
+      "describe": "After the repair, m2-pinned runs from a digest reference",
+      "run": "docker inspect -f '{{.Config.Image}}' m2-pinned",
+      "assert": {
+        "contains": "@sha256:"
+      },
+      "hint": "Remove m2-tagged and start m2-pinned from the saved digest reference"
+    },
+    {
+      "id": "pinned-serves-v1",
+      "describe": "m2-pinned serves version v1 on 127.0.0.1:18081",
+      "run": "curl -fs http://127.0.0.1:18081/version",
+      "assert": {
+        "contains": "\"version\":\"v1\""
+      },
+      "hint": "Publish m2-pinned on 127.0.0.1:18081 and wait a few seconds"
+    },
+    {
+      "id": "tag-restored",
+      "describe": "The tag v1 in the registry is back on the original digest (different from v2)",
+      "run": "a=$(docker buildx imagetools inspect localhost:5001/instavote/vote:v1 --format '{{.Manifest.Digest}}'); b=$(docker buildx imagetools inspect localhost:5001/instavote/vote:v2 --format '{{.Manifest.Digest}}'); test \"$a\" != \"$b\" && echo differ",
+      "assert": {
+        "contains": "differ"
+      },
+      "hint": "Point the tag back at the pinned digest with docker buildx imagetools create"
+    },
+    {
+      "id": "full-base-is-larger",
+      "describe": "The image built on the full Python base is larger than the slim one",
+      "run": "a=$(docker image inspect -f '{{.Size}}' localhost:5001/instavote/vote-full:v1); b=$(docker image inspect -f '{{.Size}}' localhost:5001/instavote/vote:v1); test \"$a\" -gt \"$b\" && echo larger",
+      "assert": {
+        "contains": "larger"
+      },
+      "hint": "Build vote-full from labs/m2/optional/Dockerfile.vote-full"
+    },
+    {
+      "id": "oom-recorded",
+      "describe": "Docker recorded an out-of-memory kill for m2-oom",
+      "run": "docker inspect -f '{{.State.OOMKilled}}' m2-oom",
+      "assert": {
+        "contains": "true"
+      },
+      "hint": "Run the container with --memory 24m and let the 64 MiB allocation run"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Your kubectl preferences for this lab. kubectl reads this file when the KUBERC variable points to it.
+# Finished version: one alias and one default.
+apiVersion: kubectl.config.k8s.io/v1
+kind: Preference
+aliases:
+  - name: vp
+    command: get
+    prependArgs:
+      - pods
+    options:
+      - name: selector
+        default: app=vote
+      - name: output
+        default: wide
+defaults:
+  - command: get
+    options:
+      - name: show-labels
+        default: "true"

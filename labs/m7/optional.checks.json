@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "log-reachable-over-localhost",
+      "describe": "The worker container reaches the log-viewer container on localhost port 8080",
+      "run": "kubectl --context kind-k8s-lab exec worker -c worker -- nc -w 3 localhost 8080",
+      "assert": {
+        "contains": "Worker starting"
+      },
+      "hint": "Both containers share the network of the Pod, so the address is localhost, not the Pod IP"
+    },
+    {
+      "id": "worker-port-is-not-open",
+      "describe": "Nothing listens on the declared worker port 8081, because the worker program stopped before it opened it",
+      "run": "kubectl --context kind-k8s-lab exec worker -c log-viewer -- nc -w 2 localhost 8081",
+      "assert": {
+        "exit": 1
+      },
+      "hint": "A containerPort only documents a port; the program decides whether it listens"
+    },
+    {
+      "id": "command-change-is-refused",
+      "describe": "A change to a command of a running Pod is refused",
+      "run": "kubectl --context kind-k8s-lab patch pod worker --type=json -p '[{\"op\":\"replace\",\"path\":\"/spec/containers/0/command\",\"value\":[\"sh\"]}]' 2>&1",
+      "assert": {
+        "contains": "pod updates may not change fields"
+      },
+      "hint": "Delete the Pod and apply it again to change the command"
+    },
+    {
+      "id": "label-change-is-allowed",
+      "describe": "A change of a label is accepted (as a server dry run)",
+      "run": "kubectl --context kind-k8s-lab label pod worker tier=backend --overwrite --dry-run=server",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Labels belong to metadata, which a running Pod accepts changes to"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+node/k8s-lab-control-plane
+node/k8s-lab-worker
+node/k8s-lab-worker2
+node/k8s-lab-worker3

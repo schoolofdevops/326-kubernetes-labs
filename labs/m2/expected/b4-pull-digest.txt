@@ -1,0 +1,5 @@
+localhost:5001/instavote/vote@sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653
+localhost:5001/instavote/vote@sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653: Pulling from instavote/vote
+Digest: sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653
+Status: Image is up to date for localhost:5001/instavote/vote@sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653
+localhost:5001/instavote/vote@sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653

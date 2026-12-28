@@ -1,0 +1,4 @@
+FAIL  init-container-waits-for-the-right-host  (Compare the host name in the until line with the Services: kubectl get services -n instavote)
+FAIL  worker-pod-is-ready  (Fix the host name in labs/m10/work-pod-worker.yaml, then kubectl replace --force -f labs/m10/work-pod-worker.yaml)
+FAIL  worker-reached-the-database  (Read the init container's log: kubectl logs worker -c wait-for-db -n instavote)
+0/3 checks passed

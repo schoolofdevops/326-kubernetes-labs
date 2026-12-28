@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "worker3-is-ready-again",
+      "describe": "The node k8s-lab-worker3 reports Ready",
+      "run": "kubectl --context kind-k8s-lab get node k8s-lab-worker3 -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].status}'",
+      "assert": {
+        "matches": "^True$"
+      },
+      "hint": "Start the kubelet again: docker exec k8s-lab-worker3 systemctl start kubelet, then wait a few seconds"
+    },
+    {
+      "id": "kubelet-active-on-worker3",
+      "describe": "The kubelet service is active on k8s-lab-worker3",
+      "run": "docker exec k8s-lab-worker3 systemctl is-active kubelet",
+      "assert": {
+        "matches": "^active$"
+      },
+      "hint": "docker exec k8s-lab-worker3 systemctl start kubelet"
+    },
+    {
+      "id": "no-node-is-tainted-unreachable",
+      "describe": "No node carries the unreachable taint",
+      "run": "kubectl --context kind-k8s-lab get nodes -o json | jq '[.items[].spec.taints[]? | select(.key==\"node.kubernetes.io/unreachable\")] | length'",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "The taint is removed a few seconds after the node reports Ready"
+    },
+    {
+      "id": "four-nodes-ready",
+      "describe": "All four nodes are Ready",
+      "run": "kubectl --context kind-k8s-lab get nodes -o json | jq '[.items[] | select(.status.conditions[] | select(.type==\"Ready\" and .status==\"True\"))] | length'",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "Run kubectl get nodes and wait for the restarted node"
+    }
+  ]
+}

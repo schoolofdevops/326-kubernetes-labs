@@ -1,0 +1,5 @@
+FAIL  context-is-lab  (Switch with kubectl config use-context kind-k8s-lab)
+FAIL  current-context-sees-four-nodes  (Read kubectl config current-context first; the cluster you are talking to is the one in that context)
+FAIL  current-context-has-zones  (Only the standard lab cluster has the zone labels)
+0/3 checks passed
+1

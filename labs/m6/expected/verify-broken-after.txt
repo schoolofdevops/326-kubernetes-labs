@@ -1,0 +1,5 @@
+pass  script-prints-the-image
+pass  script-path-goes-through-template
+pass  script-prints-exactly-one-line
+3/3 checks passed
+0

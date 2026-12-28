@@ -1,0 +1,11 @@
+# Step 1: the worker as a Pod with nothing but an image.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: worker
+  labels:
+    app: worker
+spec:
+  containers:
+    - name: worker
+      image: localhost:5001/instavote/worker:v1

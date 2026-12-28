@@ -1,0 +1,2 @@
+{"concurrency":1,"health_port":"8081","level":"info","message":"Worker starting","postgres_host":"localhost","redis_host":"localhost","service":"worker","timestamp":"2026-12-28T06:20:04Z"}
+{"error":"failed to connect to Redis: dial tcp [::1]:6379: connect: connection refused","level":"error","message":"Failed to create worker","service":"worker","timestamp":"2026-12-28T06:20:04Z"}

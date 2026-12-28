@@ -1,0 +1,2 @@
+deployment.apps/redis created
+service/redis created

@@ -1,0 +1,4 @@
+pass  file-and-cluster-no-diff
+pass  file-has-the-new-count
+pass  cluster-count-matches-the-file
+3/3 checks passed

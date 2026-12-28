@@ -1,0 +1,3 @@
+k8s-lab-worker2
+CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                     NAMESPACE
+0c51bb08e132a       32ae4344b31d3       3 seconds ago       Running             vote                0                   8de963f69805e       trace-bcf44489b-96ctd   default

@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "service-selector-matches-the-pods",
+      "describe": "The Service selector equals the pod label app.kubernetes.io/name: vote",
+      "run": "kubectl --context kind-k8s-lab get service vote -n instavote -o jsonpath='{.spec.selector.app\\.kubernetes\\.io/name}'",
+      "assert": {
+        "matches": "^vote$"
+      },
+      "hint": "Compare the selector of the Service with the labels of the pods: kubectl get pods -n instavote -L app.kubernetes.io/name"
+    },
+    {
+      "id": "service-has-three-endpoints",
+      "describe": "The Service has three ready addresses behind it",
+      "run": "kubectl --context kind-k8s-lab get endpointslices -n instavote -l kubernetes.io/service-name=vote -o jsonpath='{.items[*].endpoints[*].addresses[0]}' | wc -w",
+      "assert": {
+        "matches": "^ *3$"
+      },
+      "hint": "Read kubectl get endpointslices -n instavote -l kubernetes.io/service-name=vote"
+    },
+    {
+      "id": "web-front-end-answers-again",
+      "describe": "The web front end answers through its Service",
+      "run": "kubectl --context kind-k8s-lab exec worker -c worker -n instavote -- wget -qO- -T 5 http://vote/version",
+      "assert": {
+        "contains": "v3"
+      },
+      "hint": "Fix the selector in labs/m9/work-service-vote.yaml, then kubectl apply -f labs/m9/work-service-vote.yaml"
+    }
+  ]
+}

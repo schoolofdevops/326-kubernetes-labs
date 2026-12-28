@@ -1,0 +1,2 @@
+Kubelet stopped posting node status.
+node.kubernetes.io/unreachable node.kubernetes.io/unreachable

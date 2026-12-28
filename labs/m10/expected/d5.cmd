@@ -1,0 +1,1 @@
+kubectl get pod worker -n instavote -o jsonpath='{range .status.initContainerStatuses[*]}{.name}{"\t"}{.state.running.startedAt}{.state.terminated.startedAt}{"\t"}{.state.terminated.finishedAt}{"\n"}{end}{range .status.containerStatuses[*]}{.name}{"\t"}{.state.running.startedAt}{"\n"}{end}'

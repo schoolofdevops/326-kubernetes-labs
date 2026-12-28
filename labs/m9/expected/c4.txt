@@ -1,0 +1,8 @@
+NAME                        READY   STATUS    RESTARTS   AGE   COMPONENT   VERSION
+pod/vote-7ddf5cf4bb-rdr9x   1/1     Running   0          9s    frontend    v3
+pod/vote-7ddf5cf4bb-sstjm   1/1     Running   0          9s    frontend    v3
+pod/vote-7ddf5cf4bb-v2sxg   1/1     Running   0          9s    frontend    v3
+pod/worker                  2/2     Running   0          9s    worker      v1
+
+NAME           TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   COMPONENT   VERSION
+service/vote   ClusterIP   10.96.222.180   <none>        80/TCP    9s    frontend    v3

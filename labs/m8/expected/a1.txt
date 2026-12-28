@@ -1,0 +1,1 @@
+Error from server (AlreadyExists): error when creating "labs/m8/starter/deployment-vote.yaml": deployments.apps "vote" already exists

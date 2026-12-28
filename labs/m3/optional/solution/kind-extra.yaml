@@ -1,0 +1,14 @@
+# A small second cluster for trying out the node settings kind supports.
+# Add to the worker: a label tier=frontend, and a published port (node port 30090 on your machine's port 8090).
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: k8s-lab-2
+nodes:
+  - role: control-plane
+  - role: worker
+    labels:
+      tier: frontend
+    extraPortMappings:
+      - containerPort: 30090
+        hostPort: 8090
+        listenAddress: "127.0.0.1"

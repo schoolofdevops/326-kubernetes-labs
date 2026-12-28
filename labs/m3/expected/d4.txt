@@ -1,0 +1,5 @@
+NAME                    STATUS   ROLES           AGE   VERSION   ZONE
+k8s-lab-control-plane   Ready    control-plane   34s   v1.38.0   
+k8s-lab-worker          Ready    <none>          25s   v1.38.0   zone-a
+k8s-lab-worker2         Ready    <none>          25s   v1.38.0   zone-b
+k8s-lab-worker3         Ready    <none>          25s   v1.38.0   zone-c

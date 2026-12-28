@@ -1,0 +1,17 @@
+# The Service in front of the web front end pods, as it runs now in the default namespace.
+# Complete the three TODO markers; the finished file is solution/service-vote.yaml.
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote
+  # TODO 1: put the Service in the namespace instavote.
+  labels:
+    # TODO 2: replace "app: vote" with the four recommended labels (same values as the Deployment).
+    app: vote
+spec:
+  selector:
+    # TODO 3: select the pods by the one label app.kubernetes.io/name: vote.
+    app: vote
+  ports:
+    - port: 80
+      targetPort: 8080

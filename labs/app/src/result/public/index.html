@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Voting Results</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 90%;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        .status {
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+        .status.connected {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.disconnected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .results {
+            margin-top: 30px;
+        }
+        .result-item {
+            margin-bottom: 30px;
+        }
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .result-label {
+            font-size: 1.3em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .result-icon {
+            font-size: 1.5em;
+        }
+        .result-votes {
+            font-size: 1.3em;
+            color: #666;
+        }
+        .result-bar {
+            height: 40px;
+            background: #e9ecef;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .result-fill {
+            height: 100%;
+            transition: width 0.5s ease;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: bold;
+        }
+        .result-fill.cats {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        .result-fill.dogs {
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+        }
+        .total-votes {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            font-size: 1.2em;
+            color: #333;
+        }
+        .total-votes strong {
+            font-size: 1.5em;
+            color: #667eea;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .updating {
+            animation: pulse 1s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Voting Results</h1>
+        <div class="subtitle">Real-time vote tracking</div>
+
+        <div class="status" id="status">
+            <span id="status-text">Connecting...</span>
+        </div>
+
+        <div class="results">
+            <div class="result-item">
+                <div class="result-header">
+                    <div class="result-label">
+                        <span class="result-icon">🐱</span>
+                        <span>Cats</span>
+                    </div>
+                    <div class="result-votes">
+                        <span id="cats-votes">0</span> votes
+                    </div>
+                </div>
+                <div class="result-bar">
+                    <div class="result-fill cats" id="cats-bar" style="width: 0%">
+                        <span id="cats-percent">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-item">
+                <div class="result-header">
+                    <div class="result-label">
+                        <span class="result-icon">🐶</span>
+                        <span>Dogs</span>
+                    </div>
+                    <div class="result-votes">
+                        <span id="dogs-votes">0</span> votes
+                    </div>
+                </div>
+                <div class="result-bar">
+                    <div class="result-fill dogs" id="dogs-bar" style="width: 0%">
+                        <span id="dogs-percent">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="total-votes">
+            Total Votes: <strong id="total-votes">0</strong>
+        </div>
+    </div>
+
+    <script>
+        let ws;
+        let reconnectTimeout;
+
+        function updateResults(data) {
+            const total = data.total || 0;
+            const cats = data.cats || 0;
+            const dogs = data.dogs || 0;
+
+            const catsPercent = total > 0 ? Math.round((cats / total) * 100) : 0;
+            const dogsPercent = total > 0 ? Math.round((dogs / total) * 100) : 0;
+
+            // Update vote counts
+            document.getElementById('cats-votes').textContent = cats;
+            document.getElementById('dogs-votes').textContent = dogs;
+            document.getElementById('total-votes').textContent = total;
+
+            // Update bars
+            const catsBar = document.getElementById('cats-bar');
+            const dogsBar = document.getElementById('dogs-bar');
+
+            catsBar.style.width = catsPercent + '%';
+            dogsBar.style.width = dogsPercent + '%';
+
+            document.getElementById('cats-percent').textContent = catsPercent + '%';
+            document.getElementById('dogs-percent').textContent = dogsPercent + '%';
+        }
+
+        function updateStatus(connected) {
+            const status = document.getElementById('status');
+            const statusText = document.getElementById('status-text');
+
+            if (connected) {
+                status.className = 'status connected';
+                statusText.textContent = '● Connected - Live Updates';
+            } else {
+                status.className = 'status disconnected';
+                statusText.textContent = '● Disconnected - Reconnecting...';
+            }
+        }
+
+        function connect() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws`;
+
+            ws = new WebSocket(wsUrl);
+
+            ws.onopen = () => {
+                console.log('WebSocket connected');
+                updateStatus(true);
+                if (reconnectTimeout) {
+                    clearTimeout(reconnectTimeout);
+                    reconnectTimeout = null;
+                }
+            };
+
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                updateResults(data);
+            };
+
+            ws.onclose = () => {
+                console.log('WebSocket disconnected');
+                updateStatus(false);
+                // Reconnect after 5 seconds
+                reconnectTimeout = setTimeout(connect, 5000);
+            };
+
+            ws.onerror = (error) => {
+                console.error('WebSocket error:', error);
+                ws.close();
+            };
+        }
+
+        // Fetch initial results via HTTP
+        async function fetchInitialResults() {
+            try {
+                const response = await fetch('/results');
+                const data = await response.json();
+                updateResults(data);
+            } catch (error) {
+                console.error('Failed to fetch initial results:', error);
+            }
+        }
+
+        // Start
+        fetchInitialResults();
+        connect();
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  2m4s                 default-scheduler  Successfully assigned instavote/vote-7b79c758df-8krt2 to k8s-lab-worker3
+  Warning  Unhealthy  91s (x10 over 109s)  kubelet            spec.containers{vote}: Startup probe failed: Get "http://10.244.1.20:8080/health": dial tcp 10.244.1.20:8080: connect: connection refused
+  Warning  Unhealthy  50s (x7 over 65s)    kubelet            spec.containers{vote}: Readiness probe failed: HTTP probe failed with statuscode: 503
+  Warning  Unhealthy  33s (x5 over 43s)    kubelet            spec.containers{vote}: Readiness probe failed: Get "http://10.244.1.20:8080/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+  Warning  Unhealthy  30s (x3 over 40s)    kubelet            spec.containers{vote}: Liveness probe failed: Get "http://10.244.1.20:8080/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+  Normal   Killing    30s                  kubelet            spec.containers{vote}: Container vote failed liveness probe, will be restarted
+  Normal   Pulled     0s (x2 over 110s)    kubelet            spec.containers{vote}: Container image "localhost:5001/instavote/vote:v3" already present on machine and can be accessed by the pod
+  Normal   Created    0s (x2 over 110s)    kubelet            spec.containers{vote}: Container created
+  Normal   Started    0s (x2 over 110s)    kubelet            spec.containers{vote}: Container started

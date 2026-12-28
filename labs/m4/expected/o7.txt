@@ -1,0 +1,6 @@
+localhost:5001/instavote/vote:v2
+NAME                    READY   STATUS    RESTARTS   AGE
+vote-74f4f9dccc-94t2k   1/1     Running   0          1s
+vote-74f4f9dccc-gbnt7   1/1     Running   0          2m19s
+vote-74f4f9dccc-ktppj   1/1     Running   0          2m19s
+vote-74f4f9dccc-xgn86   1/1     Running   0          2m17s

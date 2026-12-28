@@ -1,0 +1,4 @@
+REPOSITORY                      TAG       DIGEST                                                                    IMAGE ID       CREATED          SIZE
+localhost:5001/instavote/vote   v2        sha256:86b98ababd966962cd1711dc2708cd795fa3cdea08221875af209a6da060b4bc   86b98ababd96   7 minutes ago    216MB
+localhost:5001/instavote/vote   stable    sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653   c23748b83bdc   18 minutes ago   216MB
+localhost:5001/instavote/vote   v1        sha256:c23748b83bdca97be036f1cbe2c0ea160de66ed335903d081078ad500d590653   c23748b83bdc   18 minutes ago   216MB

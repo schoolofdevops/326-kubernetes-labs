@@ -1,0 +1,5 @@
+pod "vote-74f4f9dccc-94t2k" deleted from default namespace
+pod/vote-74f4f9dccc-gbnt7 condition met
+pod/vote-74f4f9dccc-ktppj condition met
+pod/vote-74f4f9dccc-m55gr condition met
+pod/vote-74f4f9dccc-xgn86 condition met

@@ -1,0 +1,6 @@
+10.96.255.233
+NAME                    IP
+vote-74f4f9dccc-gbnt7   10.244.1.28
+vote-74f4f9dccc-ktppj   10.244.2.16
+vote-74f4f9dccc-m55gr   10.244.1.32
+vote-74f4f9dccc-xgn86   10.244.3.16

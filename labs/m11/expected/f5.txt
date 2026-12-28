@@ -1,0 +1,7 @@
+49:          livenessProbe:
+50-            httpGet:
+51-              path: /health
+52-              port: 8080
+53-            periodSeconds: 2
+54-            timeoutSeconds: 2
+55-            failureThreshold: 1

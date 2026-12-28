@@ -1,0 +1,5 @@
+68s         Warning   Unhealthy   pod/vote-5867ff6884-fkbfq   Readiness probe failed: Get "http://10.244.3.24:8080/ready": dial tcp 10.244.3.24:8080: connect: connection refused
+61s         Warning   Unhealthy   pod/vote-5867ff6884-jrmt6   Liveness probe failed: Get "http://10.244.1.22:8080/health": dial tcp 10.244.1.22:8080: connect: connection refused
+44s         Warning   Unhealthy   pod/vote-7b79c758df-vkdws   Startup probe failed: Get "http://10.244.3.25:8080/health": dial tcp 10.244.3.25:8080: connect: connection refused
+42s         Warning   Unhealthy   pod/vote-5867ff6884-jrmt6   Readiness probe failed: Get "http://10.244.1.22:8080/ready": dial tcp 10.244.1.22:8080: connect: connection refused
+5s          Warning   Unhealthy   pod/db-d4489bc4-qxcwc       Readiness probe failed: dial tcp 10.244.3.26:5432: connect: connection refused

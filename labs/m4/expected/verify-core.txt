@@ -1,0 +1,12 @@
+pass  deployment-has-four-ready-copies
+pass  deployment-runs-image-v2
+pass  four-running-pods-carry-the-label
+pass  service-selects-the-label-and-maps-the-port
+pass  service-has-four-ready-endpoints
+pass  service-answers-with-v2-inside-the-cluster
+pass  service-spreads-requests-over-pods
+pass  objects-were-applied-from-files
+pass  image-v2-is-in-the-registry
+pass  context-is-lab
+10/10 checks passed
+0
