@@ -1,0 +1,4 @@
+pod/debug-restarts condition met
+  HTTP/1.1 404 NOT FOUND
+wget: server returned error: HTTP/1.1 404 NOT FOUND
+{"status":"healthy"}

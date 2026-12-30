@@ -1,0 +1,2 @@
+pod/debug-image configured
+pod/debug-image condition met

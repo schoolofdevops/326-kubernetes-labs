@@ -1,0 +1,5 @@
+replicaset.apps "vote-demo" deleted from instavote namespace
+pod/vote-demo-j7zgp condition met
+pod/vote-demo-lncjq condition met
+pod/vote-demo-tkqfw condition met
+No resources found in instavote namespace.

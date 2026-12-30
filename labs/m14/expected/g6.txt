@@ -1,0 +1,3 @@
+deployment.apps/vote scaled
+deployment.apps/vote unlabeled
+deployment "vote" successfully rolled out

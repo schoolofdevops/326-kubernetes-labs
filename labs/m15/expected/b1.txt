@@ -1,0 +1,3 @@
+The ReplicaSet "vote-demo" is invalid: 
+* spec.selector: Required value
+* spec.template.metadata.labels: Invalid value: null: `selector` does not match template `labels`

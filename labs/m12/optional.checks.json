@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "restart-policies-behave",
+      "describe": "Never, OnFailure and exit code 0 give Failed, restarted and Succeeded",
+      "run": "labs/m12/check.sh restart-policies",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "Apply labs/m12/optional/pods-restart-policy.yaml and wait 30 seconds"
+    },
+    {
+      "id": "conditions-reach-ready",
+      "describe": "A pod's conditions Initialized, ContainersReady and Ready all reach True",
+      "run": "labs/m12/check.sh conditions",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "Apply labs/m12/optional/pod-conditions.yaml and wait for Ready"
+    },
+    {
+      "id": "web-pods-unchanged",
+      "describe": "The web Deployment still has three ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "worker-pod-ready",
+      "describe": "The Pod worker is Ready",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].status}'",
+      "assert": {
+        "matches": "^True$"
+      },
+      "hint": "kubectl get pod worker -n instavote"
+    },
+    {
+      "id": "no-leftover-demo-pods",
+      "describe": "No demo pod is left behind",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l 'app.kubernetes.io/name in (restart-demo,conditions-demo)' --no-headers 2>/dev/null | wc -l",
+      "assert": {
+        "matches": "^ *0$"
+      },
+      "hint": "kubectl delete pod restart-never restart-onfailure restart-onfailure-ok conditions-demo -n instavote"
+    }
+  ]
+}

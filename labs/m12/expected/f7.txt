@@ -1,0 +1,6 @@
+pod/shell-start created
+pod/shell-start condition met
+pass  shell-start-pod-exists
+pass  start-command-has-trap
+pass  shell-start-stops-fast
+3/3 checks passed

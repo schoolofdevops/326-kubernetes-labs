@@ -1,0 +1,1 @@
+kubectl logs debug-restarts -n instavote --previous | tail -n 3; kubectl get pod debug-restarts -n instavote -o jsonpath='{.status.containerStatuses[0].lastState.terminated.exitCode}{" "}{.status.containerStatuses[0].lastState.terminated.reason}{"\n"}'

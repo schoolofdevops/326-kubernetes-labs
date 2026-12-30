@@ -1,0 +1,1 @@
+sleep 30; kubectl get pods -n instavote -l app.kubernetes.io/name=restart-demo -o custom-columns='NAME:.metadata.name,POLICY:.spec.restartPolicy,PHASE:.status.phase,RESTARTS:.status.containerStatuses[0].restartCount'

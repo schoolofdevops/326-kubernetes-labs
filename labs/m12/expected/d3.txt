@@ -1,0 +1,3 @@
+pod "vote-68bb65894c-djdvs" deleted from instavote namespace
+NAME                    READY   STATUS        RESTARTS   AGE
+vote-68bb65894c-djdvs   1/1     Terminating   0          8s

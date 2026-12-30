@@ -1,0 +1,2 @@
+pod/vote-68bb65894c-djdvs condition met
+pod gone after 12 seconds

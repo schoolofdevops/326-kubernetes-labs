@@ -1,0 +1,3 @@
+I1230 06:27:36.591862  399542 round_trippers.go:527] "Request" verb="GET" url="https://127.0.0.1:38719/apis/apps/v1/namespaces/instavote/deployments/vote" headers=<
+	Accept: application/json;as=Table;v=v1;g=meta.k8s.io,application/json;as=Table;v=v1beta1;g=meta.k8s.io,application/json
+I1230 06:27:36.603485  399542 round_trippers.go:632] "Response" status="200 OK" headers=<

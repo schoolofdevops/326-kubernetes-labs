@@ -1,0 +1,4 @@
+pass  path-file-exists
+pass  path-uses-served-version
+pass  path-reads-the-deployment
+3/3 checks passed

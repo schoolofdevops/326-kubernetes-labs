@@ -1,0 +1,1 @@
+I1230 06:27:16.673059  398667 round_trippers.go:632] "Response" verb="GET" url="https://127.0.0.1:38719/apis/apps/v1/namespaces/instavote/deployments/vote" status="200 OK" milliseconds=8

@@ -1,0 +1,4 @@
+namespaces	false	create,delete,get,list,patch,update,watch
+nodes	false	create,delete,deletecollection,get,list,patch,update,watch
+pods	true	create,delete,deletecollection,get,list,patch,update,watch
+pods/log	true	get

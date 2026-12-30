@@ -1,0 +1,1 @@
+POD=$(kubectl get pods -n instavote -l app.kubernetes.io/name=vote -o name | head -n 1); kubectl debug $POD -n instavote --copy-to=vote-copy --container=vote --share-processes=false --set-image=vote=localhost:5001/instavote/vote:v2

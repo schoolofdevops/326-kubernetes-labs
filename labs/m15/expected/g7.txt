@@ -1,0 +1,5 @@
+pass  worker-pod-running
+pass  guard-selects-by-name
+pass  worker-has-no-owner
+pass  guard-owns-two-of-its-own-pods
+4/4 checks passed

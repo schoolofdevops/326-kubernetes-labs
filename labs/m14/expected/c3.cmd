@@ -1,0 +1,1 @@
+curl -s --get --data-urlencode 'labelSelector=app.kubernetes.io/name=vote' http://127.0.0.1:8001/api/v1/namespaces/instavote/pods | jq -r '"list resourceVersion: " + .metadata.resourceVersion, (.items[].metadata | "\(.name) \(.ownerReferences[0].kind)")'

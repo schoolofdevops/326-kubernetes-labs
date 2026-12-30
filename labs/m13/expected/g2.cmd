@@ -1,0 +1,1 @@
+NDP=$(kubectl get pods -n instavote -l app.kubernetes.io/managed-by=kubectl-debug -o name); kubectl wait --for=jsonpath='{.status.phase}'=Succeeded $NDP -n instavote --timeout=60s && kubectl logs $NDP -n instavote

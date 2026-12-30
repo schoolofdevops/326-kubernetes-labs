@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "prestop-sleeps-10",
+      "describe": "The container vote has a preStop hook that sleeps 10 seconds",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].lifecycle.preStop.sleep.seconds}'",
+      "assert": {
+        "matches": "^10$"
+      },
+      "hint": "TODO 1 of labs/m12/starter/deployment-vote.yaml adds the preStop hook; apply the file again"
+    },
+    {
+      "id": "poststart-hook-set",
+      "describe": "The container vote has a postStart hook",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].lifecycle.postStart.exec.command[0]}'",
+      "assert": {
+        "matches": "^sh$"
+      },
+      "hint": "TODO 1 also adds the postStart hook"
+    },
+    {
+      "id": "grace-period-20",
+      "describe": "The pod template sets terminationGracePeriodSeconds to 20",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.terminationGracePeriodSeconds}'",
+      "assert": {
+        "matches": "^20$"
+      },
+      "hint": "TODO 2 sets terminationGracePeriodSeconds: 20 in the pod template"
+    },
+    {
+      "id": "deployment-equals-solution",
+      "describe": "The Deployment in the cluster matches labs/m12/solution/deployment-vote.yaml",
+      "run": "kubectl --context kind-k8s-lab diff -f labs/m12/solution/deployment-vote.yaml >/dev/null 2>&1; echo $?",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "Compare your file with the solution: kubectl diff -f labs/m12/starter/deployment-vote.yaml"
+    },
+    {
+      "id": "three-web-pods-ready",
+      "describe": "The Deployment vote has three ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "Wait for the rollout: kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "poststart-line-in-log",
+      "describe": "A web pod logged the postStart line",
+      "run": "kubectl --context kind-k8s-lab logs -l app.kubernetes.io/name=vote -n instavote --tail=50 | grep -c 'postStart hook ran'",
+      "assert": {
+        "matches": "^[1-9]"
+      },
+      "hint": "The line is written when a container starts: roll out the solution file and read kubectl logs"
+    },
+    {
+      "id": "inflight-request-answered",
+      "describe": "A request that is on its way when its pod is deleted still gets its answer",
+      "run": "labs/m12/check.sh inflight",
+      "assert": {
+        "matches": "^answered$"
+      },
+      "hint": "The preStop hook keeps the pod running for 10 seconds after the delete: check the lifecycle block"
+    }
+  ]
+}

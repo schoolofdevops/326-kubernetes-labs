@@ -1,0 +1,3 @@
+pod/restart-never created
+pod/restart-onfailure created
+pod/restart-onfailure-ok created

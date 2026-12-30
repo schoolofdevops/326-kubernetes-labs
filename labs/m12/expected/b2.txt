@@ -1,0 +1,2 @@
+pod "vote-55db75f757-956l8" deleted from instavote namespace
+pod gone after 1 seconds

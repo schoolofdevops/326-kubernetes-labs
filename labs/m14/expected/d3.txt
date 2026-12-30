@@ -1,0 +1,3 @@
+/apis/apps/v1/namespaces/instavote/deployments/vote
+/api/v1/namespaces/instavote/pods/worker
+/api/v1/nodes/k8s-lab-worker

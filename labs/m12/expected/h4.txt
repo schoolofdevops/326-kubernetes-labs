@@ -1,0 +1,6 @@
+pass  restart-policies-behave
+pass  conditions-reach-ready
+pass  web-pods-unchanged
+pass  worker-pod-ready
+pass  no-leftover-demo-pods
+5/5 checks passed

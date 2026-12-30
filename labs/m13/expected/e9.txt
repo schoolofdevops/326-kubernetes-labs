@@ -1,0 +1,4 @@
+pod "debug-crash" deleted from instavote namespace
+pod "debug-image" deleted from instavote namespace
+pod "debug-noshell" deleted from instavote namespace
+pod "debug-restarts" deleted from instavote namespace

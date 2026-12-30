@@ -1,0 +1,5 @@
+pass  no-leftover-replicasets
+pass  only-worker-is-unowned
+pass  orphan-delete-leaves-pods
+pass  bare-pod-is-acquired-and-removed
+4/4 checks passed

@@ -1,0 +1,15 @@
+# A bare Pod: no controller owns it. Its labels match the selector of the ReplicaSet vote-demo.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vote-bare
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote-demo
+    app.kubernetes.io/part-of: instavote
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: sleeper
+      image: localhost:5001/instavote/worker:v1
+      command: ["sleep", "3600"]

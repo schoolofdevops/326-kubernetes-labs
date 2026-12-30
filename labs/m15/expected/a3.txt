@@ -1,0 +1,10 @@
+[
+  {
+    "apiVersion": "apps/v1",
+    "blockOwnerDeletion": true,
+    "controller": true,
+    "kind": "ReplicaSet",
+    "name": "vote-68bb65894c",
+    "uid": "be8f7971-20ad-48a4-b4f8-d5dd491e4b05"
+  }
+]

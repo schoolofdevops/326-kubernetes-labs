@@ -1,0 +1,5 @@
+1:# A web front end Pod whose start command was changed. Apply it as it is, read the exit code and the log (the Optional section on
+2:# a wrong command), then correct the command in your working copy and replace the Pod with it.
+6:  name: debug-command
+9:    app.kubernetes.io/name: debug-command
+17:      command: ["gunicorn", "--bind", "0.0.0.0:8080", "app:app"]

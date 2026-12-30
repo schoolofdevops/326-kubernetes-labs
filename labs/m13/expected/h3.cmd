@@ -1,0 +1,1 @@
+sleep 5; IP=$(kubectl get pod vote-copy -n instavote -o jsonpath='{.status.podIP}'); kubectl exec worker -c worker -n instavote -- wget -qO- "http://$IP:8080/version"; kubectl exec worker -c worker -n instavote -- wget -qO- http://vote/version

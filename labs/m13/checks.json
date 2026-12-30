@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "web-deployment-unchanged",
+      "describe": "The Deployment vote in the cluster matches the application as the next module starts",
+      "run": "kubectl --context kind-k8s-lab diff -f labs/app/checkpoints/m14/deployment-vote.yaml >/dev/null 2>&1; echo $?",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "This module changes no part of the Deployment vote; run labs/m13/setup.sh to bring it back"
+    },
+    {
+      "id": "three-web-pods-ready",
+      "describe": "The Deployment vote has three ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "worker-pod-ready",
+      "describe": "The Pod worker is Ready with both containers",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].status}'",
+      "assert": {
+        "matches": "^True$"
+      },
+      "hint": "kubectl get pod worker -n instavote"
+    },
+    {
+      "id": "fixed-pods-run",
+      "describe": "The solution files of Parts A, B and D start Pods that become Ready",
+      "run": "labs/m13/check.sh fixes",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "Fix the fault in each starter file (a wrong image tag, a missing REDIS_PORT, a wrong probe path) and replace the Pod with kubectl replace --force -f"
+    },
+    {
+      "id": "probe-path-holds",
+      "describe": "The Pod debug-restarts runs for 25 seconds without a restart",
+      "run": "labs/m13/check.sh restarts-hold",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "The liveness probe of debug-restarts must ask for /health, a path the web front end serves"
+    },
+    {
+      "id": "debug-container-in-noshell-pod",
+      "describe": "An ephemeral container shows the process of an image that has no shell",
+      "run": "labs/m13/check.sh ephemeral",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "kubectl debug debug-noshell -n instavote --image=busybox:1.37.0 --target=app -c debugger -- ps"
+    },
+    {
+      "id": "cp-copies-worker-log",
+      "describe": "kubectl cp copies the log file out of the container worker",
+      "run": "labs/m13/check.sh cp",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "kubectl cp instavote/worker:/shared/worker.log -c worker labs/m13/work-worker.log"
+    }
+  ]
+}

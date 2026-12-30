@@ -1,0 +1,7 @@
+LAST SEEN          TYPE      REASON      OBJECT               MESSAGE
+18s                Normal    Scheduled   Pod/debug-restarts   Successfully assigned instavote/debug-restarts to k8s-lab-worker
+1s (x2 over 19s)   Normal    Pulled      Pod/debug-restarts   Container image "localhost:5001/instavote/vote:v3" already present on machine and can be accessed by the pod
+1s (x2 over 19s)   Normal    Created     Pod/debug-restarts   Container created
+1s (x2 over 19s)   Normal    Started     Pod/debug-restarts   Container started
+1s (x3 over 13s)   Warning   Unhealthy   Pod/debug-restarts   Liveness probe failed: HTTP probe failed with statuscode: 404
+1s                 Normal    Killing     Pod/debug-restarts   Container vote failed liveness probe, will be restarted

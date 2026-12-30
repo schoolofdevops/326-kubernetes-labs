@@ -1,0 +1,4 @@
+LAST SEEN          TYPE      REASON   OBJECT            MESSAGE
+14s                Warning   Failed   Pod/debug-image   Error: ImagePullBackOff
+0s (x2 over 15s)   Warning   Failed   Pod/debug-image   Failed to pull image "localhost:5001/instavote/vote:v33": rpc error: code = NotFound desc = failed to pull and unpack image "localhost:5001/instavote/vote:v33": failed to resolve reference "localhost:5001/instavote/vote:v33": localhost:5001/instavote/vote:v33: not found
+0s (x2 over 15s)   Warning   Failed   Pod/debug-image   Error: ErrImagePull

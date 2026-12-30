@@ -1,0 +1,2 @@
+pod "shell-start" deleted from instavote namespace
+deleted after 16 seconds

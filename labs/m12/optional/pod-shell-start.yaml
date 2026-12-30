@@ -1,0 +1,16 @@
+# A small service that "runs" for an hour. The start command is a shell script with two lines, so the shell stays as process 1
+# and the program (sleep) runs as its child.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: shell-start
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: shell-start
+    app.kubernetes.io/part-of: instavote
+spec:
+  terminationGracePeriodSeconds: 15
+  containers:
+    - name: app
+      image: redis:7.4-alpine
+      command: ["sh", "-c", "sleep 3600; echo done"]

@@ -1,0 +1,1 @@
+kubectl get pods -n instavote -l 'app.kubernetes.io/name in (vote-demo,vote-demo-out)' -o custom-columns='NAME:.metadata.name,NAME_LABEL:.metadata.labels.app\.kubernetes\.io/name,OWNER:.metadata.ownerReferences[0].name'

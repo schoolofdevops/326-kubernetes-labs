@@ -1,0 +1,21 @@
+# A web front end Pod for the second debugging exercise. Apply it as it is, find out why it keeps stopping (Part B),
+# then correct the fault in this file and replace the Pod with it.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: debug-crash
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: debug-crash
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: debug
+spec:
+  terminationGracePeriodSeconds: 5
+  containers:
+    - name: vote
+      image: localhost:5001/instavote/vote:v3
+      env:
+        - name: REDIS_HOST
+          value: redis
+      ports:
+        - containerPort: 8080

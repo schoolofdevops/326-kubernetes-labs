@@ -1,0 +1,15 @@
+[2026-12-28 15:02:08 +0000] [1] [INFO] Starting gunicorn 21.2.0
+[2026-12-28 15:02:08 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+[2026-12-28 15:02:08 +0000] [1] [INFO] Using worker: sync
+[2026-12-28 15:02:08 +0000] [14] [INFO] Booting worker with pid: 14
+[2026-12-28 15:02:08 +0000] [15] [INFO] Booting worker with pid: 15
+{"timestamp": "2026-12-28T15:02:09.060387Z", "level": "INFO", "message": "Connected to Redis at redis:6379", "service": "vote"}
+{"timestamp": "2026-12-28T15:02:18.031969Z", "level": "INFO", "message": "Connected to Redis at redis:6379", "service": "vote"}
+{"timestamp": "2026-12-28T15:02:33.014149Z", "level": "INFO", "message": "Shutdown signal received, cleaning up...", "service": "vote"}
+{"timestamp": "2026-12-28T15:02:33.014172Z", "level": "INFO", "message": "Shutdown signal received, cleaning up...", "service": "vote"}
+{"timestamp": "2026-12-28T15:02:33.014366Z", "level": "INFO", "message": "Shutdown complete", "service": "vote"}
+{"timestamp": "2026-12-28T15:02:33.014411Z", "level": "INFO", "message": "Shutdown complete", "service": "vote"}
+[2026-12-28 15:02:33 +0000] [1] [INFO] Handling signal: term
+[2026-12-28 15:02:33 +0000] [15] [INFO] Worker exiting (pid: 15)
+[2026-12-28 15:02:33 +0000] [14] [INFO] Worker exiting (pid: 14)
+[2026-12-28 15:02:33 +0000] [1] [INFO] Shutting down: Master

@@ -1,0 +1,1 @@
+kubectl wait --for=jsonpath='{.status.ephemeralContainerStatuses[0].state.terminated.reason}'=Completed pod/debug-restarts -n instavote --timeout=60s && kubectl logs debug-restarts -n instavote -c debugger

@@ -1,0 +1,1 @@
+{"name":"deployments","namespaced":true,"verbs":["create","delete","deletecollection","get","list","patch","update","watch"]}

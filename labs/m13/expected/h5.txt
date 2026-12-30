@@ -1,0 +1,6 @@
+pass  node-debug-pod-reads-node
+pass  copy-answers-with-other-image
+pass  web-pods-unchanged
+pass  no-leftover-node-debugger
+pass  no-leftover-copy
+5/5 checks passed

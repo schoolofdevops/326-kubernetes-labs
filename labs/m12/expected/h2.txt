@@ -1,0 +1,7 @@
+Pending  PodReadyToStartContainers=False Initialized=False Ready=False ContainersReady=False PodScheduled=True 
+Pending  PodReadyToStartContainers=True Initialized=False Ready=False ContainersReady=False PodScheduled=True 
+Pending  PodReadyToStartContainers=True Initialized=False Ready=False ContainersReady=False PodScheduled=True 
+Running  PodReadyToStartContainers=True Initialized=True Ready=False ContainersReady=False PodScheduled=True 
+Running  PodReadyToStartContainers=True Initialized=True Ready=False ContainersReady=False PodScheduled=True 
+Running  PodReadyToStartContainers=True Initialized=True Ready=False ContainersReady=False PodScheduled=True 
+Running  PodReadyToStartContainers=True Initialized=True Ready=True ContainersReady=True PodScheduled=True 

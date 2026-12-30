@@ -1,0 +1,4 @@
+replicaset.apps "vote-demo" deleted from instavote namespace
+pod/vote-demo-nnh44 condition met
+pod/vote-demo-p47qz condition met
+pod/vote-demo-xtmtq condition met

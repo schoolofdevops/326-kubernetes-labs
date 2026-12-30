@@ -1,0 +1,1 @@
+pod "vote-copy" deleted from instavote namespace

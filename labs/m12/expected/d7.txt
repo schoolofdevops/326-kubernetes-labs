@@ -1,0 +1,6 @@
+REASON      MESSAGE
+Scheduled   Successfully assigned instavote/vote-68bb65894c-djdvs to k8s-lab-worker
+Pulled      Container image "localhost:5001/instavote/vote:v3" already present on machine and can be accessed by the pod
+Created     Container created
+Started     Container started
+Killing     Stopping container vote

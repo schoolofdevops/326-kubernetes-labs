@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "replicas-back-to-three",
+      "describe": "The Deployment vote is back at three ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.replicas} {.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3 3$"
+      },
+      "hint": "kubectl scale deployment vote -n instavote --replicas=3"
+    },
+    {
+      "id": "generation-observed",
+      "describe": "The controller has seen the latest generation (generation equals observedGeneration)",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.metadata.generation} {.status.observedGeneration}' | awk '{ if ($1 == $2) print \"same\"; else print \"differ\" }'",
+      "assert": {
+        "matches": "^same$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "lab-label-removed",
+      "describe": "The label lab added in the walk is gone",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.metadata.labels.lab}' | wc -c | tr -d ' '",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "kubectl label deployment vote -n instavote lab-"
+    },
+    {
+      "id": "verbose-shows-the-path",
+      "describe": "kubectl -v=6 prints the URL of a get",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -v=6 2>&1 | grep -c '/apis/apps/v1/namespaces/instavote/deployments/vote'",
+      "assert": {
+        "matches": "^1$"
+      },
+      "hint": "kubectl get deployment vote -n instavote -v=6"
+    }
+  ]
+}

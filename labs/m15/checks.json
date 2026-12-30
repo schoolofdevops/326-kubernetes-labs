@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "web-deployment-unchanged",
+      "describe": "The Deployment vote in the cluster matches the application as the next module starts",
+      "run": "kubectl --context kind-k8s-lab diff -f labs/app/checkpoints/m16/deployment-vote.yaml >/dev/null 2>&1; echo $?",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "This module changes no part of the Deployment vote; run labs/m15/setup.sh to bring it back"
+    },
+    {
+      "id": "three-web-pods-ready",
+      "describe": "The Deployment vote has three ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "web-replicaset-owned-by-deployment",
+      "describe": "The ReplicaSet of the Deployment vote names the Deployment as its owner",
+      "run": "kubectl --context kind-k8s-lab get replicaset -n instavote -l app.kubernetes.io/name=vote -o jsonpath='{.items[0].metadata.ownerReferences[0].kind} {.items[0].metadata.ownerReferences[0].name}'",
+      "assert": {
+        "matches": "^Deployment vote$"
+      },
+      "hint": "kubectl get replicaset -n instavote -l app.kubernetes.io/name=vote -o yaml"
+    },
+    {
+      "id": "worker-pod-ready-and-unowned",
+      "describe": "The Pod worker is Ready and no controller owns it",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].status}{.metadata.ownerReferences}'",
+      "assert": {
+        "matches": "^True$"
+      },
+      "hint": "kubectl get pod worker -n instavote -o jsonpath='{.metadata.ownerReferences}'"
+    },
+    {
+      "id": "demo-replicaset-deleted-with-its-pods",
+      "describe": "The ReplicaSet vote-demo and its pods are gone after the delete",
+      "run": "kubectl --context kind-k8s-lab get replicaset,pods -n instavote -l app.kubernetes.io/name=vote-demo -o name | wc -l | tr -d ' '",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "kubectl delete replicaset vote-demo -n instavote"
+    },
+    {
+      "id": "solution-replicaset-valid",
+      "describe": "The finished ReplicaSet file is accepted by the API server",
+      "run": "kubectl --context kind-k8s-lab apply --dry-run=server -f labs/m15/solution/replicaset-vote-demo.yaml >/dev/null 2>&1; echo $?",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "In labs/m15/starter/replicaset-vote-demo.yaml add spec.selector.matchLabels (TODO 1) and the template labels (TODO 2); the finished file is labs/m15/solution/replicaset-vote-demo.yaml"
+    },
+    {
+      "id": "reconciliation-behaviour",
+      "describe": "The finished ReplicaSet replaces a deleted pod, releases a relabelled pod, and takes it back",
+      "run": "bash labs/m15/check.sh reconcile",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "Apply labs/m15/solution/replicaset-vote-demo.yaml, then delete and relabel a pod and watch kubectl get pods"
+    }
+  ]
+}

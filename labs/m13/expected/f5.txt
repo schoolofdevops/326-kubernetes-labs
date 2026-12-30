@@ -1,0 +1,4 @@
+pass  wrong-command-pod-exists
+FAIL  command-starts-gunicorn  (The log names the file python could not open; the image's own start command is gunicorn --bind 0.0.0.0:8080 app:app. Fix the command in the working file and replace the Pod)
+FAIL  wrong-command-pod-ready  (Replace the Pod with the fixed file: kubectl replace --force -f labs/m13/work-pod-wrong-command.yaml)
+1/3 checks passed

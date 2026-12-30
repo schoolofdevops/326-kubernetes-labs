@@ -1,0 +1,9 @@
+pass  context-is-lab
+pass  web-deployment-unchanged
+pass  three-web-pods-ready
+pass  web-replicaset-owned-by-deployment
+pass  worker-pod-ready-and-unowned
+pass  demo-replicaset-deleted-with-its-pods
+pass  solution-replicaset-valid
+pass  reconciliation-behaviour
+8/8 checks passed

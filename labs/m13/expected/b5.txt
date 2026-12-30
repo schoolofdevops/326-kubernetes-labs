@@ -1,0 +1,3 @@
+pod "debug-crash" deleted from instavote namespace
+pod/debug-crash replaced
+pod/debug-crash condition met

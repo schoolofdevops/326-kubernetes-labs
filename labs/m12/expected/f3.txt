@@ -1,0 +1,4 @@
+FAIL  shell-start-pod-exists  (Run labs/m12/broken/break.sh first, then fix and apply labs/m12/work-pod-shell-start.yaml)
+FAIL  start-command-has-trap  (Make the shell handle the stop signal (trap) and run the program in the background with wait, then delete the Pod and apply the file again)
+FAIL  shell-start-stops-fast  (Process 1 ignores the stop signal unless it has a handler: add a trap)
+0/3 checks passed

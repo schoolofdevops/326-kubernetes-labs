@@ -1,0 +1,3 @@
+pod "debug-restarts" deleted from instavote namespace
+pod/debug-restarts replaced
+pod/debug-restarts condition met

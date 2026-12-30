@@ -25,6 +25,8 @@ Options:
 Environment:
   LAB_HTTP_PORT, LAB_HTTPS_PORT   host ports for node ports 30080 and 30443 (defaults 8080 and 8443). They apply to the
                                   cluster named ${LAB_CLUSTER}; any other cluster gets random free host ports.
+  LAB_ETCD_DIR                    keep etcd on this host directory (memory-backed or fast disk), one subdirectory per control-plane
+                                  node; for a build host with a slow disk; not needed on a learner machine.
 Exit codes: 0 ready, 1 not ready in time, 2 wrong call or this machine cannot run it.
 USAGE
 }
@@ -47,12 +49,70 @@ http_port="${LAB_HTTP_PORT:-8080}"; https_port="${LAB_HTTPS_PORT:-8443}"
 # Another cluster than the default one gets random free host ports (hostPort 0), so two clusters never fight over 8080.
 [[ "$cluster" == "$LAB_CLUSTER" ]] || { http_port=0; https_port=0; }
 
+# Optional: LAB_ETCD_DIR puts /var/lib/etcd of every control-plane node on a host directory (for a slow-disk build host).
+etcd_dir="${LAB_ETCD_DIR:-}"
+if [[ -n "$etcd_dir" ]]; then
+  [[ -d "$etcd_dir" ]] || die 2 "LAB_ETCD_DIR is set to '${etcd_dir}', which is not a directory; create it first or unset the variable"
+  [[ "$etcd_dir" == /* && "$etcd_dir" != / ]] || die 2 "LAB_ETCD_DIR must be an absolute path other than /"
+  etcd_dir="${etcd_dir%/}"
+fi
+etcd_marker=.made-by-cluster.sh
+
+# etcd_node_dirs <cluster file>: the host directory for each control-plane node in the file, one per line.
+etcd_node_dirs() {
+  local n=0 line
+  while IFS= read -r line; do
+    [[ "$line" =~ ^[[:space:]]*-[[:space:]]+role:[[:space:]]+control-plane[[:space:]]*$ ]] || continue
+    n=$((n + 1)); printf '%s/%s-cp%s\n' "$etcd_dir" "$cluster" "$n"
+  done <"$1"
+}
+
 # The cluster file with the host ports filled in. The files keep 8080 and 8443 so that they read as plain kind configs.
+# With LAB_ETCD_DIR set, every control-plane node also gets an extraMounts entry for /var/lib/etcd.
 render_config() {
   local cfg; cfg="$(<"$1")"
   cfg="${cfg//hostPort: 8080/hostPort: $http_port}"
   cfg="${cfg//hostPort: 8443/hostPort: $https_port}"
+  if [[ -n "$etcd_dir" ]]; then
+    local out="" line n=0 ind
+    while IFS= read -r line; do
+      out+="$line"$'\n'
+      if [[ "$line" =~ ^([[:space:]]*)-[[:space:]]+role:[[:space:]]+control-plane[[:space:]]*$ ]]; then
+        n=$((n + 1)); ind="${BASH_REMATCH[1]}  "
+        out+="${ind}extraMounts:"$'\n'"${ind}  - hostPath: ${etcd_dir}/${cluster}-cp${n}"$'\n'"${ind}    containerPath: /var/lib/etcd"$'\n'
+      fi
+    done <<<"$cfg"
+    cfg="${out%$'\n'}"
+  fi
   printf '%s\n' "$cfg"
+}
+
+# Create the per-node directories (new or empty only) and mark them as made by this script.
+prepare_etcd_dirs() {
+  local d
+  while IFS= read -r d; do
+    if [[ -e "$d" ]]; then
+      [[ -d "$d" && -f "$d/$etcd_marker" && "$(ls -A "$d")" == "$etcd_marker" ]] \
+        || die 2 "${d} exists and is not an empty directory made by this script; remove it or choose another LAB_ETCD_DIR"
+    else
+      mkdir "$d"; : >"$d/$etcd_marker"
+    fi
+  done < <(etcd_node_dirs "$1")
+}
+
+# Remove the per-node directories this script made for this cluster. Only paths directly under LAB_ETCD_DIR that carry
+# the marker are touched. The etcd files belong to root, so they are emptied from inside the node while it still exists.
+cleanup_etcd_dirs() {
+  [[ -n "$etcd_dir" ]] || return 0
+  local d node
+  for d in "$etcd_dir/${cluster}"-cp[0-9]*; do
+    [[ -d "$d" && -f "$d/$etcd_marker" ]] || continue
+    case "$d" in "$etcd_dir"/?*) ;; *) continue ;; esac
+    node="${d##*/}"; node="${node%-cp*}-control-plane"
+    [[ "${d##*-cp}" == 1 ]] || node="${node}${d##*-cp}"
+    docker exec "$node" sh -c 'find /var/lib/etcd -mindepth 1 -delete' >/dev/null 2>&1 || true
+    rm -rf -- "${d:?}" 2>/dev/null || log "could not remove ${d}; remove it by hand before the next create"
+  done
 }
 
 port_taken() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
@@ -85,6 +145,7 @@ YAML
 do_delete() {
   if ! kind_cluster_exists "$cluster"; then log "cluster ${cluster} does not exist; nothing to delete"; return 0; fi
   log "deleting cluster ${cluster}"
+  cleanup_etcd_dirs
   # On some hosts the first delete answers "did not receive an exit event"; a second try a few seconds later works.
   local try
   for try in 1 2 3 4 5; do
@@ -110,6 +171,7 @@ do_create() {
     # Without a pod network the control plane never turns Ready, so the nocni cluster is not waited for.
     local out wait_flag=(--wait "${timeout}s")
     [[ "$topology" != nocni ]] || wait_flag=()
+    [[ -z "$etcd_dir" ]] || prepare_etcd_dirs "$file"
     out="$(render_config "$file" | kind create cluster --name "$cluster" --image "$KIND_NODE_IMAGE" --config - ${wait_flag[@]+"${wait_flag[@]}"} 2>&1)" \
       || { printf '%s\n' "$out" >&2; die 1 "kind could not create cluster ${cluster}"; }
   fi

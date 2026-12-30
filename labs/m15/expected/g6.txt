@@ -1,0 +1,11 @@
+replicaset.apps/vote-guard created
+replicaset.apps/vote-guard condition met
+NAME                     OWNER
+db-6b455ff7f8-h6854      db-6b455ff7f8
+redis-79b77b5469-brmch   redis-79b77b5469
+vote-68bb65894c-c4xlf    vote-68bb65894c
+vote-68bb65894c-m2grb    vote-68bb65894c
+vote-68bb65894c-r26hr    vote-68bb65894c
+vote-guard-986vs         vote-guard
+vote-guard-9j549         vote-guard
+worker                   <none>

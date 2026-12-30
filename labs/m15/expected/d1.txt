@@ -1,0 +1,4 @@
+replicaset.apps/vote-demo scaled
+replicaset.apps/vote-demo condition met
+NAME        DESIRED   CURRENT   READY   AGE
+vote-demo   5         5         5       6s

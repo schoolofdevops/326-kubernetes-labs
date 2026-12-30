@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "wrong-command-pod-exists",
+      "describe": "The Pod debug-command exists",
+      "run": "kubectl --context kind-k8s-lab get pod debug-command -n instavote -o jsonpath='{.metadata.name}'",
+      "assert": {
+        "matches": "^debug-command$"
+      },
+      "hint": "Run labs/m13/broken/break.sh first, then fix and apply labs/m13/work-pod-wrong-command.yaml"
+    },
+    {
+      "id": "command-starts-gunicorn",
+      "describe": "The container starts the program gunicorn",
+      "run": "kubectl --context kind-k8s-lab get pod debug-command -n instavote -o jsonpath='{.spec.containers[0].command[0]}'",
+      "assert": {
+        "matches": "^gunicorn$"
+      },
+      "hint": "The log names the file python could not open; the image's own start command is gunicorn --bind 0.0.0.0:8080 app:app. Fix the command in the working file and replace the Pod"
+    },
+    {
+      "id": "wrong-command-pod-ready",
+      "describe": "The Pod debug-command is Ready and has not restarted",
+      "run": "kubectl --context kind-k8s-lab get pod debug-command -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].status} {.status.containerStatuses[0].restartCount}'",
+      "assert": {
+        "matches": "^True 0$"
+      },
+      "hint": "Replace the Pod with the fixed file: kubectl replace --force -f labs/m13/work-pod-wrong-command.yaml"
+    }
+  ]
+}

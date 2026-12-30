@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "worker-pod-running",
+      "describe": "The Pod worker is still running",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.status.phase}'",
+      "assert": {
+        "matches": "^Running$"
+      },
+      "hint": "kubectl get pod worker -n instavote"
+    },
+    {
+      "id": "guard-selects-by-name",
+      "describe": "The selector of vote-guard names the label app.kubernetes.io/name and not part-of",
+      "run": "kubectl --context kind-k8s-lab get replicaset vote-guard -n instavote -o jsonpath='{.spec.selector.matchLabels}'",
+      "assert": {
+        "matches": "^\\{\"app.kubernetes.io/name\":\"vote-guard\"\\}$"
+      },
+      "hint": "The selector cannot be edited: delete the ReplicaSet with --cascade=orphan, change the selector in labs/m15/work-vote-guard.yaml, apply it"
+    },
+    {
+      "id": "worker-has-no-owner",
+      "describe": "No ReplicaSet owns the Pod worker",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.metadata.ownerReferences}' | wc -c | tr -d ' '",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "kubectl get pod worker -n instavote -o jsonpath='{.metadata.ownerReferences}'"
+    },
+    {
+      "id": "guard-owns-two-of-its-own-pods",
+      "describe": "vote-guard owns two ready pods that carry its own name label",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=vote-guard -o jsonpath='{range .items[*]}{.metadata.ownerReferences[0].name} {end}'",
+      "assert": {
+        "matches": "^vote-guard vote-guard $"
+      },
+      "hint": "kubectl get pods -n instavote -L app.kubernetes.io/name"
+    }
+  ]
+}

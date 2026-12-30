@@ -1,0 +1,7 @@
+pod "debug-command" deleted from instavote namespace
+pod/debug-command replaced
+pod/debug-command condition met
+pass  wrong-command-pod-exists
+pass  command-starts-gunicorn
+pass  wrong-command-pod-ready
+3/3 checks passed

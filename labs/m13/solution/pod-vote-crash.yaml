@@ -1,0 +1,23 @@
+# The second debugging exercise after the fix: a Service named redis makes Kubernetes put a variable called REDIS_PORT into
+# every new Pod in a form the program cannot read, so the port is set explicitly.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: debug-crash
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: debug-crash
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: debug
+spec:
+  terminationGracePeriodSeconds: 5
+  containers:
+    - name: vote
+      image: localhost:5001/instavote/vote:v3
+      env:
+        - name: REDIS_HOST
+          value: redis
+        - name: REDIS_PORT
+          value: "6379"
+      ports:
+        - containerPort: 8080

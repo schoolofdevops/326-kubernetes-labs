@@ -1,0 +1,3 @@
+APIGroupDiscoveryList
+21 groups
+deployments Namespaced create,delete,deletecollection,get,list,patch,update,watch

@@ -1,0 +1,3 @@
+replicaset.apps/vote-demo created
+replicaset.apps/vote-demo condition met
+pod/vote-bare created

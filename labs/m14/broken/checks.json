@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "path-file-exists",
+      "describe": "The file labs/m14/work-path.txt exists",
+      "run": "test -s labs/m14/work-path.txt && echo yes",
+      "assert": {
+        "matches": "^yes$"
+      },
+      "hint": "Run labs/m14/broken/break.sh first"
+    },
+    {
+      "id": "path-uses-served-version",
+      "describe": "The path names a version the cluster serves (apps/v1)",
+      "run": "grep -c '^/apis/apps/v1/' labs/m14/work-path.txt",
+      "assert": {
+        "matches": "^1$"
+      },
+      "hint": "Ask the cluster: kubectl get --raw /apis/apps | jq -c '.versions'"
+    },
+    {
+      "id": "path-reads-the-deployment",
+      "describe": "The path in the file returns the Deployment vote",
+      "run": "kubectl --context kind-k8s-lab get --raw \"$(cat labs/m14/work-path.txt)\" | jq -r '.metadata.name'",
+      "assert": {
+        "matches": "^vote$"
+      },
+      "hint": "Edit labs/m14/work-path.txt so that the group and version are served, then run kubectl get --raw \"$(cat labs/m14/work-path.txt)\""
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+pod/debug-noshell created
+pod/debug-noshell condition met

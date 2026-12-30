@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-29T13:49:57.410089Z", "level": "INFO", "message": "Shutdown complete", "service": "vote"}
+[2026-12-29 13:49:57 +0000] [16] [INFO] Worker exiting (pid: 16)
+[2026-12-29 13:49:57 +0000] [1] [INFO] Shutting down: Master
+0 Completed

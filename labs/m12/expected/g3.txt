@@ -1,0 +1,3 @@
+pod "restart-never" deleted from instavote namespace
+pod "restart-onfailure" deleted from instavote namespace
+pod "restart-onfailure-ok" deleted from instavote namespace

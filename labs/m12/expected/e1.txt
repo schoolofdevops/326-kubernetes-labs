@@ -1,0 +1,9 @@
+pass  context-is-lab
+pass  prestop-sleeps-10
+pass  poststart-hook-set
+pass  grace-period-20
+pass  deployment-equals-solution
+pass  three-web-pods-ready
+pass  poststart-line-in-log
+pass  inflight-request-answered
+8/8 checks passed

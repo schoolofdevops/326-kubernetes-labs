@@ -1,0 +1,4 @@
+NAME                   POLICY      PHASE       RESTARTS
+restart-never          Never       Failed      0
+restart-onfailure      OnFailure   Running     2
+restart-onfailure-ok   OnFailure   Succeeded   0

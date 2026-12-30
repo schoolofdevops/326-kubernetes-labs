@@ -1,0 +1,3 @@
+deployment.apps/vote scaled
+Waiting for deployment "vote" rollout to finish: 3 of 4 updated replicas are available...
+deployment "vote" successfully rolled out

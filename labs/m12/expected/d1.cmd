@@ -1,0 +1,1 @@
+POD=$(kubectl get pods -n instavote -l app.kubernetes.io/name=vote --sort-by=.metadata.creationTimestamp -o name | tail -n 1); IP=$(kubectl get $POD -n instavote -o jsonpath='{.status.podIP}'); echo "$POD $IP"

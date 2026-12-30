@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "no-leftover-replicasets",
+      "describe": "Every ReplicaSet in instavote is owned by a Deployment",
+      "run": "kubectl --context kind-k8s-lab get replicaset -n instavote -o json | jq '[.items[] | select(.metadata.ownerReferences == null)] | length'",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "kubectl delete replicaset vote-demo vote-guard -n instavote --ignore-not-found"
+    },
+    {
+      "id": "only-worker-is-unowned",
+      "describe": "The only Pod without an owner is the Pod worker",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -o json | jq -r '[.items[] | select(.metadata.ownerReferences == null) | .metadata.name] | join(\",\")'",
+      "assert": {
+        "matches": "^worker$"
+      },
+      "hint": "kubectl get pods -n instavote -o custom-columns='NAME:.metadata.name,OWNER:.metadata.ownerReferences[0].name'"
+    },
+    {
+      "id": "orphan-delete-leaves-pods",
+      "describe": "Deleting a ReplicaSet with --cascade=orphan leaves its three pods with no owner",
+      "run": "bash labs/m15/check.sh orphan",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "kubectl delete replicaset vote-demo -n instavote --cascade=orphan"
+    },
+    {
+      "id": "bare-pod-is-acquired-and-removed",
+      "describe": "A bare pod with matching labels is acquired by the ReplicaSet and removed because the count is exceeded",
+      "run": "bash labs/m15/check.sh adopt-bare",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "kubectl apply -f labs/m15/optional/pod-vote-bare.yaml while vote-demo runs with three pods"
+    }
+  ]
+}

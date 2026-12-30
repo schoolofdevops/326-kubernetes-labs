@@ -1,4 +1,4 @@
-# The web front end after module 11: as module 10 left it, plus the three probes. A Service named redis makes Kubernetes
+# The web front end after module 12: the three probes of module 11, a startup hook, a shutdown hook and a 20 second grace period. A Service named redis makes Kubernetes
 # put a variable called REDIS_PORT into every new pod, in a form the program cannot read, so the port is set explicitly.
 apiVersion: apps/v1
 kind: Deployment
@@ -26,6 +26,7 @@ spec:
         app.kubernetes.io/component: frontend
         app.kubernetes.io/version: v3
     spec:
+      terminationGracePeriodSeconds: 20
       containers:
         - name: vote
           image: localhost:5001/instavote/vote:v3
@@ -36,6 +37,16 @@ spec:
               value: "6379"
           ports:
             - containerPort: 8080
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - sh
+                  - -c
+                  - echo '{"message":"postStart hook ran"}' > /proc/1/fd/1
+            preStop:
+              sleep:
+                seconds: 10
           startupProbe:
             httpGet:
               path: /health

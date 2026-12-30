@@ -1,0 +1,9 @@
+pass  context-is-lab
+pass  web-deployment-unchanged
+pass  three-web-pods-ready
+pass  worker-pod-ready
+pass  fixed-pods-run
+pass  probe-path-holds
+pass  debug-container-in-noshell-pod
+pass  cp-copies-worker-log
+8/8 checks passed

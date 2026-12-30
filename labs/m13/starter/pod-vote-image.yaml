@@ -1,0 +1,23 @@
+# A web front end Pod for the first debugging exercise. Apply it as it is, find out why it does not start (Part A),
+# then correct the fault in this file and apply the file again.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: debug-image
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: debug-image
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: debug
+spec:
+  terminationGracePeriodSeconds: 5
+  containers:
+    - name: vote
+      image: localhost:5001/instavote/vote:v33
+      env:
+        - name: REDIS_HOST
+          value: redis
+        - name: REDIS_PORT
+          value: "6379"
+      ports:
+        - containerPort: 8080

@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "shell-start-pod-exists",
+      "describe": "The Pod shell-start exists",
+      "run": "kubectl --context kind-k8s-lab get pod shell-start -n instavote -o jsonpath='{.metadata.name}'",
+      "assert": {
+        "matches": "^shell-start$"
+      },
+      "hint": "Run labs/m12/broken/break.sh first, then fix and apply labs/m12/work-pod-shell-start.yaml"
+    },
+    {
+      "id": "start-command-has-trap",
+      "describe": "The start command handles the stop signal with trap",
+      "run": "kubectl --context kind-k8s-lab get pod shell-start -n instavote -o jsonpath='{.spec.containers[0].command[2]}'",
+      "assert": {
+        "matches": "trap "
+      },
+      "hint": "Make the shell handle the stop signal (trap) and run the program in the background with wait, then delete the Pod and apply the file again"
+    },
+    {
+      "id": "shell-start-stops-fast",
+      "describe": "Deleting the Pod shell-start ends within 10 seconds",
+      "run": "labs/m12/check.sh shell-start-stops",
+      "assert": {
+        "matches": "^fast$"
+      },
+      "hint": "Process 1 ignores the stop signal unless it has a handler: add a trap"
+    }
+  ]
+}

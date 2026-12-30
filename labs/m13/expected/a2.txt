@@ -1,0 +1,2 @@
+NAME          READY   STATUS             RESTARTS   AGE
+debug-image   0/1     ImagePullBackOff   0          15s

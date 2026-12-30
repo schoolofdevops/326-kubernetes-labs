@@ -1,0 +1,36 @@
+# Three Pods that run a command and exit: two with exit code 1 and different restart policies, one with exit code 0.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: restart-never
+  namespace: instavote
+  labels: {app.kubernetes.io/name: restart-demo, app.kubernetes.io/part-of: instavote}
+spec:
+  terminationGracePeriodSeconds: 1
+  restartPolicy: Never
+  containers:
+    - {name: app, image: "redis:7.4-alpine", command: ["sh", "-c", "echo failing; exit 1"]}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: restart-onfailure
+  namespace: instavote
+  labels: {app.kubernetes.io/name: restart-demo, app.kubernetes.io/part-of: instavote}
+spec:
+  terminationGracePeriodSeconds: 1
+  restartPolicy: OnFailure
+  containers:
+    - {name: app, image: "redis:7.4-alpine", command: ["sh", "-c", "echo failing; exit 1"]}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: restart-onfailure-ok
+  namespace: instavote
+  labels: {app.kubernetes.io/name: restart-demo, app.kubernetes.io/part-of: instavote}
+spec:
+  terminationGracePeriodSeconds: 1
+  restartPolicy: OnFailure
+  containers:
+    - {name: app, image: "redis:7.4-alpine", command: ["sh", "-c", "echo done; exit 0"]}

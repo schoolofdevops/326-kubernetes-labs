@@ -1,0 +1,8 @@
+{
+  "name": "vote",
+  "namespace": "instavote",
+  "uid": "7311e858-a3a4-458c-a0a5-31c724124098",
+  "generation": 1,
+  "resourceVersion": "258801",
+  "creationTimestamp": "2026-12-30T06:26:22Z"
+}

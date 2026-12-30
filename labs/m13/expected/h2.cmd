@@ -1,0 +1,1 @@
+kubectl wait --for=condition=Ready pod/vote-copy -n instavote --timeout=90s && kubectl get pod vote-copy -n instavote -o custom-columns='NAME:.metadata.name,IMAGE:.spec.containers[0].image,LIVENESS:.spec.containers[0].livenessProbe,LABELS:.metadata.labels'

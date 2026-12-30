@@ -1,0 +1,2 @@
+1:# A small service that "runs" for an hour. The start command is a shell script with two lines, so the shell stays as process 1
+16:      command: ["sh", "-c", "trap 'exit 0' TERM; sleep 3600 & wait"]

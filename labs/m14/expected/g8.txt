@@ -1,0 +1,5 @@
+pass  replicas-back-to-three
+pass  generation-observed
+pass  lab-label-removed
+pass  verbose-shows-the-path
+4/4 checks passed

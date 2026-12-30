@@ -1,0 +1,2 @@
+pod/debug-restarts created
+pod/debug-restarts condition met

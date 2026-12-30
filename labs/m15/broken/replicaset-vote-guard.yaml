@@ -1,0 +1,31 @@
+# A ReplicaSet written to keep two web front end pods running. Its selector uses the label every InstaVote object carries.
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: vote-guard
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote-guard
+    app.kubernetes.io/part-of: instavote
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/part-of: instavote
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vote-guard
+        app.kubernetes.io/part-of: instavote
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v3
+          env:
+            - name: REDIS_HOST
+              value: redis
+            - name: REDIS_PORT
+              value: "6379"
+          ports:
+            - containerPort: 8080

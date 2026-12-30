@@ -1,0 +1,1 @@
+curl -s -H 'Accept: application/json;g=apidiscovery.k8s.io;v=v2;as=APIGroupDiscoveryList' http://127.0.0.1:8001/apis | jq -r '.kind, "\(.items | length) groups", (.items[] | select(.metadata.name == "apps") | .versions[0].resources[] | select(.resource == "deployments") | "\(.resource) \(.scope) \(.verbs | join(","))")'

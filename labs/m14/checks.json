@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "web-deployment-unchanged",
+      "describe": "The Deployment vote in the cluster matches the application as the next module starts",
+      "run": "kubectl --context kind-k8s-lab diff -f labs/app/checkpoints/m15/deployment-vote.yaml >/dev/null 2>&1; echo $?",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "This module changes no part of the Deployment vote; run labs/m14/setup.sh to bring it back"
+    },
+    {
+      "id": "three-web-pods-ready",
+      "describe": "The Deployment vote has three ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "worker-pod-ready",
+      "describe": "The Pod worker is Ready with both containers",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].status}'",
+      "assert": {
+        "matches": "^True$"
+      },
+      "hint": "kubectl get pod worker -n instavote"
+    },
+    {
+      "id": "path-script-namespaced",
+      "describe": "The finished script api-path.sh prints the path of the Deployment vote",
+      "run": "bash labs/m14/solution/api-path.sh deployments.apps vote",
+      "assert": {
+        "matches": "^/apis/apps/v1/namespaces/instavote/deployments/vote$"
+      },
+      "hint": "In labs/m14/starter/api-path.sh fill TODO 1 (the preferred version of the group, from /apis) and TODO 2 (namespaced, from the group's resource list); the finished file is labs/m14/solution/api-path.sh"
+    },
+    {
+      "id": "path-script-core-and-cluster-scope",
+      "describe": "The script gives /api/v1 for the core group and no namespace segment for a cluster-wide resource",
+      "run": "bash labs/m14/solution/api-path.sh nodes k8s-lab-worker",
+      "assert": {
+        "matches": "^/api/v1/nodes/k8s-lab-worker$"
+      },
+      "hint": "A resource whose namespaced field is false has no /namespaces/<name> segment"
+    },
+    {
+      "id": "path-reads-the-object",
+      "describe": "The path the script prints returns the Deployment from the API server",
+      "run": "kubectl --context kind-k8s-lab get --raw \"$(bash labs/m14/solution/api-path.sh deployments.apps vote)\" | jq -r '.metadata.name'",
+      "assert": {
+        "matches": "^vote$"
+      },
+      "hint": "Run the path by hand: kubectl get --raw /apis/apps/v1/namespaces/instavote/deployments/vote"
+    },
+    {
+      "id": "deployments-serve-watch",
+      "describe": "Discovery lists the verb watch for deployments in apps/v1",
+      "run": "kubectl --context kind-k8s-lab get --raw /apis/apps/v1 | jq -r '.resources[] | select(.name == \"deployments\") | .verbs | index(\"watch\") != null'",
+      "assert": {
+        "matches": "^true$"
+      },
+      "hint": "kubectl get --raw /apis/apps/v1 | jq '.resources[].name'"
+    },
+    {
+      "id": "openapi-describes-deployment",
+      "describe": "The OpenAPI v3 document for apps/v1 describes the Deployment kind",
+      "run": "kubectl --context kind-k8s-lab get --raw /openapi/v3/apis/apps/v1 | jq -r '.components.schemas | has(\"io.k8s.api.apps.v1.Deployment\")'",
+      "assert": {
+        "matches": "^true$"
+      },
+      "hint": "kubectl get --raw /openapi/v3 | jq -r '.paths | keys[]'"
+    },
+    {
+      "id": "no-proxy-left",
+      "describe": "No kubectl proxy of this lab is left running",
+      "run": "if [ -f labs/m14/work-proxy.pid ]; then echo running; else echo stopped; fi",
+      "assert": {
+        "matches": "^stopped$"
+      },
+      "hint": "Stop it by its recorded id: kill \"$(cat labs/m14/work-proxy.pid)\" && rm -f labs/m14/work-proxy.pid labs/m14/work-proxy.log"
+    }
+  ]
+}

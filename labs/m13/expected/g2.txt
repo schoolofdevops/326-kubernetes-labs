@@ -1,0 +1,5 @@
+pod/node-debugger-k8s-lab-worker-4zspl condition met
+k8s-lab-worker
+apiVersion: kubelet.config.k8s.io/v1beta1
+authentication:
+  anonymous:

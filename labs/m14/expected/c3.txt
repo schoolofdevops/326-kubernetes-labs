@@ -1,0 +1,4 @@
+list resourceVersion: 258805
+vote-68bb65894c-26mx6 ReplicaSet
+vote-68bb65894c-jxkrv ReplicaSet
+vote-68bb65894c-zk4h6 ReplicaSet

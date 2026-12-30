@@ -1,0 +1,5 @@
+NAME                SHORTNAMES   APIVERSION   NAMESPACED   KIND
+componentstatuses   cs           v1           false        ComponentStatus
+namespaces          ns           v1           false        Namespace
+nodes               no           v1           false        Node
+persistentvolumes   pv           v1           false        PersistentVolume

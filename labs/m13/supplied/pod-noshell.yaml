@@ -1,0 +1,15 @@
+# A Pod whose image holds one program and no shell, like a distroless image. Given ready-made: writing it is not the point of this lab.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: debug-noshell
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: debug-noshell
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: debug
+spec:
+  terminationGracePeriodSeconds: 2
+  containers:
+    - name: app
+      image: registry.k8s.io/pause:3.10

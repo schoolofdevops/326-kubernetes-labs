@@ -1,0 +1,1 @@
+kubectl get replicaset,pods -n instavote -l app.kubernetes.io/name=vote -o custom-columns='KIND:.kind,NAME:.metadata.name,OWNER_KIND:.metadata.ownerReferences[0].kind,OWNER_NAME:.metadata.ownerReferences[0].name'

@@ -1,0 +1,5 @@
+LAST SEEN   TYPE     REASON             OBJECT                 MESSAGE
+4s          Normal   SuccessfulCreate   replicaset/vote-demo   Created pod: vote-demo-lncjq
+4s          Normal   SuccessfulCreate   replicaset/vote-demo   Created pod: vote-demo-tkqfw
+4s          Normal   SuccessfulCreate   replicaset/vote-demo   Created pod: vote-demo-5knwk
+2s          Normal   SuccessfulCreate   replicaset/vote-demo   Created pod: vote-demo-j7zgp

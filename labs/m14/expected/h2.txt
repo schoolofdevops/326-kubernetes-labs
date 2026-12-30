@@ -1,0 +1,2 @@
+I1230 06:27:36.653672  399551 round_trippers.go:632] "Response" verb="DELETE" url="https://127.0.0.1:38719/api/v1/namespaces/instavote/pods/worker" status="200 OK" milliseconds=10
+pod "worker" deleted from instavote namespace (server dry run)

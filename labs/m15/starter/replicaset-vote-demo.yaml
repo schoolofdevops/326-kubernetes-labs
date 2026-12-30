@@ -1,0 +1,27 @@
+# A ReplicaSet that keeps three copies of the web front end. It runs beside the Deployment vote, not instead of it:
+# its pods carry the name vote-demo, so the Service vote never selects them.
+# TODO 1: add spec.selector.matchLabels so that the ReplicaSet owns the pods labelled app.kubernetes.io/name: vote-demo.
+# TODO 2: give the pod template (spec.template.metadata.labels) the labels app.kubernetes.io/name: vote-demo and app.kubernetes.io/part-of: instavote.
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: vote-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote-demo
+    app.kubernetes.io/part-of: instavote
+spec:
+  replicas: 3
+  template:
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v3
+          env:
+            - name: REDIS_HOST
+              value: redis
+            - name: REDIS_PORT
+              value: "6379"
+          ports:
+            - containerPort: 8080

@@ -1,0 +1,11 @@
+pass  context-is-lab
+pass  web-deployment-unchanged
+pass  three-web-pods-ready
+pass  worker-pod-ready
+pass  path-script-namespaced
+pass  path-script-core-and-cluster-scope
+pass  path-reads-the-object
+pass  deployments-serve-watch
+pass  openapi-describes-deployment
+pass  no-proxy-left
+10/10 checks passed

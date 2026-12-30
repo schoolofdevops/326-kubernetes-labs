@@ -1,0 +1,1 @@
+kubectl apply -f labs/m13/starter/pod-vote-crash.yaml && kubectl wait --for=jsonpath='{.status.containerStatuses[0].restartCount}'=2 pod/debug-crash -n instavote --timeout=120s && kubectl wait --for=jsonpath='{.status.containerStatuses[0].state.terminated.reason}'=Error pod/debug-crash -n instavote --timeout=30s

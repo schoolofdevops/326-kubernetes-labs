@@ -1,0 +1,8 @@
+replicaset.apps/vote-demo scaled
+replicaset.apps/vote-demo condition met
+NAME              READY   STATUS        RESTARTS   AGE
+vote-demo-9fspb   1/1     Terminating   0          2s
+vote-demo-j7zgp   1/1     Running       0          4s
+vote-demo-lcfgv   1/1     Terminating   0          2s
+vote-demo-lncjq   1/1     Running       0          6s
+vote-demo-tkqfw   1/1     Running       0          6s

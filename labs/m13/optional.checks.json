@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "node-debug-pod-reads-node",
+      "describe": "A debug Pod on a node reads the node's host name under /host",
+      "run": "labs/m13/check.sh node-debug",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "kubectl debug node/k8s-lab-worker -n instavote --image=busybox:1.37.0 -- cat /host/etc/hostname"
+    },
+    {
+      "id": "copy-answers-with-other-image",
+      "describe": "A copy of a web Pod with another image answers with that version and the original is unchanged",
+      "run": "labs/m13/check.sh copy-to",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "kubectl debug POD -n instavote --copy-to=vote-copy --container=vote --share-processes=false --set-image=vote=localhost:5001/instavote/vote:v2"
+    },
+    {
+      "id": "web-pods-unchanged",
+      "describe": "The web Deployment still has three ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "no-leftover-node-debugger",
+      "describe": "No node debugging Pod is left behind",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/managed-by=kubectl-debug --no-headers 2>/dev/null | wc -l",
+      "assert": {
+        "matches": "^ *0$"
+      },
+      "hint": "kubectl delete pods -n instavote -l app.kubernetes.io/managed-by=kubectl-debug"
+    },
+    {
+      "id": "no-leftover-copy",
+      "describe": "No copy of a web Pod is left behind",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote --no-headers 2>/dev/null | grep -c '^vote-copy ' || true",
+      "assert": {
+        "matches": "^ *0$"
+      },
+      "hint": "kubectl delete pod vote-copy -n instavote"
+    }
+  ]
+}
