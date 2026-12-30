@@ -1,0 +1,7 @@
+pass  no-maintenance-taint-left
+pass  strategy-back-to-rolling-update
+pass  extra-node-gone
+pass  taint-keeps-agent-away-toleration-brings-it-back
+pass  ondelete-replaces-only-deleted-pods
+pass  new-node-gets-agent-when-labelled
+6/6 checks passed

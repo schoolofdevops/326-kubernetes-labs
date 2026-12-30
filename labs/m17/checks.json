@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "agent-runs-on-every-node",
+      "describe": "The DaemonSet node-agent has one ready pod on every node of the cluster",
+      "run": "test \"$(kubectl --context kind-k8s-lab get daemonset node-agent -n instavote -o jsonpath='{.status.desiredNumberScheduled}/{.status.numberReady}')\" = \"$(kubectl --context kind-k8s-lab get nodes --no-headers | wc -l)/$(kubectl --context kind-k8s-lab get nodes --no-headers | wc -l)\" && echo yes",
+      "assert": {
+        "matches": "^yes$"
+      },
+      "hint": "kubectl get daemonset node-agent -n instavote, then check the node labels with kubectl get nodes --show-labels"
+    },
+    {
+      "id": "one-pod-per-node",
+      "describe": "Each node holds exactly one agent pod",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=node-agent -o json | jq -r '[.items[] | select(.metadata.deletionTimestamp == null) | .spec.nodeName] | (length == (unique | length)) and (length == 4)'",
+      "assert": {
+        "matches": "^true$"
+      },
+      "hint": "kubectl get pods -n instavote -l app.kubernetes.io/name=node-agent -o wide"
+    },
+    {
+      "id": "agent-runs-on-control-plane",
+      "describe": "An agent pod runs on the control plane node",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=node-agent -o jsonpath='{.items[*].spec.nodeName}'",
+      "assert": {
+        "matches": "k8s-lab-control-plane"
+      },
+      "hint": "Add the toleration for node-role.kubernetes.io/control-plane (TODO 2) and label the control plane node: kubectl label node k8s-lab-control-plane lab.local/node-agent=enabled"
+    },
+    {
+      "id": "selector-and-toleration-written",
+      "describe": "The DaemonSet limits the agent by a node label and tolerates the control plane taint",
+      "run": "kubectl --context kind-k8s-lab get daemonset node-agent -n instavote -o jsonpath='{.spec.template.spec.nodeSelector} {.spec.template.spec.tolerations[*].key}'",
+      "assert": {
+        "matches": "lab.local/node-agent.*node-role.kubernetes.io/control-plane"
+      },
+      "hint": "TODO 1 and TODO 2 in labs/m17/starter/daemonset-node-agent.yaml; the finished file is labs/m17/solution/daemonset-node-agent.yaml"
+    },
+    {
+      "id": "rolling-update-strategy-written-out",
+      "describe": "The strategy is RollingUpdate with maxSurge 1 and maxUnavailable 0",
+      "run": "kubectl --context kind-k8s-lab get daemonset node-agent -n instavote -o jsonpath='{.spec.updateStrategy.type} {.spec.updateStrategy.rollingUpdate.maxSurge} {.spec.updateStrategy.rollingUpdate.maxUnavailable}'",
+      "assert": {
+        "matches": "^RollingUpdate 1 0$"
+      },
+      "hint": "TODO 3 in labs/m17/starter/daemonset-node-agent.yaml"
+    },
+    {
+      "id": "agent-rolled-to-new-image",
+      "describe": "Every agent pod runs the image busybox:1.37.0",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=node-agent -o json | jq -r '[.items[] | select(.metadata.deletionTimestamp == null) | .spec.containers[0].image] | unique | join(\",\")'",
+      "assert": {
+        "matches": "^busybox:1\\.37\\.0$"
+      },
+      "hint": "TODO 4 in the starter file, then kubectl apply -f labs/m17/starter/daemonset-node-agent.yaml"
+    },
+    {
+      "id": "agent-reports-its-node",
+      "describe": "Each agent pod logs a line with its own node name and the load of that node",
+      "run": "for p in $(kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=node-agent -o name); do kubectl --context kind-k8s-lab logs $p -n instavote --tail=1; done | grep -cE '^node=k8s-lab-[a-z0-9-]+ load=[0-9.]+ [0-9.]+ [0-9.]+$'",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "kubectl logs daemonset/node-agent -n instavote"
+    },
+    {
+      "id": "labelling-a-node-adds-and-removes-its-agent",
+      "describe": "A node without the label has no agent pod and one with the label has one, with no change to the DaemonSet",
+      "run": "bash labs/m17/check.sh label",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "kubectl label node k8s-lab-worker3 lab.local/node-agent- removes the agent from that node; kubectl label node k8s-lab-worker3 lab.local/node-agent=enabled brings it back"
+    },
+    {
+      "id": "solution-daemonset-valid",
+      "describe": "The finished DaemonSet file is accepted by the API server",
+      "run": "kubectl --context kind-k8s-lab apply --dry-run=server -f labs/m17/solution/daemonset-node-agent.yaml >/dev/null 2>&1; echo $?",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "Compare your file with labs/m17/solution/daemonset-node-agent.yaml"
+    },
+    {
+      "id": "application-unchanged",
+      "describe": "The Deployment vote still has three ready pods on the image v3",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas} {.spec.template.spec.containers[0].image}'",
+      "assert": {
+        "matches": "^3 .*:v3$"
+      },
+      "hint": "kubectl apply -f labs/app/checkpoints/m18/deployment-vote.yaml"
+    }
+  ]
+}

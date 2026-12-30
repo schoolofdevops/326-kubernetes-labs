@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "maintenance-toleration-written",
+      "describe": "The DaemonSet tolerates the taint lab.local/maintenance",
+      "run": "kubectl --context kind-k8s-lab get daemonset node-agent -n instavote -o jsonpath='{.spec.template.spec.tolerations[*].key}'",
+      "assert": {
+        "matches": "lab.local/maintenance"
+      },
+      "hint": "Add a toleration with key lab.local/maintenance and operator Exists to the DaemonSet, then apply it"
+    },
+    {
+      "id": "agent-on-every-node-again",
+      "describe": "The DaemonSet has one ready pod on every node again",
+      "run": "test \"$(kubectl --context kind-k8s-lab get daemonset node-agent -n instavote -o jsonpath='{.status.desiredNumberScheduled}/{.status.numberReady}')\" = \"$(kubectl --context kind-k8s-lab get nodes --no-headers | wc -l)/$(kubectl --context kind-k8s-lab get nodes --no-headers | wc -l)\" && echo yes",
+      "assert": {
+        "matches": "^yes$"
+      },
+      "hint": "kubectl get daemonset node-agent -n instavote"
+    },
+    {
+      "id": "agent-runs-on-tainted-node",
+      "describe": "An agent pod runs on k8s-lab-worker3, the node that carries the taint",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=node-agent --field-selector spec.nodeName=k8s-lab-worker3 -o jsonpath='{.items[*].status.phase}'",
+      "assert": {
+        "matches": "^Running$"
+      },
+      "hint": "kubectl get pods -n instavote -l app.kubernetes.io/name=node-agent -o wide"
+    },
+    {
+      "id": "taint-still-in-place",
+      "describe": "The taint is still on the node: the fix was a toleration, not a removal of the taint",
+      "run": "kubectl --context kind-k8s-lab get node k8s-lab-worker3 -o jsonpath='{.spec.taints[*].key}'",
+      "assert": {
+        "matches": "lab.local/maintenance"
+      },
+      "hint": "Do not remove the taint to pass this check: add the toleration"
+    }
+  ]
+}

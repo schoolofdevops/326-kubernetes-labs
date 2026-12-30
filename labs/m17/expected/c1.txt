@@ -1,0 +1,2 @@
+node/k8s-lab-worker labeled
+node/k8s-lab-worker2 labeled

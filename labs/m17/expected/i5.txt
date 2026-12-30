@@ -1,0 +1,5 @@
+==> deleting node k8s-lab-worker4
+node "k8s-lab-worker4" deleted
+==> removing the container k8s-lab-worker4
+node k8s-lab-worker4 is gone
+4

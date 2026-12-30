@@ -1,0 +1,3 @@
+==> starting the container k8s-lab-worker4 from schoolofdevops/kind-node:v1.38.0
+==> joining k8s-lab-worker4 to the cluster
+node k8s-lab-worker4 is Ready

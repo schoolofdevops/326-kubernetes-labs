@@ -1,0 +1,7 @@
+node/k8s-lab-worker3 labeled
+Waiting for daemon set "node-agent" rollout to finish: 2 of 3 updated pods are available...
+daemon set "node-agent" successfully rolled out
+NAME               NODE              IMAGE            READY
+node-agent-54679   k8s-lab-worker2   busybox:1.36.1   true
+node-agent-qq8zq   k8s-lab-worker3   busybox:1.36.1   true
+node-agent-r78bg   k8s-lab-worker    busybox:1.36.1   true

@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "id": "no-maintenance-taint-left",
+      "describe": "No node carries the taint lab.local/maintenance",
+      "run": "kubectl --context kind-k8s-lab get nodes -o json | jq -r '[.items[].spec.taints // [] | .[] | select(.key == \"lab.local/maintenance\")] | length'",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "kubectl taint nodes k8s-lab-worker3 lab.local/maintenance-"
+    },
+    {
+      "id": "strategy-back-to-rolling-update",
+      "describe": "The strategy is RollingUpdate with the image busybox:1.37.0 again after the OnDelete section",
+      "run": "kubectl --context kind-k8s-lab get daemonset node-agent -n instavote -o jsonpath='{.spec.updateStrategy.type} {.spec.template.spec.containers[0].image}'",
+      "assert": {
+        "matches": "^RollingUpdate busybox:1\\.37\\.0$"
+      },
+      "hint": "kubectl apply -f labs/m17/solution/daemonset-node-agent.yaml"
+    },
+    {
+      "id": "extra-node-gone",
+      "describe": "The node k8s-lab-worker4 added in the last section is gone",
+      "run": "kubectl --context kind-k8s-lab get nodes --no-headers | wc -l | tr -d ' '",
+      "assert": {
+        "matches": "^4$"
+      },
+      "hint": "labs/m17/optional/add-node.sh remove"
+    },
+    {
+      "id": "taint-keeps-agent-away-toleration-brings-it-back",
+      "describe": "A taint the pod does not tolerate keeps the agent away from a node, and a toleration brings it back",
+      "run": "bash labs/m17/check.sh taint",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "Add a toleration for lab.local/maintenance to the DaemonSet"
+    },
+    {
+      "id": "ondelete-replaces-only-deleted-pods",
+      "describe": "With OnDelete a template change replaces only the pods you delete",
+      "run": "bash labs/m17/check.sh ondelete",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "kubectl patch daemonset node-agent -n instavote -p '{\"spec\":{\"updateStrategy\":{\"type\":\"OnDelete\",\"rollingUpdate\":null}}}'"
+    },
+    {
+      "id": "new-node-gets-agent-when-labelled",
+      "describe": "A node that joins the cluster gets an agent pod as soon as it carries the label",
+      "run": "bash labs/m17/check.sh addnode",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "labs/m17/optional/add-node.sh add, then kubectl label node k8s-lab-worker4 lab.local/node-agent=enabled"
+    }
+  ]
+}

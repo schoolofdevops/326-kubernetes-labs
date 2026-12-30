@@ -1,0 +1,5 @@
+NAME                    TAINTS
+k8s-lab-control-plane   node-role.kubernetes.io/control-plane
+k8s-lab-worker          <none>
+k8s-lab-worker2         <none>
+k8s-lab-worker3         <none>

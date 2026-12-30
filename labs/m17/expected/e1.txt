@@ -1,0 +1,4 @@
+daemonset.apps/node-agent configured
+READY  MOST-PODS-ON-ONE-NODE
+4      2
+4      1

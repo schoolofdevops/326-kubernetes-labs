@@ -1,0 +1,12 @@
+pass  context-is-lab
+pass  agent-runs-on-every-node
+pass  one-pod-per-node
+pass  agent-runs-on-control-plane
+pass  selector-and-toleration-written
+pass  rolling-update-strategy-written-out
+pass  agent-rolled-to-new-image
+pass  agent-reports-its-node
+pass  labelling-a-node-adds-and-removes-its-agent
+pass  solution-daemonset-valid
+pass  application-unchanged
+11/11 checks passed

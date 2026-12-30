@@ -1,0 +1,13 @@
+daemon set "node-agent" successfully rolled out
+daemonset.apps/node-agent 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+4         <none>
+
+NAME               NODE                    IMAGE            READY
+node-agent-5cc8d   k8s-lab-worker3         busybox:1.37.0   true
+node-agent-ltkpz   k8s-lab-control-plane   busybox:1.37.0   true
+node-agent-mr5sx   k8s-lab-worker          busybox:1.37.0   true
+node-agent-t9wsp   k8s-lab-worker2         busybox:1.37.0   true

@@ -1,0 +1,7 @@
+node/k8s-lab-worker4 labeled
+NAME               NODE                    IMAGE            READY
+node-agent-67x78   k8s-lab-worker4         busybox:1.37.0   true
+node-agent-pqrcj   k8s-lab-control-plane   busybox:1.37.0   true
+node-agent-td2w8   k8s-lab-worker2         busybox:1.37.0   true
+node-agent-tdx4d   k8s-lab-worker3         busybox:1.37.0   true
+node-agent-vvh58   k8s-lab-worker          busybox:1.37.0   true

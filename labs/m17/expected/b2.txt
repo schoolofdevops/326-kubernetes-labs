@@ -1,0 +1,4 @@
+NAME               NODE              IMAGE            READY
+node-agent-7h7kn   k8s-lab-worker2   busybox:1.36.1   true
+node-agent-rkqf8   k8s-lab-worker3   busybox:1.36.1   true
+node-agent-tsc88   k8s-lab-worker    busybox:1.36.1   true
