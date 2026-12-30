@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "immutable-configmap-refuses-changes",
+      "describe": "An immutable ConfigMap refuses a new value and refuses to be made mutable again",
+      "run": "bash labs/m21/check.sh immutable",
+      "assert": {
+        "matches": "^refused$"
+      },
+      "hint": "Set immutable: true in the ConfigMap's own file (labs/m21/optional/configmap-frozen.yaml)"
+    },
+    {
+      "id": "prefix-turns-every-key-into-a-variable",
+      "describe": "envFrom with a prefix gives every key a variable, including keys with a dash or a dot",
+      "run": "bash labs/m21/check.sh prefix",
+      "assert": {
+        "matches": "^prefixed$"
+      },
+      "hint": "The prefix goes under the envFrom entry, beside configMapRef"
+    },
+    {
+      "id": "subpath-mount-does-not-update",
+      "describe": "A mounted ConfigMap folder shows a new value after a delay and a subPath file of the same ConfigMap keeps the old one (waits up to four minutes)",
+      "run": "bash labs/m21/check.sh subpath",
+      "assert": {
+        "matches": "^frozen$"
+      },
+      "hint": "The wait is the kubelet's sync period; run the check again"
+    },
+    {
+      "id": "missing-key-blocks-the-container",
+      "describe": "A key that is not in the ConfigMap leaves the container in CreateContainerConfigError",
+      "run": "bash labs/m21/check.sh missing-key",
+      "assert": {
+        "matches": "^waiting$"
+      },
+      "hint": "kubectl describe pod check-badkey -n instavote"
+    },
+    {
+      "id": "no-demo-object-left",
+      "describe": "None of the demo ConfigMaps, Pods or Deployments of the optional sections is left",
+      "run": "bash labs/m21/check.sh no-demo-left",
+      "assert": {
+        "matches": "^clean$"
+      },
+      "hint": "Delete what the section created: kubectl delete -f labs/m21/optional/<file> -n instavote"
+    }
+  ]
+}

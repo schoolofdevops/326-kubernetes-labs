@@ -1,0 +1,15 @@
+# The database name and the user of the application. The database creates them at its first start and the worker connects with them,
+# so both read this one ConfigMap. The password is not here: it stays a plain lab value in the manifests until module 22 (Secrets).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: db-config
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: db
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: database
+    app.kubernetes.io/version: "17"
+data:
+  POSTGRES_DB: votes
+  POSTGRES_USER: instavote

@@ -1,0 +1,5 @@
+configmap/motd created
+pod/subpath-demo created
+pod/subpath-demo condition met
+folder: hello
+subPath file: hello

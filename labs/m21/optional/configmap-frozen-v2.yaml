@@ -1,0 +1,14 @@
+# The replacement: same keys, a changed value, a new name. It is immutable too.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vote-config-v2
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: config-demo
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: "1"
+immutable: true
+data:
+  LOG_LEVEL: DEBUG

@@ -1,0 +1,88 @@
+# The web front end with one more setting taken from the ConfigMap vote-config, by key (configMapKeyRef). The rolling update strategy,
+# the probes, the hooks and the grace period are as in the solution of module 21. Read the file, apply it, and read what the pods say.
+# A Service named redis makes Kubernetes put a variable called REDIS_PORT into every new pod, in a form the program cannot read:
+# the ConfigMap sets REDIS_PORT explicitly, and a variable from envFrom wins over the one the Service adds.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+  annotations:
+    runbook: https://wiki.lab.local/instavote/vote
+    owner: web team, reachable at web@lab.local
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vote
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vote
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: frontend
+        app.kubernetes.io/version: v3
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v3
+          envFrom:
+            - configMapRef:
+                name: vote-config
+          env:
+            - name: LOG_LEVEL
+              valueFrom:
+                configMapKeyRef:
+                  name: vote-config
+                  # FIX (Optional 1): the key on the next line is the one the Deployment asks for.
+                  key: LOG_LEVL
+          ports:
+            - containerPort: 8080
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - sh
+                  - -c
+                  - echo '{"message":"postStart hook ran"}' > /proc/1/fd/1
+            preStop:
+              sleep:
+                seconds: 10
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 3
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          volumeMounts:
+            - name: config
+              mountPath: /etc/vote
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: vote-config

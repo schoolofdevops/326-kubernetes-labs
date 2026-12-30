@@ -1,0 +1,5 @@
+FAIL  vote-rollout-finished  (Correct the key in labs/m21/broken/deployment-vote.yaml and apply it)
+FAIL  no-pod-is-stuck-on-its-configuration  (kubectl describe pod <the new pod> -n instavote and read the last event)
+FAIL  deployment-asks-for-a-key-that-exists  (The key is spelled LOG_LEVEL in vote-config; kubectl get configmap vote-config -n instavote -o jsonpath='{.data}')
+FAIL  no-replica-is-unavailable  (The rollout has to finish first: kubectl rollout status deployment/vote -n instavote)
+0/4 checks passed

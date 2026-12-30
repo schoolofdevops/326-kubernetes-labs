@@ -1,0 +1,5 @@
+configmap/vote-config configured
+deployment.apps/vote restarted
+deployment "vote" successfully rolled out
+file: INFO
+variable: INFO

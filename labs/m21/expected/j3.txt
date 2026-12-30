@@ -1,0 +1,6 @@
+Events:
+  Type     Reason     Age               From               Message
+  ----     ------     ----              ----               -------
+  Normal   Scheduled  22s               default-scheduler  Successfully assigned instavote/vote-f86c9cc59-p8bhf to k8s-lab-worker2
+  Normal   Pulled     8s (x3 over 21s)  kubelet            spec.containers{vote}: Container image "localhost:5001/instavote/vote:v3" already present on machine and can be accessed by the pod
+  Warning  Failed     8s (x3 over 21s)  kubelet            spec.containers{vote}: Error: couldn't find key LOG_LEVL in ConfigMap instavote/vote-config

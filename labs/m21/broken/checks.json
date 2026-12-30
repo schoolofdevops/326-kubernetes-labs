@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "vote-rollout-finished",
+      "describe": "The Deployment vote has 3 updated and 3 ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.updatedReplicas}|{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3\\|3$"
+      },
+      "hint": "Correct the key in labs/m21/broken/deployment-vote.yaml and apply it"
+    },
+    {
+      "id": "no-pod-is-stuck-on-its-configuration",
+      "describe": "No vote pod waits with CreateContainerConfigError",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=vote -o jsonpath='{.items[*].status.containerStatuses[*].state.waiting.reason}'",
+      "assert": {
+        "absent": "CreateContainerConfigError"
+      },
+      "hint": "kubectl describe pod <the new pod> -n instavote and read the last event"
+    },
+    {
+      "id": "deployment-asks-for-a-key-that-exists",
+      "describe": "The key the Deployment asks for is a key of vote-config",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].env[0].valueFrom.configMapKeyRef.key}'",
+      "assert": {
+        "matches": "^LOG_LEVEL$"
+      },
+      "hint": "The key is spelled LOG_LEVEL in vote-config; kubectl get configmap vote-config -n instavote -o jsonpath='{.data}'"
+    },
+    {
+      "id": "no-replica-is-unavailable",
+      "describe": "The Deployment vote reports no unavailable replica",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.unavailableReplicas}'",
+      "assert": {
+        "matches": "^$"
+      },
+      "hint": "The rollout has to finish first: kubectl rollout status deployment/vote -n instavote"
+    }
+  ]
+}

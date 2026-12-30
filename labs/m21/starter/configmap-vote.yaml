@@ -1,0 +1,14 @@
+# The settings of the web front end, moved out of its Deployment. The program reads REDIS_HOST, REDIS_PORT and LOG_LEVEL
+# from its environment. You complete this file in Part C of the lab page.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vote-config
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+# TODO 1 (Part C): add a data section with three keys: REDIS_HOST (redis), REDIS_PORT ("6379", in quotes: every value in a ConfigMap
+# is a string) and LOG_LEVEL (INFO).

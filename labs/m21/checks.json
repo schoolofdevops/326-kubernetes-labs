@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "vote-config-has-the-three-settings",
+      "describe": "The ConfigMap vote-config holds REDIS_HOST redis, REDIS_PORT 6379 and LOG_LEVEL INFO",
+      "run": "kubectl --context kind-k8s-lab get configmap vote-config -n instavote -o jsonpath='{.data.REDIS_HOST}|{.data.REDIS_PORT}|{.data.LOG_LEVEL}'",
+      "assert": {
+        "matches": "^redis\\|6379\\|INFO$"
+      },
+      "hint": "TODO 1 in labs/m21/starter/configmap-vote.yaml, then kubectl apply -f labs/m21/starter/configmap-vote.yaml (Part C); LOG_LEVEL goes back to INFO in Part G"
+    },
+    {
+      "id": "vote-reads-the-configmap",
+      "describe": "The Deployment vote loads vote-config with envFrom and mounts it as a volume",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].envFrom[0].configMapRef.name}|{.spec.template.spec.volumes[0].configMap.name}|{.spec.template.spec.containers[0].volumeMounts[0].mountPath}'",
+      "assert": {
+        "matches": "^vote-config\\|vote-config\\|/etc/vote$"
+      },
+      "hint": "TODO 2 and TODO 3 in labs/m21/starter/deployment-vote.yaml, then kubectl apply -f labs/m21/starter/deployment-vote.yaml (Part D)"
+    },
+    {
+      "id": "running-vote-pod-has-the-values",
+      "describe": "Inside a running vote pod REDIS_PORT is 6379 (not the tcp:// form), LOG_LEVEL is INFO and /etc/vote/REDIS_HOST says redis",
+      "run": "kubectl --context kind-k8s-lab exec deploy/vote -n instavote -- sh -c 'echo \"$REDIS_PORT:$LOG_LEVEL:$(cat /etc/vote/REDIS_HOST)\"'",
+      "assert": {
+        "matches": "^6379:INFO:redis$"
+      },
+      "hint": "Part G puts LOG_LEVEL back to INFO and restarts the pods: kubectl rollout restart deployment/vote -n instavote"
+    },
+    {
+      "id": "worker-reads-two-configmaps",
+      "describe": "The Pod worker loads worker-config and db-config",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.spec.containers[?(@.name==\"worker\")].envFrom[*].configMapRef.name}'",
+      "assert": {
+        "matches": "^worker-config db-config$"
+      },
+      "hint": "Part E: kubectl replace --force -f labs/m21/supplied/pod-worker.yaml"
+    },
+    {
+      "id": "database-reads-db-config",
+      "describe": "The Deployment db loads db-config and keeps only the password as a plain value",
+      "run": "kubectl --context kind-k8s-lab get deployment db -n instavote -o jsonpath='{.spec.template.spec.containers[0].envFrom[*].configMapRef.name}|{.spec.template.spec.containers[0].env[*].name}'",
+      "assert": {
+        "matches": "^db-config\\|POSTGRES_PASSWORD$"
+      },
+      "hint": "Part E: kubectl apply -f labs/m21/supplied/configmap-db.yaml -f labs/m21/supplied/deployment-db.yaml"
+    },
+    {
+      "id": "worker-keeps-only-the-password-inline",
+      "describe": "The Pod worker has one plain environment value left: the lab password (module 22 moves it to a Secret)",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.spec.containers[?(@.name==\"worker\")].env[*].name}'",
+      "assert": {
+        "matches": "^POSTGRES_PASSWORD$"
+      },
+      "hint": "Part E: the file labs/m21/supplied/pod-worker.yaml has only POSTGRES_PASSWORD under env"
+    },
+    {
+      "id": "a-vote-reaches-the-table",
+      "describe": "A vote sent to the Service vote reaches the table votes",
+      "run": "bash labs/m21/check.sh chain",
+      "assert": {
+        "matches": "^stored$"
+      },
+      "hint": "Look at the worker: kubectl logs worker -c log-shipper -n instavote; and at the settings it loaded: kubectl exec worker -c worker -n instavote -- printenv"
+    },
+    {
+      "id": "vote-rollout-is-complete",
+      "describe": "The Deployment vote has 3 ready and 3 updated pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}|{.status.updatedReplicas}'",
+      "assert": {
+        "matches": "^3\\|3$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "finished-files-equal-the-checkpoint",
+      "describe": "The finished files and the supplied files are the ones module 22 starts from",
+      "run": "cmp -s labs/m21/solution/configmap-vote.yaml labs/app/checkpoints/m22/configmap-vote.yaml && cmp -s labs/m21/solution/deployment-vote.yaml labs/app/checkpoints/m22/deployment-vote.yaml && cmp -s labs/m21/supplied/configmap-worker.yaml labs/app/checkpoints/m22/configmap-worker.yaml && cmp -s labs/m21/supplied/configmap-db.yaml labs/app/checkpoints/m22/configmap-db.yaml && cmp -s labs/m21/supplied/deployment-db.yaml labs/app/checkpoints/m22/deployment-db.yaml && cmp -s labs/m21/supplied/pod-worker.yaml labs/app/checkpoints/m22/pod-worker.yaml",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Compare your file with labs/m21/solution/ (diff)"
+    }
+  ]
+}

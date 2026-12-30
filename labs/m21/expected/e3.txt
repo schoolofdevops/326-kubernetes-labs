@@ -1,0 +1,7 @@
+redis
+6379
+db
+5432
+votes
+instavote
+1

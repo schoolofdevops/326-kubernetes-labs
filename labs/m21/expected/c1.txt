@@ -1,0 +1,28 @@
+configmap/vote-config created
+Name:         vote-config
+Namespace:    instavote
+Labels:       app.kubernetes.io/component=frontend
+              app.kubernetes.io/name=vote
+              app.kubernetes.io/part-of=instavote
+              app.kubernetes.io/version=v3
+Annotations:  <none>
+
+Data
+====
+LOG_LEVEL:
+----
+INFO
+
+REDIS_HOST:
+----
+redis
+
+REDIS_PORT:
+----
+6379
+
+
+BinaryData
+====
+
+Events:  <none>

@@ -1,0 +1,5 @@
+pass  vote-rollout-finished
+pass  no-pod-is-stuck-on-its-configuration
+pass  deployment-asks-for-a-key-that-exists
+pass  no-replica-is-unavailable
+4/4 checks passed

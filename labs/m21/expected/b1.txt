@@ -1,0 +1,24 @@
+configmap/sample created
+Name:         sample
+Namespace:    instavote
+Labels:       <none>
+Annotations:  <none>
+
+Data
+====
+LOG_LEVEL:
+----
+INFO
+
+app.properties:
+----
+# A small settings file, used in Part B to show how a ConfigMap is made from a file.
+greeting=hello
+retries=3
+
+
+
+BinaryData
+====
+
+Events:  <none>

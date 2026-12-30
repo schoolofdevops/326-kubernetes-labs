@@ -1,5 +1,7 @@
-# The worker after module 10: a native sidecar (log-shipper) prints the log file, an init container (wait-for-db) holds the Pod
-# back until the database answers, then the worker program starts.
+# The worker after module 21: a native sidecar (log-shipper) prints the log file, an init container (wait-for-db) holds the Pod
+# back until the database answers, then the worker program starts. Its settings come from two ConfigMaps: worker-config (the queue,
+# the database address, the concurrency) and db-config (the database name and user, shared with the database itself). The password
+# stays a plain lab value until module 22 (Secrets).
 apiVersion: v1
 kind: Pod
 metadata:
@@ -40,19 +42,14 @@ spec:
           echo "$?" > /shared/worker.exit
           echo "the worker program stopped with exit code $(cat /shared/worker.exit); this container stays up so you can read the log"
           sleep 86400
+      envFrom:
+        - configMapRef:
+            name: worker-config
+        - configMapRef:
+            name: db-config
       env:
-        - name: REDIS_HOST
-          value: redis
-        - name: REDIS_PORT
-          value: "6379"
-        - name: POSTGRES_HOST
-          value: db
-        - name: POSTGRES_USER
-          value: instavote
         - name: POSTGRES_PASSWORD
           value: lab-only-password
-        - name: POSTGRES_DB
-          value: votes
       ports:
         - name: health
           containerPort: 8081

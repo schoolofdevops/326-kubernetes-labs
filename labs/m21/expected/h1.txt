@@ -1,0 +1,11 @@
+pass  context-is-lab
+pass  vote-config-has-the-three-settings
+pass  vote-reads-the-configmap
+pass  running-vote-pod-has-the-values
+pass  worker-reads-two-configmaps
+pass  database-reads-db-config
+pass  worker-keeps-only-the-password-inline
+pass  a-vote-reaches-the-table
+pass  vote-rollout-is-complete
+pass  finished-files-equal-the-checkpoint
+10/10 checks passed

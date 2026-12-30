@@ -1,0 +1,4 @@
+configmap/vote-config-v1 created
+deployment.apps/config-demo created
+deployment "config-demo" successfully rolled out
+INFO

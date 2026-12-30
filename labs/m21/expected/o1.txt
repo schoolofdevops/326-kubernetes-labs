@@ -1,0 +1,6 @@
+pass  immutable-configmap-refuses-changes
+pass  prefix-turns-every-key-into-a-variable
+pass  subpath-mount-does-not-update
+pass  missing-key-blocks-the-container
+pass  no-demo-object-left
+5/5 checks passed

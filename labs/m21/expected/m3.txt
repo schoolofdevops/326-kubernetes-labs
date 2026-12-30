@@ -1,0 +1,2 @@
+configmap "mixed-keys" deleted from instavote namespace
+pod "prefix-demo" deleted from instavote namespace

@@ -1,0 +1,3 @@
+deployment.apps "config-demo" deleted from instavote namespace
+configmap "vote-config-v1" deleted from instavote namespace
+configmap "vote-config-v2" deleted from instavote namespace

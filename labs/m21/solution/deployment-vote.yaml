@@ -1,0 +1,81 @@
+# The web front end after module 21: its settings come from the ConfigMap vote-config, as environment variables (envFrom) and as files
+# under /etc/vote. The rolling update strategy, the three probes of module 11, the hooks and the 20 second grace period are unchanged.
+# A Service named redis makes Kubernetes put a variable called REDIS_PORT into every new pod, in a form the program cannot read:
+# the ConfigMap sets REDIS_PORT explicitly, and a variable from envFrom wins over the one the Service adds.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+  annotations:
+    runbook: https://wiki.lab.local/instavote/vote
+    owner: web team, reachable at web@lab.local
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vote
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vote
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: frontend
+        app.kubernetes.io/version: v3
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v3
+          envFrom:
+            - configMapRef:
+                name: vote-config
+          ports:
+            - containerPort: 8080
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - sh
+                  - -c
+                  - echo '{"message":"postStart hook ran"}' > /proc/1/fd/1
+            preStop:
+              sleep:
+                seconds: 10
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 3
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          volumeMounts:
+            - name: config
+              mountPath: /etc/vote
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: vote-config

@@ -1,0 +1,37 @@
+# Keys that are not plain variable names, loaded with a prefix. Both objects exist only for this section.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mixed-keys
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: prefix-demo
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: "1"
+data:
+  LOG_LEVEL: INFO
+  max-conns: "10"
+  1st_try: "yes"
+  app.mode: fast
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: prefix-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: prefix-demo
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: "1"
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: demo
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+      envFrom:
+        - prefix: APP_
+          configMapRef:
+            name: mixed-keys

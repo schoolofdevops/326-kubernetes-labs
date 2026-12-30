@@ -1,0 +1,18 @@
+# The settings of the worker: where the queue is, where the database is, and how many votes it handles at a time.
+# The database name and user are in db-config, because the database itself needs them too.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: worker-config
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: worker
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: worker
+    app.kubernetes.io/version: v1
+data:
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  POSTGRES_HOST: db
+  POSTGRES_PORT: "5432"
+  WORKER_CONCURRENCY: "1"

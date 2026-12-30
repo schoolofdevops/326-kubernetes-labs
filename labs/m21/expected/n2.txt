@@ -1,0 +1,3 @@
+configmap/motd patched
+folder: goodbye
+subPath file: hello

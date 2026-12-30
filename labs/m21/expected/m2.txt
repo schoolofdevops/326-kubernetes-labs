@@ -1,0 +1,3 @@
+the shell reads: [-conns]
+printenv reads: 10
+No resources found in instavote namespace.

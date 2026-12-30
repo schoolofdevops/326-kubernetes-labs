@@ -1,0 +1,7 @@
+configmap/mixed-keys created
+pod/prefix-demo created
+pod/prefix-demo condition met
+APP_1st_try=yes
+APP_LOG_LEVEL=INFO
+APP_app.mode=fast
+APP_max-conns=10

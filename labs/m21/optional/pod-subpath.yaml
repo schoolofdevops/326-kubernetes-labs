@@ -1,0 +1,42 @@
+# One ConfigMap mounted twice in the same Pod: as a whole folder (/etc/motd) and as a single file through subPath (/etc/motd-one/greeting).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: motd
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: subpath-demo
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: "1"
+data:
+  greeting: hello
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: subpath-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: subpath-demo
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: "1"
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: demo
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: motd
+          mountPath: /etc/motd
+          readOnly: true
+        - name: motd
+          mountPath: /etc/motd-one/greeting
+          subPath: greeting
+          readOnly: true
+  volumes:
+    - name: motd
+      configMap:
+        name: motd

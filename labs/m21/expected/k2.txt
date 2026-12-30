@@ -1,0 +1,2 @@
+The ConfigMap "vote-config-v1" is invalid: data: Forbidden: field is immutable when `immutable` is set
+The ConfigMap "vote-config-v1" is invalid: immutable: Forbidden: field is immutable when `immutable` is set

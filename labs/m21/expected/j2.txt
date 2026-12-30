@@ -1,0 +1,7 @@
+NAME                    READY   STATUS                       RESTARTS   AGE
+vote-576dccb97c-96mjl   1/1     Running                      0          3m24s
+vote-576dccb97c-jlp5r   1/1     Running                      0          3m27s
+vote-576dccb97c-vggdg   1/1     Running                      0          3m21s
+vote-f86c9cc59-p8bhf    0/1     CreateContainerConfigError   0          2s
+Waiting for deployment "vote" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition

@@ -1,0 +1,4 @@
+deployment.apps/vote restarted
+deployment "vote" successfully rolled out
+file: DEBUG
+variable: DEBUG

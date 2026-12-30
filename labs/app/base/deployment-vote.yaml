@@ -1,6 +1,7 @@
-# The web front end after module 16: the rolling update strategy is written out (one extra pod at most, no ready pod taken away early).
-# The three probes of module 11, a startup hook, a shutdown hook and a 20 second grace period are unchanged. A Service named redis makes Kubernetes
-# put a variable called REDIS_PORT into every new pod, in a form the program cannot read, so the port is set explicitly.
+# The web front end after module 21: its settings come from the ConfigMap vote-config, as environment variables (envFrom) and as files
+# under /etc/vote. The rolling update strategy, the three probes of module 11, the hooks and the 20 second grace period are unchanged.
+# A Service named redis makes Kubernetes put a variable called REDIS_PORT into every new pod, in a form the program cannot read:
+# the ConfigMap sets REDIS_PORT explicitly, and a variable from envFrom wins over the one the Service adds.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -36,11 +37,9 @@ spec:
       containers:
         - name: vote
           image: localhost:5001/instavote/vote:v3
-          env:
-            - name: REDIS_HOST
-              value: redis
-            - name: REDIS_PORT
-              value: "6379"
+          envFrom:
+            - configMapRef:
+                name: vote-config
           ports:
             - containerPort: 8080
           lifecycle:
@@ -72,3 +71,11 @@ spec:
             periodSeconds: 5
             timeoutSeconds: 2
             failureThreshold: 3
+          volumeMounts:
+            - name: config
+              mountPath: /etc/vote
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: vote-config

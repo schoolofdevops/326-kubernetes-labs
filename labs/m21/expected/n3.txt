@@ -1,0 +1,2 @@
+configmap "motd" deleted from instavote namespace
+pod "subpath-demo" deleted from instavote namespace
