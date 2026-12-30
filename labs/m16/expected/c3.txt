@@ -1,0 +1,6 @@
+Waiting for deployment "vote" rollout to finish: 2 of 3 updated replicas are available...
+deployment "vote" successfully rolled out
+NAME              REVISION   DESIRED   READY    IMAGE
+vote-54b768647f   2          0         <none>   localhost:5001/instavote/vote:v4
+vote-68bb65894c   1          0         <none>   localhost:5001/instavote/vote:v3
+vote-7578646696   3          3         3        localhost:5001/instavote/vote:v5

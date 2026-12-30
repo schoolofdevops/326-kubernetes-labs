@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "deployment-image-is-not-v-bad",
+      "describe": "The Deployment template no longer names the image v-bad",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].image}'",
+      "assert": {
+        "absent": "v-bad"
+      },
+      "hint": "kubectl rollout undo deployment/vote -n instavote"
+    },
+    {
+      "id": "three-pods-updated-and-ready",
+      "describe": "Three pods are updated and ready",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.updatedReplicas}/{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3/3$"
+      },
+      "hint": "kubectl get pods -n instavote -l app.kubernetes.io/name=vote"
+    },
+    {
+      "id": "no-pod-runs-v-bad",
+      "describe": "No running pod of the Deployment vote uses the image v-bad (a pod that is already shutting down does not count)",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=vote -o json | jq -r '.items[] | select(.metadata.deletionTimestamp == null) | .spec.containers[0].image'",
+      "assert": {
+        "absent": "v-bad"
+      },
+      "hint": "kubectl rollout undo deployment/vote -n instavote; wait for the pod that uses v-bad to finish shutting down"
+    },
+    {
+      "id": "rollout-is-complete",
+      "describe": "kubectl rollout status reports the rollout complete",
+      "run": "kubectl --context kind-k8s-lab rollout status deployment/vote -n instavote --timeout=20s >/dev/null 2>&1; echo $?",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "kubectl rollout undo deployment/vote -n instavote"
+    }
+  ]
+}

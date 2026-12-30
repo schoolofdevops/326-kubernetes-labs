@@ -1,0 +1,6 @@
+pass  strategy-back-to-rolling-update
+pass  progress-deadline-is-default
+pass  revision-history-limit-is-default
+pass  no-change-cause-left-on-deployment
+pass  recreate-leaves-no-pod-ready
+5/5 checks passed

@@ -111,3 +111,20 @@ prepull_images() {
     done
   done
 }
+
+# build_vote_release <version>...: build the web front end image under an extra release tag (v4, v5, ...) with plain docker build
+# and push it to the local registry. images.sh knows only v1, v2, v3 and v-bad; a lab that needs more releases of the same
+# program calls this. The program is the one in labs/app/src/vote; only the version it reports differs. A tag the registry
+# already holds is skipped. Added by m16 (S79).
+build_vote_release() {
+  local ver ref
+  for ver in "$@"; do
+    ref="localhost:${REGISTRY_PORT}/instavote/vote:${ver}"
+    if curl -fs --max-time 5 "http://127.0.0.1:${REGISTRY_PORT}/v2/instavote/vote/tags/list" 2>/dev/null | jq -e --arg v "$ver" '.tags // [] | index($v)' >/dev/null 2>&1; then
+      log "${ref} is already in the registry"; continue
+    fi
+    log "building ${ref}"
+    docker build -q --build-arg "APP_VERSION=${ver}" -t "$ref" "$LABS_DIR/app/src/vote" >/dev/null || die 1 "docker build failed for ${ref}"
+    docker push -q "$ref" >/dev/null || die 1 "docker push failed for ${ref}"
+  done
+}

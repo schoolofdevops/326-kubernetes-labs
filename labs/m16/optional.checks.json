@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "strategy-back-to-rolling-update",
+      "describe": "The strategy is RollingUpdate again after the Recreate section",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.strategy.type}'",
+      "assert": {
+        "matches": "^RollingUpdate$"
+      },
+      "hint": "kubectl apply -f labs/app/checkpoints/m17/deployment-vote.yaml"
+    },
+    {
+      "id": "progress-deadline-is-default",
+      "describe": "The progress deadline of the Deployment is the default 600 seconds again",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.progressDeadlineSeconds}'",
+      "assert": {
+        "matches": "^600$"
+      },
+      "hint": "kubectl apply -f labs/app/checkpoints/m17/deployment-vote.yaml removes the 30 second deadline the broken file set"
+    },
+    {
+      "id": "revision-history-limit-is-default",
+      "describe": "The revision history limit is the default 10 again",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.revisionHistoryLimit}'",
+      "assert": {
+        "matches": "^10$"
+      },
+      "hint": "kubectl patch deployment vote -n instavote --type=json -p '[{\"op\":\"remove\",\"path\":\"/spec/revisionHistoryLimit\"}]'"
+    },
+    {
+      "id": "no-change-cause-left-on-deployment",
+      "describe": "The Deployment carries no change-cause annotation",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.metadata.annotations}' | grep -c change-cause",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "kubectl annotate deployment vote -n instavote kubernetes.io/change-cause-"
+    },
+    {
+      "id": "recreate-leaves-no-pod-ready",
+      "describe": "With the Recreate strategy there is a moment with no ready pod during a rollout",
+      "run": "bash labs/m16/check.sh recreate",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "kubectl patch deployment vote -n instavote -p '{\"spec\":{\"strategy\":{\"type\":\"Recreate\",\"rollingUpdate\":null}}}' then kubectl set image to another release and watch kubectl get deployment vote"
+    }
+  ]
+}

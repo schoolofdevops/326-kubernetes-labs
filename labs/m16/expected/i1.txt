@@ -1,0 +1,6 @@
+deployment.apps/vote patched
+deployment.apps/vote image updated
+     16 "version":"v3"
+      4 "version":"v4"
+     38 "version":"v5"
+      2 FAILED

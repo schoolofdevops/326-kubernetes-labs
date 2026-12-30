@@ -1,0 +1,6 @@
+deployment.apps/vote resumed
+deployment "vote" successfully rolled out
+NAME              REVISION   DESIRED   READY    IMAGE
+vote-54b768647f   4          3         3        localhost:5001/instavote/vote:v4
+vote-68bb65894c   1          0         <none>   localhost:5001/instavote/vote:v3
+vote-7578646696   3          0         <none>   localhost:5001/instavote/vote:v5

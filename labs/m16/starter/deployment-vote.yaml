@@ -1,0 +1,75 @@
+# The Deployment vote, as the next release of the web front end: image v4. It is the same file as the Deployment in the cluster,
+# with a rolling update strategy written out and the release name changed from v3 to v4.
+# TODO 1: the strategy below allows no surge and no unavailable pod, which the API server refuses. Set maxSurge to 1 so that a rollout may start one extra pod.
+# TODO 2: set maxUnavailable to 0 so that a rollout never takes a ready pod away before its replacement is ready.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v4
+  annotations:
+    runbook: https://wiki.lab.local/instavote/vote
+    owner: web team, reachable at web@lab.local
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vote
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vote
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: frontend
+        app.kubernetes.io/version: v4
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v4
+          env:
+            - name: REDIS_HOST
+              value: redis
+            - name: REDIS_PORT
+              value: "6379"
+          ports:
+            - containerPort: 8080
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - sh
+                  - -c
+                  - echo '{"message":"postStart hook ran"}' > /proc/1/fd/1
+            preStop:
+              sleep:
+                seconds: 10
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 3
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3

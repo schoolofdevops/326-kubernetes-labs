@@ -1,0 +1,3 @@
+deployment.apps/vote patched
+deployment.apps/vote annotated
+deployment.apps/vote unchanged

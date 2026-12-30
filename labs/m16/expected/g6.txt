@@ -1,0 +1,5 @@
+pass  deployment-image-is-not-v-bad
+pass  three-pods-updated-and-ready
+pass  no-pod-runs-v-bad
+pass  rollout-is-complete
+4/4 checks passed

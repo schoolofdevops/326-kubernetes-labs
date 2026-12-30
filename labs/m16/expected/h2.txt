@@ -1,0 +1,12 @@
+deployment.apps/vote patched
+deployment "vote" successfully rolled out
+deployment.apps/vote 
+REVISION  CHANGE-CAUSE
+3         <none>
+5         <none>
+8         <none>
+10        <none>
+12        <none>
+14        release v4 with the new vote page
+15        back to v3 because v4 is slow at checkout
+

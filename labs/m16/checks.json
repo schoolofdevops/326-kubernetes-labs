@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "web-deployment-matches-next-checkpoint",
+      "describe": "The Deployment vote in the cluster matches the application as the next module starts",
+      "run": "kubectl --context kind-k8s-lab diff -f labs/app/checkpoints/m17/deployment-vote.yaml >/dev/null 2>&1; echo $?",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "The lab ends on the image v3: run kubectl apply -f labs/app/checkpoints/m17/deployment-vote.yaml, or labs/m16/setup.sh to start again"
+    },
+    {
+      "id": "three-web-pods-updated-and-ready",
+      "describe": "Three pods of the Deployment vote are updated and ready",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.updatedReplicas}/{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3/3$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "web-image-is-v3",
+      "describe": "The Deployment vote runs the image v3",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].image}'",
+      "assert": {
+        "matches": ":v3$"
+      },
+      "hint": "kubectl rollout undo deployment/vote -n instavote --to-revision=1, then kubectl apply -f labs/app/checkpoints/m17/deployment-vote.yaml"
+    },
+    {
+      "id": "rolling-update-strategy-written-out",
+      "describe": "The strategy is RollingUpdate with maxSurge 1 and maxUnavailable 0",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.strategy.type} {.spec.strategy.rollingUpdate.maxSurge} {.spec.strategy.rollingUpdate.maxUnavailable}'",
+      "assert": {
+        "matches": "^RollingUpdate 1 0$"
+      },
+      "hint": "kubectl apply -f labs/m16/solution/deployment-vote.yaml sets it; the last block of the lab applies the checkpoint file"
+    },
+    {
+      "id": "revision-history-has-entries",
+      "describe": "The Deployment keeps at least two revisions to roll back to",
+      "run": "kubectl --context kind-k8s-lab rollout history deployment/vote -n instavote | grep -cE '^[0-9]+ '",
+      "assert": {
+        "matches": "^([2-9]|[1-9][0-9])$"
+      },
+      "hint": "kubectl rollout history deployment/vote -n instavote"
+    },
+    {
+      "id": "solution-deployment-valid",
+      "describe": "The finished Deployment file is accepted by the API server",
+      "run": "kubectl --context kind-k8s-lab apply --dry-run=server -f labs/m16/solution/deployment-vote.yaml >/dev/null 2>&1; echo $?",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "In labs/m16/starter/deployment-vote.yaml set maxSurge to 1 (TODO 1) and maxUnavailable to 0 (TODO 2); the finished file is labs/m16/solution/deployment-vote.yaml"
+    },
+    {
+      "id": "rollout-and-undo-behaviour",
+      "describe": "A rollout with surge 1 and unavailable 0 never has fewer than 3 ready pods or more than 4 pods, and undo returns to the old image",
+      "run": "bash labs/m16/check.sh rollout",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "Apply labs/m16/solution/deployment-vote.yaml and sample kubectl get deployment vote while it rolls"
+    },
+    {
+      "id": "stalled-release-keeps-old-pods",
+      "describe": "A release whose image cannot be pulled leaves three old pods ready and one new pod waiting; undo clears it",
+      "run": "bash labs/m16/check.sh stall",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "kubectl set image deployment/vote vote=localhost:5001/instavote/vote:v-nonexistent -n instavote, then kubectl rollout undo deployment/vote -n instavote"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+deployment.apps/vote 
+REVISION  CHANGE-CAUSE
+1         <none>
+

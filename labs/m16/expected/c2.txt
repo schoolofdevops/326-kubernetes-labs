@@ -1,0 +1,5 @@
+deployment.apps/vote image updated
+TOTAL  READY  UNAVAILABLE  UPDATED
+3     2     1     1
+3     2     1     2
+3     3     <none>   2

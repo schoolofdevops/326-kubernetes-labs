@@ -1,0 +1,23 @@
+deployment.apps/vote with revision #1
+Pod Template:
+  Labels:	app.kubernetes.io/component=frontend
+	app.kubernetes.io/name=vote
+	app.kubernetes.io/part-of=instavote
+	app.kubernetes.io/version=v3
+	pod-template-hash=68bb65894c
+  Containers:
+   vote:
+    Image:	localhost:5001/instavote/vote:v3
+    Port:	8080/TCP
+    Host Port:	0/TCP
+    Liveness:	http-get http://:8080/health delay=0s timeout=2s period=5s successThreshold=1 failureThreshold=3
+    Readiness:	http-get http://:8080/ready delay=0s timeout=1s period=3s successThreshold=1 failureThreshold=2
+    Startup:	http-get http://:8080/health delay=0s timeout=1s period=2s successThreshold=1 failureThreshold=30
+    Environment:
+      REDIS_HOST:	redis
+      REDIS_PORT:	6379
+    Mounts:	<none>
+  Volumes:	<none>
+  Node-Selectors:	<none>
+  Tolerations:	<none>
+

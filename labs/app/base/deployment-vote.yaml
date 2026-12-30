@@ -1,4 +1,5 @@
-# The web front end after module 12: the three probes of module 11, a startup hook, a shutdown hook and a 20 second grace period. A Service named redis makes Kubernetes
+# The web front end after module 16: the rolling update strategy is written out (one extra pod at most, no ready pod taken away early).
+# The three probes of module 11, a startup hook, a shutdown hook and a 20 second grace period are unchanged. A Service named redis makes Kubernetes
 # put a variable called REDIS_PORT into every new pod, in a form the program cannot read, so the port is set explicitly.
 apiVersion: apps/v1
 kind: Deployment
@@ -15,6 +16,11 @@ metadata:
     owner: web team, reachable at web@lab.local
 spec:
   replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app.kubernetes.io/name: vote

@@ -1,0 +1,7 @@
+Waiting for deployment "vote" rollout to finish: 1 out of 3 new replicas have been updated...
+error: deployment "vote" exceeded its progress deadline
+NAME                    READY   STATUS    RESTARTS   AGE
+vote-68bb65894c-466fx   1/1     Running   0          59s
+vote-68bb65894c-4fhcv   1/1     Running   0          59s
+vote-68bb65894c-4kwwf   1/1     Running   0          59s
+vote-d95554644-c4r9h    0/1     Running   0          31s

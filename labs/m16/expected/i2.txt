@@ -1,0 +1,2 @@
+deployment "vote" successfully rolled out
+{"type":"Recreate"}

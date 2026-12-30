@@ -1,0 +1,2 @@
+deployment.apps/vote configured
+600

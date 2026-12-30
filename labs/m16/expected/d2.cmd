@@ -1,0 +1,1 @@
+kubectl exec worker -c worker -n instavote -- sh -c 'for i in $(seq 1 30); do wget -qO- -T 2 http://vote/version 2>/dev/null || echo FAILED; sleep 0.5; done' | grep -oE '"version":"[^"]*"|FAILED' | sort | uniq -c
