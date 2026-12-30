@@ -1,0 +1,4 @@
+[pod/tally-append-5-9j9rw/task] partition 5, attempt 2
+[pod/tally-append-5-9j9rw/task] partition 5 done
+[pod/tally-append-5-vvbtd/task] partition 5, attempt 1
+[pod/tally-append-5-vvbtd/task] partition 5: the queue did not answer; try again

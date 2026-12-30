@@ -1,0 +1,4 @@
+job.batch/tally-quorum created
+job.batch/tally-quorum condition met
+NAME           STATUS     COMPLETIONS   DURATION   AGE
+tally-quorum   Complete   6/8           23s        23s

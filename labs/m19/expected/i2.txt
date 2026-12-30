@@ -1,0 +1,16 @@
+completed=0,1,4,5,7 failed=2,3,6
+FailureTarget=MaxFailedIndexesExceeded
+Failed=MaxFailedIndexesExceeded
+INDEX   PHASE       EXIT
+0       Succeeded   0
+1       Succeeded   0
+2       Failed      1
+2       Failed      1
+3       Failed      1
+3       Failed      1
+4       Succeeded   0
+5       Failed      75
+5       Succeeded   0
+6       Failed      1
+6       Failed      1
+7       Succeeded   0

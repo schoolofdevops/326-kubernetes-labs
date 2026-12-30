@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "results-hold-the-seven-good-partitions",
+      "describe": "The table batch_results holds partitions 0 to 2 and 4 to 7, and not 3",
+      "run": "kubectl --context kind-k8s-lab exec -n instavote deploy/db -- psql -U instavote -d votes -tAc \"select string_agg(partition::text, ',' order by partition) from batch_results\"",
+      "assert": {
+        "matches": "^0,1,2,4,5,6,7$"
+      },
+      "hint": "Run the Job of Part C (labs/m19/starter/job-tally.yaml after TODO 2) and wait for it to finish; create the tables first (Part A)"
+    },
+    {
+      "id": "job-tally-finished-with-one-failed-index",
+      "describe": "The Job tally finished with indexes 0-2 and 4-7 completed, index 3 failed, reason FailedIndexes",
+      "run": "kubectl --context kind-k8s-lab get job tally -n instavote -o jsonpath='{.status.completedIndexes} {.status.failedIndexes} {.status.conditions[?(@.type==\"Failed\")].reason}'",
+      "assert": {
+        "matches": "^0-2,4-7 3 FailedIndexes$"
+      },
+      "hint": "TODO 2 in labs/m19/starter/job-tally.yaml; delete the Job and apply the file again, then wait for it to fail: kubectl wait --for=condition=failed job/tally -n instavote"
+    },
+    {
+      "id": "finished-file-sets-indexed-per-index-limit-and-two-rules",
+      "describe": "The finished file sets Indexed, 8 completions, 1 retry per index and the actions FailIndex and Ignore",
+      "run": "kubectl --context kind-k8s-lab apply --dry-run=client -f labs/m19/solution/job-tally.yaml -o jsonpath='{.spec.completionMode} {.spec.completions} {.spec.backoffLimitPerIndex} {.spec.podFailurePolicy.rules[*].action}'",
+      "assert": {
+        "matches": "^Indexed 8 1 FailIndex Ignore$"
+      },
+      "hint": "Compare your labs/m19/starter/job-tally.yaml with labs/m19/solution/job-tally.yaml"
+    },
+    {
+      "id": "exit-75-retried-and-not-counted-exit-42-not-retried",
+      "describe": "Partition 5 (exit 75) ran twice and was not counted as a failure; partition 3 (exit 42) ran once",
+      "run": "bash labs/m19/check.sh attempts",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "The rules are in TODO 2: 42 is FailIndex, 75 is Ignore, both on the container task"
+    },
+    {
+      "id": "whole-job-can-run-again-results-unchanged",
+      "describe": "The Job can run again from the same file and the stored results do not change",
+      "run": "bash labs/m19/check.sh rerun",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "The insert of the task needs ON CONFLICT (partition) DO NOTHING and the table needs the primary key (Part A)"
+    },
+    {
+      "id": "pod-failure-policy-needs-restart-policy-never",
+      "describe": "The API server refuses a pod failure policy with restartPolicy OnFailure",
+      "run": "bash labs/m19/check.sh refuse",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "A pod failure policy needs restartPolicy: Never in the pod template"
+    },
+    {
+      "id": "application-still-serving",
+      "describe": "The Deployment vote still has 3 ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "This module does not change the application; run labs/m19/setup.sh to start again"
+    }
+  ]
+}

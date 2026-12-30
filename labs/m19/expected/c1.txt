@@ -1,0 +1,5 @@
+job.batch "tally" deleted from instavote namespace
+job.batch/tally created
+job.batch/tally condition met
+NAME    STATUS   COMPLETIONS   DURATION   AGE
+tally   Failed   7/8           42s        42s

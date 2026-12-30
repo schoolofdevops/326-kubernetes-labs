@@ -1,0 +1,12 @@
+completed=0-2,4,6,7 failed=3
+SuccessCriteriaMet=SuccessPolicy
+Complete=SuccessPolicy
+INDEX   PHASE       EXIT
+0       Succeeded   0
+1       Succeeded   0
+2       Succeeded   0
+3       Failed      42
+4       Succeeded   0
+5       Failed      75
+6       Succeeded   0
+7       Succeeded   0

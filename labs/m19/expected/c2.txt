@@ -1,0 +1,13 @@
+completed=0-2,4-7 failed=3
+FailureTarget=FailedIndexes
+Failed=FailedIndexes
+INDEX   POD             PHASE       EXIT
+0       tally-0-dbx9f   Succeeded   0
+1       tally-1-8lqqb   Succeeded   0
+2       tally-2-6skd7   Succeeded   0
+3       tally-3-4hblk   Failed      42
+4       tally-4-kzd2f   Succeeded   0
+5       tally-5-4hxz2   Failed      75
+5       tally-5-fb9sg   Succeeded   0
+6       tally-6-2dq98   Succeeded   0
+7       tally-7-4nfx8   Succeeded   0

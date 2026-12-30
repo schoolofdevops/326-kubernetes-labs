@@ -1,0 +1,4 @@
+job.batch/tally created
+job.batch/tally condition met
+NAME    STATUS   COMPLETIONS   DURATION   AGE
+tally   Failed   5/8           16s        16s

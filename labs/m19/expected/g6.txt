@@ -1,0 +1,5 @@
+pass  no-partition-written-twice
+pass  batch-log-has-a-primary-key
+pass  job-writes-with-on-conflict
+pass  batch-log-has-eight-rows
+4/4 checks passed

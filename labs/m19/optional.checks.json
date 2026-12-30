@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "batch-log-has-one-row-per-partition-and-a-key",
+      "describe": "After the fix, batch_log has a primary key and exactly one row for each of the 8 partitions",
+      "run": "kubectl --context kind-k8s-lab exec -n instavote deploy/db -- psql -U instavote -d votes -tAc \"select (select count(*) from batch_log) || ' ' || (select count(distinct partition) from batch_log) || ' ' || (select count(*) from pg_indexes where tablename = 'batch_log' and indexdef like '%UNIQUE%')\"",
+      "assert": {
+        "matches": "^8 8 1$"
+      },
+      "hint": "Part of the break-and-fix section: add the key, write with ON CONFLICT and run the Job again"
+    },
+    {
+      "id": "success-policy-ends-the-job-early",
+      "describe": "A success policy of 6 ends the Job Complete with reason SuccessPolicy and stops the other pods",
+      "run": "bash labs/m19/check.sh quorum",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "successPolicy sits in the Job spec: rules with succeededCount: 6"
+    },
+    {
+      "id": "max-failed-indexes-stops-the-job",
+      "describe": "More failed indexes than maxFailedIndexes fail the Job with MaxFailedIndexesExceeded",
+      "run": "bash labs/m19/check.sh limits",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "backoffLimitPerIndex and maxFailedIndexes sit in the Job spec"
+    },
+    {
+      "id": "no-demo-job-left",
+      "describe": "The optional sections left no Job except tally and tally-append (they delete their own demo Jobs)",
+      "run": "kubectl --context kind-k8s-lab get jobs -n instavote -o name | grep -cE 'tally-(quorum|limits)' || true",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "kubectl delete job tally-quorum tally-limits -n instavote"
+    }
+  ]
+}

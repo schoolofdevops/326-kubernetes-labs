@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "no-partition-written-twice",
+      "describe": "No partition appears twice in batch_log",
+      "run": "kubectl --context kind-k8s-lab exec -n instavote deploy/db -- psql -U instavote -d votes -tAc \"select count(*) - count(distinct partition) from batch_log\"",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "Clear the duplicates and add the key (psql on the database), then run the Job again"
+    },
+    {
+      "id": "batch-log-has-a-primary-key",
+      "describe": "The table batch_log has a primary key on partition",
+      "run": "kubectl --context kind-k8s-lab exec -n instavote deploy/db -- psql -U instavote -d votes -tAc \"select count(*) from pg_indexes where tablename = 'batch_log' and indexdef like '%UNIQUE%'\"",
+      "assert": {
+        "matches": "^1$"
+      },
+      "hint": "ALTER TABLE batch_log ADD PRIMARY KEY (partition)"
+    },
+    {
+      "id": "job-writes-with-on-conflict",
+      "describe": "The Job tally-append writes with ON CONFLICT",
+      "run": "kubectl --context kind-k8s-lab get job tally-append -n instavote -o jsonpath='{.spec.template.spec.containers[0].command}'",
+      "assert": {
+        "matches": "ON CONFLICT"
+      },
+      "hint": "Edit the INSERT in labs/m19/broken/job-tally-append.yaml, delete the Job and apply the file again"
+    },
+    {
+      "id": "batch-log-has-eight-rows",
+      "describe": "batch_log holds exactly 8 rows",
+      "run": "kubectl --context kind-k8s-lab exec -n instavote deploy/db -- psql -U instavote -d votes -tAc \"select count(*) from batch_log\"",
+      "assert": {
+        "matches": "^8$"
+      },
+      "hint": "One row per partition after the fix"
+    }
+  ]
+}

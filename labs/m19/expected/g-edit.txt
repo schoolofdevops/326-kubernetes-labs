@@ -1,0 +1,1 @@
+66:              psql -q -c "INSERT INTO batch_log (partition, pod) VALUES ($p, '$POD_NAME') ON CONFLICT (partition) DO NOTHING"

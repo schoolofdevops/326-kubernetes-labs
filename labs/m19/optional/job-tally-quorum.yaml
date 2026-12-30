@@ -1,0 +1,81 @@
+# The same tally with a success policy: the Job is successful when 6 of the 8 indexes have succeeded. Partition 3 still fails with
+# exit code 42 and partition 5 with exit code 75 on its first attempt. The tasks write no results.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tally-quorum
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: tally-quorum
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: worker
+    app.kubernetes.io/version: "1"
+spec:
+  completionMode: Indexed
+  completions: 8
+  parallelism: 4
+  backoffLimitPerIndex: 1
+  successPolicy:
+    rules:
+      - succeededCount: 6
+  podFailurePolicy:
+    rules:
+      - action: FailIndex
+        onExitCodes:
+          containerName: task
+          operator: In
+          values: [42]
+      - action: Ignore
+        onExitCodes:
+          containerName: task
+          operator: In
+          values: [75]
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tally-quorum
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: worker
+        app.kubernetes.io/version: "1"
+    spec:
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: task
+          image: postgres:17-alpine
+          env:
+            - name: PGHOST
+              value: db
+            - name: PGDATABASE
+              value: votes
+            - name: PGUSER
+              value: instavote
+            - name: PGPASSWORD
+              value: lab-only-password
+            - name: RUN_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: "metadata.labels['batch.kubernetes.io/controller-uid']"
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          command:
+            - sh
+            - -c
+            - |
+              set -eu
+              p="$JOB_COMPLETION_INDEX"
+              psql -q -c "INSERT INTO batch_attempts (run_id, partition, pod) VALUES ('$RUN_ID', $p, '$POD_NAME')"
+              tries="$(psql -qtA -c "SELECT count(*) FROM batch_attempts WHERE run_id = '$RUN_ID' AND partition = $p")"
+              echo "partition $p, attempt $tries"
+              sleep 3
+              if [ "$p" = 3 ]; then
+                echo "partition 3: the input is corrupt; no retry can fix it" >&2
+                exit 42
+              fi
+              if [ "$p" = 5 ] && [ "$tries" = 1 ]; then
+                echo "partition 5: the lock service is busy; try again" >&2
+                exit 75
+              fi
+              echo "partition $p done"

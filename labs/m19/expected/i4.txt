@@ -1,0 +1,5 @@
+pass  batch-log-has-one-row-per-partition-and-a-key
+pass  success-policy-ends-the-job-early
+pass  max-failed-indexes-stops-the-job
+pass  no-demo-job-left
+4/4 checks passed

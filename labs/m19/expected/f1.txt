@@ -1,0 +1,9 @@
+pass  context-is-lab
+pass  results-hold-the-seven-good-partitions
+pass  job-tally-finished-with-one-failed-index
+pass  finished-file-sets-indexed-per-index-limit-and-two-rules
+pass  exit-75-retried-and-not-counted-exit-42-not-retried
+pass  whole-job-can-run-again-results-unchanged
+pass  pod-failure-policy-needs-restart-policy-never
+pass  application-still-serving
+8/8 checks passed

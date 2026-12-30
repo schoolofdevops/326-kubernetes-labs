@@ -1,0 +1,1 @@
+kubectl get pods -n instavote -l 'batch.kubernetes.io/job-name=tally,batch.kubernetes.io/job-completion-index=5' -o custom-columns='POD:.metadata.name,COUNTED:.metadata.annotations.batch\.kubernetes\.io/job-index-failure-count,IGNORED:.metadata.annotations.batch\.kubernetes\.io/job-index-ignored-failure-count'

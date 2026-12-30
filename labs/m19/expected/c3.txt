@@ -1,0 +1,6 @@
+[pod/tally-5-4hxz2/task] partition 5, attempt 1
+[pod/tally-5-4hxz2/task] partition 5: the lock service is busy; try again
+[pod/tally-5-fb9sg/task] partition 5, attempt 2
+[pod/tally-5-fb9sg/task] partition 5 done
+[pod/tally-3-4hblk/task] partition 3, attempt 1
+[pod/tally-3-4hblk/task] partition 3: the input is corrupt; no retry can fix it

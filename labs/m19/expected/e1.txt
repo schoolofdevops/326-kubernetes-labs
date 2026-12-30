@@ -1,0 +1,3 @@
+job.batch "tally" deleted from instavote namespace
+job.batch/tally created
+job.batch/tally condition met

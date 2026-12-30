@@ -1,0 +1,2 @@
+kubectl get job tally -n instavote -o jsonpath='completed={.status.completedIndexes} failed={.status.failedIndexes}{"\n"}{range .status.conditions[*]}{.type}={.reason}{"\n"}{end}'
+kubectl get pods -n instavote -l batch.kubernetes.io/job-name=tally -o custom-columns='INDEX:.metadata.labels.batch\.kubernetes\.io/job-completion-index,POD:.metadata.name,PHASE:.status.phase,EXIT:.status.containerStatuses[0].state.terminated.exitCode'
