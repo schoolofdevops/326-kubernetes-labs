@@ -1,0 +1,6 @@
+cronjob.batch/cleanup patched
+NAME      SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cleanup   * * * * *   Etc/UTC    True      1        2s              3m42s
+job.batch "cleanup-29977786" deleted from instavote namespace
+job.batch "cleanup-29977789" deleted from instavote namespace
+No resources found in instavote namespace.

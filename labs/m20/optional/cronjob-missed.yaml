@@ -1,0 +1,40 @@
+# A CronJob that runs every minute and does almost nothing, to watch what happens to the runs that are due while it is suspended.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: missed
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: missed
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: database
+    app.kubernetes.io/version: "1"
+spec:
+  schedule: "* * * * *"
+  timeZone: "Etc/UTC"
+  jobTemplate:
+    metadata:
+      labels:
+        app.kubernetes.io/name: missed
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: database
+        app.kubernetes.io/version: "1"
+    spec:
+      backoffLimit: 0
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: missed
+            app.kubernetes.io/part-of: instavote
+            app.kubernetes.io/component: database
+            app.kubernetes.io/version: "1"
+        spec:
+          restartPolicy: Never
+          terminationGracePeriodSeconds: 1
+          containers:
+            - name: task
+              image: postgres:17-alpine
+              command:
+                - sh
+                - -c
+                - 'echo "ran at $(date -u +%T) UTC"'

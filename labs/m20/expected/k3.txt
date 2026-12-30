@@ -1,0 +1,2 @@
+cronjob.batch "zone-utc" deleted from instavote namespace
+cronjob.batch "zone-plus12" deleted from instavote namespace

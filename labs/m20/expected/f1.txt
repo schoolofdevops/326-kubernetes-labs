@@ -1,0 +1,5 @@
+cronjob.batch/cleanup configured
+NAME      SCHEDULE     TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cleanup   30 2 * * *   Etc/UTC    False     0        2s              3m42s
+Forbid 300 false 3 1
+2

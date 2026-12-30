@@ -1,0 +1,5 @@
+FAIL  report-forbids-overlap  (Add concurrencyPolicy: Forbid to labs/m20/broken/cronjob-report.yaml and apply it)
+FAIL  report-has-a-starting-deadline  (Add startingDeadlineSeconds: 30 and apply the file again)
+FAIL  at-most-one-run-is-active  (Delete the pile: kubectl delete jobs -l app.kubernetes.io/name=report -n instavote)
+FAIL  file-says-forbid  (Edit the file, not only the object, so that the next apply keeps the fix)
+0/4 checks passed

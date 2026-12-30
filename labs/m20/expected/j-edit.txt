@@ -1,0 +1,2 @@
+16:  concurrencyPolicy: Forbid
+17:  startingDeadlineSeconds: 30

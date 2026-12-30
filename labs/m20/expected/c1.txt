@@ -1,0 +1,4 @@
+cronjob.batch/cleanup condition met
+NAME               BY_HAND   SCHEDULED_FOR
+cleanup-29977786   <none>    2026-12-30T21:46:00Z
+cleanup-now        manual    <none>

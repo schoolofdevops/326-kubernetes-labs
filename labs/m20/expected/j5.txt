@@ -1,0 +1,1 @@
+cronjob.batch "report" deleted from instavote namespace

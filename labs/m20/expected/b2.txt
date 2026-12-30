@@ -1,0 +1,5 @@
+job.batch/cleanup-now created
+job.batch/cleanup-now condition met
+removing audit_log rows older than 7 days
+DELETE 5
+cleanup finished

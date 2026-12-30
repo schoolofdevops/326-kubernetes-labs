@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "report-forbids-overlap",
+      "describe": "The CronJob report has the policy Forbid",
+      "run": "kubectl --context kind-k8s-lab get cronjob report -n instavote -o jsonpath='{.spec.concurrencyPolicy}'",
+      "assert": {
+        "matches": "^Forbid$"
+      },
+      "hint": "Add concurrencyPolicy: Forbid to labs/m20/broken/cronjob-report.yaml and apply it"
+    },
+    {
+      "id": "report-has-a-starting-deadline",
+      "describe": "The CronJob report has a starting deadline of at most 60 seconds",
+      "run": "kubectl --context kind-k8s-lab get cronjob report -n instavote -o jsonpath='{.spec.startingDeadlineSeconds}'",
+      "assert": {
+        "matches": "^([1-9]|[1-5][0-9]|60)$"
+      },
+      "hint": "Add startingDeadlineSeconds: 30 and apply the file again"
+    },
+    {
+      "id": "at-most-one-run-is-active",
+      "describe": "At most one run of report is active",
+      "run": "kubectl --context kind-k8s-lab get cronjob report -n instavote -o jsonpath='{.status.active[*].name}' | wc -w | tr -d ' '",
+      "assert": {
+        "matches": "^[01]$"
+      },
+      "hint": "Delete the pile: kubectl delete jobs -l app.kubernetes.io/name=report -n instavote"
+    },
+    {
+      "id": "file-says-forbid",
+      "describe": "The file says Forbid",
+      "run": "grep -c '^  concurrencyPolicy: Forbid$' labs/m20/broken/cronjob-report.yaml",
+      "assert": {
+        "matches": "^1$"
+      },
+      "hint": "Edit the file, not only the object, so that the next apply keeps the fix"
+    }
+  ]
+}

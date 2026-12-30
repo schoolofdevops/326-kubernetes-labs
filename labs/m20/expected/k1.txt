@@ -1,0 +1,5 @@
+cronjob.batch/zone-utc created
+cronjob.batch/zone-plus12 created
+NAME          SCHEDULE       TIMEZONE     SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+zone-utc      * 0-11 * * *   Etc/UTC      False     0        <none>          59s
+zone-plus12   * 0-11 * * *   Etc/GMT-12   False     1        0s              59s

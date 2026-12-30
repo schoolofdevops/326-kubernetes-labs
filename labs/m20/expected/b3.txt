@@ -1,0 +1,9 @@
+  note   | days_old 
+---------+----------
+ entry 0 |        0
+ entry 1 |        1
+ entry 2 |        2
+ entry 3 |        3
+ entry 4 |        4
+(5 rows)
+

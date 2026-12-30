@@ -1,0 +1,7 @@
+cronjob.batch/missed patched
+cronjob.batch/missed patched
+NAME     SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+missed   * * * * *   Etc/UTC    False     0        85s             4m24s
+NAME              SCHEDULED_FOR
+missed-29977795   2026-12-30T21:55:00Z
+missed-29977797   2026-12-30T21:57:00Z

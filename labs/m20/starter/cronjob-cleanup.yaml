@@ -1,0 +1,62 @@
+# The nightly cleanup of the application: it deletes the rows of the table audit_log that are older than KEEP_DAYS days.
+# The DELETE has a date condition, so running it twice leaves the same result as running it once (the work is idempotent).
+# HOLD_SECONDS stands for the time a cleanup of a very large table would take; the lab changes it to show overlapping runs.
+# You will complete this file in two steps while you work through the lab page. Do each TODO only when the page tells you to.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cleanup
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: cleanup
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: database
+    app.kubernetes.io/version: "1"
+spec:
+  # TODO 1 (Part B): run the cleanup every minute so that you can watch it: add schedule "* * * * *" and timeZone "Etc/UTC".
+  # TODO 2 (Part F): write down what you decided: concurrencyPolicy Forbid, startingDeadlineSeconds 300, suspend false,
+  # successfulJobsHistoryLimit 3 and failedJobsHistoryLimit 1. Then change the schedule to 02:30 every night: "30 2 * * *".
+  jobTemplate:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cleanup
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: database
+        app.kubernetes.io/version: "1"
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: cleanup
+            app.kubernetes.io/part-of: instavote
+            app.kubernetes.io/component: database
+            app.kubernetes.io/version: "1"
+        spec:
+          restartPolicy: Never
+          terminationGracePeriodSeconds: 1
+          containers:
+            - name: task
+              image: postgres:17-alpine
+              env:
+                - name: PGHOST
+                  value: db
+                - name: PGDATABASE
+                  value: votes
+                - name: PGUSER
+                  value: instavote
+                - name: PGPASSWORD
+                  value: lab-only-password
+                - name: KEEP_DAYS
+                  value: "7"
+                - name: HOLD_SECONDS
+                  value: "2"
+              command:
+                - sh
+                - -c
+                - |
+                  set -eu
+                  echo "removing audit_log rows older than $KEEP_DAYS days"
+                  psql -c "DELETE FROM audit_log WHERE created_at < now() - interval '$KEEP_DAYS days'"
+                  sleep "$HOLD_SECONDS"
+                  echo "cleanup finished"

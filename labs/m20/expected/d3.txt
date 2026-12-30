@@ -1,0 +1,6 @@
+cronjob.batch/cleanup patched
+NAME      SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cleanup   * * * * *   Etc/UTC    False     1        2s              3m42s
+NAME               STATUS     COMPLETIONS   DURATION   AGE
+cleanup-29977786   Complete   1/1           5s         3m2s
+cleanup-29977789   Running    0/1           0s         0s

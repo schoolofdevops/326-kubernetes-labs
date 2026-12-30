@@ -1,0 +1,52 @@
+# A report that rebuilds a summary of the votes every minute. The rebuild is a long query (a 240 second sleep stands for it).
+# Nothing in this file says what should happen when a run is still going at the next minute.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: report
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: report
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: database
+    app.kubernetes.io/version: "1"
+spec:
+  schedule: "* * * * *"
+  timeZone: "Etc/UTC"
+  # FIX (Optional 1): add the two fields that keep a run from starting while the last one still runs, and that drop a run
+  # that could not start within 30 seconds: concurrencyPolicy (Forbid) and startingDeadlineSeconds (30).
+  jobTemplate:
+    metadata:
+      labels:
+        app.kubernetes.io/name: report
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: database
+        app.kubernetes.io/version: "1"
+    spec:
+      backoffLimit: 0
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: report
+            app.kubernetes.io/part-of: instavote
+            app.kubernetes.io/component: database
+            app.kubernetes.io/version: "1"
+        spec:
+          restartPolicy: Never
+          terminationGracePeriodSeconds: 1
+          containers:
+            - name: task
+              image: postgres:17-alpine
+              env:
+                - name: PGHOST
+                  value: db
+                - name: PGDATABASE
+                  value: votes
+                - name: PGUSER
+                  value: instavote
+                - name: PGPASSWORD
+                  value: lab-only-password
+              command:
+                - sh
+                - -c
+                - 'psql -c "SELECT pg_sleep(240)"; echo "report rebuilt"'

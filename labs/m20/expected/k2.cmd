@@ -1,0 +1,1 @@
+kubectl get jobs -n instavote -l 'app.kubernetes.io/name in (zone-utc,zone-plus12)' -o custom-columns='NAME:.metadata.name,SCHEDULED_FOR:.metadata.annotations.batch\.kubernetes\.io/cronjob-scheduled-timestamp'

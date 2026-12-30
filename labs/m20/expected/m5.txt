@@ -1,0 +1,5 @@
+pass  forbid-skips-an-overlapping-run
+pass  same-schedule-two-zones-exactly-one-fires
+pass  deadline-skips-a-late-start
+pass  no-demo-cronjob-left
+4/4 checks passed

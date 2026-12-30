@@ -1,0 +1,6 @@
+job.batch/cleanup-final created
+job.batch/cleanup-final condition met
+removing audit_log rows older than 7 days
+DELETE 0
+cleanup finished
+job.batch "cleanup-final" deleted from instavote namespace

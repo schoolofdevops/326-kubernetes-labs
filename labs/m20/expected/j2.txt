@@ -1,0 +1,7 @@
+NAME     SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+report   * * * * *   Etc/UTC    False     3        4s              3m4s
+ long_queries 
+--------------
+            3
+(1 row)
+

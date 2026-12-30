@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "forbid-skips-an-overlapping-run",
+      "describe": "With the policy Forbid a second tick is refused while the first run still runs (event JobAlreadyActive, one Job)",
+      "run": "bash labs/m20/check.sh forbid",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "concurrencyPolicy: Forbid sits in the CronJob spec, beside schedule"
+    },
+    {
+      "id": "same-schedule-two-zones-exactly-one-fires",
+      "describe": "Two CronJobs with the same schedule text in Etc/UTC and Etc/GMT-12: exactly one of them runs at a given minute",
+      "run": "bash labs/m20/check.sh zones",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "timeZone sits in the CronJob spec, beside schedule"
+    },
+    {
+      "id": "deadline-skips-a-late-start",
+      "describe": "Resumed 25 seconds after a tick, a CronJob with startingDeadlineSeconds 10 starts no Job for the missed minute and runs at the next tick",
+      "run": "bash labs/m20/check.sh deadline",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "startingDeadlineSeconds sits in the CronJob spec; a run later than that is skipped"
+    },
+    {
+      "id": "no-demo-cronjob-left",
+      "describe": "The optional sections left no CronJob except cleanup (they delete their own)",
+      "run": "kubectl --context kind-k8s-lab get cronjobs -n instavote -o name | grep -v '^cronjob.batch/cleanup$' | wc -l | tr -d ' '",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "kubectl delete cronjob report zone-utc zone-plus12 missed -n instavote --ignore-not-found"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+cronjob.batch/report configured
+job.batch "report-29977805" deleted from instavote namespace
+job.batch "report-29977806" deleted from instavote namespace
+job.batch "report-29977807" deleted from instavote namespace
+NAME     SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+report   * * * * *   Etc/UTC    False     0        5s              3m5s

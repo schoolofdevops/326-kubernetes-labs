@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "audit-log-keeps-only-recent-rows",
+      "describe": "The table audit_log holds the five recent rows and none older than seven days",
+      "run": "bash labs/m20/check.sh rows",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "Run the cleanup once (Part B: kubectl create job cleanup-now --from=cronjob/cleanup -n instavote) after creating the table (Part A)"
+    },
+    {
+      "id": "cleanup-has-the-finished-settings",
+      "describe": "The CronJob cleanup has the schedule 30 2 * * * in Etc/UTC, policy Forbid, deadline 300, history 3 and 1, and is not suspended",
+      "run": "kubectl --context kind-k8s-lab get cronjob cleanup -n instavote -o jsonpath='{.spec.schedule}|{.spec.timeZone}|{.spec.concurrencyPolicy}|{.spec.startingDeadlineSeconds}|{.spec.successfulJobsHistoryLimit}|{.spec.failedJobsHistoryLimit}|{.spec.suspend}'",
+      "assert": {
+        "matches": "^30 2 \\* \\* \\*\\|Etc/UTC\\|Forbid\\|300\\|3\\|1\\|false$"
+      },
+      "hint": "TODO 2 in labs/m20/starter/cronjob-cleanup.yaml, then kubectl apply -f labs/m20/starter/cronjob-cleanup.yaml"
+    },
+    {
+      "id": "finished-file-has-the-same-settings",
+      "describe": "The finished file sets the schedule, the zone, the policy, the deadline and the history limits",
+      "run": "kubectl --context kind-k8s-lab apply --dry-run=client -f labs/m20/solution/cronjob-cleanup.yaml -o jsonpath='{.spec.schedule}|{.spec.timeZone}|{.spec.concurrencyPolicy}|{.spec.startingDeadlineSeconds}|{.spec.successfulJobsHistoryLimit}|{.spec.failedJobsHistoryLimit}|{.spec.suspend}'",
+      "assert": {
+        "matches": "^30 2 \\* \\* \\*\\|Etc/UTC\\|Forbid\\|300\\|3\\|1\\|false$"
+      },
+      "hint": "Compare your labs/m20/starter/cronjob-cleanup.yaml with labs/m20/solution/cronjob-cleanup.yaml"
+    },
+    {
+      "id": "cronjob-has-run-on-its-schedule",
+      "describe": "The CronJob cleanup created at least one Job by its schedule (status.lastScheduleTime is set)",
+      "run": "kubectl --context kind-k8s-lab get cronjob cleanup -n instavote -o jsonpath='{.status.lastScheduleTime}'",
+      "assert": {
+        "matches": "^20[0-9][0-9]-"
+      },
+      "hint": "Apply the CronJob with the every-minute schedule of TODO 1 and wait for the first tick: kubectl wait --for=jsonpath='{.status.lastScheduleTime}' cronjob/cleanup -n instavote --timeout=90s"
+    },
+    {
+      "id": "task-is-short-again",
+      "describe": "The task of the CronJob lasts 2 seconds again (the 200 second experiment was undone by the apply of Part F)",
+      "run": "kubectl --context kind-k8s-lab get cronjob cleanup -n instavote -o jsonpath='{.spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name==\"HOLD_SECONDS\")].value}'",
+      "assert": {
+        "matches": "^2$"
+      },
+      "hint": "kubectl apply -f labs/m20/starter/cronjob-cleanup.yaml puts the value of the file back"
+    },
+    {
+      "id": "no-run-of-cleanup-is-going",
+      "describe": "No pod of the cleanup is running (the slow Jobs of Part D were deleted)",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=cleanup --field-selector=status.phase=Running -o name | wc -l | tr -d ' '",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "kubectl delete jobs -l app.kubernetes.io/name=cleanup -n instavote"
+    },
+    {
+      "id": "api-server-refuses-bad-policy-schedule-and-zone",
+      "describe": "The API server refuses a policy that does not exist, CRON_TZ inside the schedule and an unknown time zone",
+      "run": "bash labs/m20/check.sh refuse",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "The fields are concurrencyPolicy (Allow, Forbid or Replace), schedule (five fields) and timeZone (a name from the time zone database)"
+    },
+    {
+      "id": "application-still-serving",
+      "describe": "The Deployment vote still has 3 ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "This module does not change the application; run labs/m20/setup.sh to start again"
+    }
+  ]
+}

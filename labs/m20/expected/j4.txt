@@ -1,0 +1,5 @@
+pass  report-forbids-overlap
+pass  report-has-a-starting-deadline
+pass  at-most-one-run-is-active
+pass  file-says-forbid
+4/4 checks passed
