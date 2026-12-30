@@ -1,0 +1,6 @@
+NAME       STATUS   COMPLETIONS   DURATION   AGE
+db-index   Failed   0/1           34s        34s
+NAME             READY   STATUS   RESTARTS   AGE
+db-index-4fq5x   0/1     Error    0          34s
+db-index-djsnz   0/1     Error    0          23s
+db-index-gtxmr   0/1     Error    0          3s

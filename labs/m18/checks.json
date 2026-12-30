@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "schema-version-recorded",
+      "describe": "The database records schema version 1 in the table schema_version",
+      "run": "kubectl --context kind-k8s-lab exec -n instavote deploy/db -- psql -U instavote -d votes -tAc 'select version from schema_version'",
+      "assert": {
+        "matches": "^1$"
+      },
+      "hint": "Run the Job of Part A: kubectl apply -f labs/m18/starter/job-db-schema.yaml (after TODO 1), then kubectl logs job/db-schema -n instavote"
+    },
+    {
+      "id": "schema-job-removed-itself",
+      "describe": "The Job db-schema is gone: ttlSecondsAfterFinished removed it after it finished",
+      "run": "kubectl --context kind-k8s-lab get jobs -n instavote -o jsonpath='{.items[*].metadata.name}'",
+      "assert": {
+        "absent": "db-schema"
+      },
+      "hint": "TODO 3 in labs/m18/starter/job-db-schema.yaml; apply the file again and wait: kubectl wait --for=delete job/db-schema -n instavote --timeout=120s"
+    },
+    {
+      "id": "schema-job-limits-written",
+      "describe": "The finished file sets backoffLimit 3, activeDeadlineSeconds 120 and ttlSecondsAfterFinished 30",
+      "run": "kubectl --context kind-k8s-lab apply --dry-run=client -f labs/m18/solution/job-db-schema.yaml -o jsonpath='{.spec.backoffLimit} {.spec.activeDeadlineSeconds} {.spec.ttlSecondsAfterFinished}'",
+      "assert": {
+        "matches": "^3 120 30$"
+      },
+      "hint": "Compare your labs/m18/starter/job-db-schema.yaml with labs/m18/solution/job-db-schema.yaml"
+    },
+    {
+      "id": "batch-job-six-completions-two-at-a-time",
+      "describe": "The Job batch asks for 6 completions, 2 at a time, and all 6 succeeded",
+      "run": "kubectl --context kind-k8s-lab get job batch -n instavote -o jsonpath='{.spec.completions} {.spec.parallelism} {.status.succeeded}'",
+      "assert": {
+        "matches": "^6 2 6$"
+      },
+      "hint": "TODO in labs/m18/starter/job-batch.yaml (completions: 6, parallelism: 2); apply it and wait for the Job to complete"
+    },
+    {
+      "id": "batch-job-complete-and-not-suspended",
+      "describe": "The Job batch is Complete and not suspended",
+      "run": "kubectl --context kind-k8s-lab get job batch -n instavote -o jsonpath='{.spec.suspend} {.status.conditions[?(@.type==\"Complete\")].status}'",
+      "assert": {
+        "matches": "^(false)? True$"
+      },
+      "hint": "Resume it: kubectl patch job batch -n instavote -p '{\"spec\":{\"suspend\":false}}'"
+    },
+    {
+      "id": "schema-step-reruns-and-cleans-up",
+      "describe": "The schema step can run again on a database that has it, the Job removes itself and no row is added",
+      "run": "bash labs/m18/check.sh rerun",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "The Job must complete, disappear after its TTL and leave one row in schema_version"
+    },
+    {
+      "id": "suspended-job-holds-no-pods",
+      "describe": "A Job created suspended runs no pod, and runs it to the end once resumed",
+      "run": "bash labs/m18/check.sh suspend",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "spec.suspend: true holds the Job; kubectl patch job NAME -p '{\"spec\":{\"suspend\":false}}' resumes it"
+    },
+    {
+      "id": "application-still-serving",
+      "describe": "The Deployment vote still has 3 ready pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "This module does not change the application; run labs/m18/setup.sh to start again"
+    }
+  ]
+}

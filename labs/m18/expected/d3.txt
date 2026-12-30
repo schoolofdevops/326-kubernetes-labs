@@ -1,0 +1,8 @@
+job.batch/db-schema condition met
+NAME    STATUS     COMPLETIONS   DURATION   AGE
+batch   Complete   6/6           42s        76s
+ version 
+---------
+       1
+(1 row)
+

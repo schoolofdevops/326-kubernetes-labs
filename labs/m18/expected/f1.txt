@@ -1,0 +1,10 @@
+pass  context-is-lab
+pass  schema-version-recorded
+pass  schema-job-removed-itself
+pass  schema-job-limits-written
+pass  batch-job-six-completions-two-at-a-time
+pass  batch-job-complete-and-not-suspended
+pass  schema-step-reruns-and-cleans-up
+pass  suspended-job-holds-no-pods
+pass  application-still-serving
+9/9 checks passed

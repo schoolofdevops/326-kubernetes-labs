@@ -1,0 +1,4 @@
+job.batch/db-schema created
+job.batch/db-schema condition met
+NAME        STATUS     COMPLETIONS   DURATION   AGE
+db-schema   Complete   1/1           3s         3s

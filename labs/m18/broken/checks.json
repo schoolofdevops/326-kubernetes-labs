@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "db-index-job-completed",
+      "describe": "The Job db-index is Complete",
+      "run": "kubectl --context kind-k8s-lab get job db-index -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Complete\")].status}'",
+      "assert": {
+        "matches": "^True$"
+      },
+      "hint": "Fix the table name in labs/m18/broken/job-db-index.yaml, delete the Job and apply the file again"
+    },
+    {
+      "id": "db-index-command-names-votes",
+      "describe": "The Job's command names the table votes",
+      "run": "kubectl --context kind-k8s-lab get job db-index -n instavote -o jsonpath='{.spec.template.spec.containers[0].command}'",
+      "assert": {
+        "matches": "ON votes \\(choice\\)"
+      },
+      "hint": "The table is called votes, with an s"
+    },
+    {
+      "id": "index-exists",
+      "describe": "The index votes_choice_idx exists",
+      "run": "kubectl --context kind-k8s-lab exec -n instavote deploy/db -- psql -U instavote -d votes -tAc \"select indexname from pg_indexes where tablename='votes'\"",
+      "assert": {
+        "matches": "votes_choice_idx"
+      },
+      "hint": "The Job must have run its SQL without an error"
+    },
+    {
+      "id": "db-index-did-not-fail",
+      "describe": "The Job db-index has no Failed condition",
+      "run": "kubectl --context kind-k8s-lab get job db-index -n instavote -o jsonpath='{.status.conditions[*].type}'",
+      "assert": {
+        "absent": "Failed"
+      },
+      "hint": "A Job that has failed stays failed: delete it and apply the fixed file"
+    }
+  ]
+}

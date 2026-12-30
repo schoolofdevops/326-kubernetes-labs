@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "db-index-created",
+      "describe": "The index votes_choice_idx exists on the table votes",
+      "run": "kubectl --context kind-k8s-lab exec -n instavote deploy/db -- psql -U instavote -d votes -tAc \"select indexname from pg_indexes where tablename='votes'\"",
+      "assert": {
+        "matches": "votes_choice_idx"
+      },
+      "hint": "Part of the break-and-fix section: fix the table name in the Job db-index and run it again"
+    },
+    {
+      "id": "no-job-left-from-optional-sections",
+      "describe": "The optional sections left no Job except the core path's batch Job and db-index (they delete their own demo Jobs)",
+      "run": "kubectl --context kind-k8s-lab get jobs -n instavote -o jsonpath='{.items[*].metadata.name}'",
+      "assert": {
+        "absent": "fail-"
+      },
+      "hint": "kubectl delete job fail-never fail-onfailure too-slow -n instavote"
+    },
+    {
+      "id": "deadline-stops-a-slow-task",
+      "describe": "A task past its activeDeadlineSeconds fails with the reason DeadlineExceeded and its pod is removed",
+      "run": "bash labs/m18/check.sh deadline",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "activeDeadlineSeconds sits in the Job spec, not in the pod template"
+    },
+    {
+      "id": "restart-policy-never-new-pods-onfailure-same-pod",
+      "describe": "Never makes a new pod per attempt, OnFailure restarts the container in the same pod; both end BackoffLimitExceeded",
+      "run": "bash labs/m18/check.sh restart",
+      "assert": {
+        "matches": "^ok$"
+      },
+      "hint": "kubectl get pods -n instavote -l batch.kubernetes.io/job-name=fail-never"
+    }
+  ]
+}

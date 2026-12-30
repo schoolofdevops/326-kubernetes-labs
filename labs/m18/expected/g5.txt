@@ -1,0 +1,5 @@
+pass  db-index-job-completed
+pass  db-index-command-names-votes
+pass  index-exists
+pass  db-index-did-not-fail
+4/4 checks passed

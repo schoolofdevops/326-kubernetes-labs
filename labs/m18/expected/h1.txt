@@ -1,0 +1,4 @@
+job.batch/too-slow created
+job.batch/too-slow condition met
+NAME       STATUS   COMPLETIONS   DURATION   AGE
+too-slow   Failed   0/1           18s        18s

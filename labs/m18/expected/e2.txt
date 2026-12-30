@@ -1,0 +1,4 @@
+job.batch/batch patched
+NAME    STATUS      COMPLETIONS   DURATION   AGE
+batch   Suspended   0/6                      12s
+No resources found in instavote namespace.

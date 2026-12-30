@@ -1,0 +1,4 @@
+job.batch/batch patched
+job.batch/batch condition met
+NAME    STATUS     COMPLETIONS   DURATION   AGE
+batch   Complete   6/6           39s        51s

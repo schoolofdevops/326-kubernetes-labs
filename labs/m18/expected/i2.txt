@@ -1,0 +1,9 @@
+job.batch/fail-never condition met
+job.batch/fail-onfailure condition met
+NAME             STATUS   COMPLETIONS   DURATION   AGE
+fail-never       Failed   0/1           34s        34s
+fail-onfailure   Failed   0/1           34s        34s
+NAME               READY   STATUS   RESTARTS   AGE
+fail-never-8t5kz   0/1     Error    0          3s
+fail-never-dkgfw   0/1     Error    0          23s
+fail-never-vhq8t   0/1     Error    0          34s

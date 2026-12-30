@@ -1,0 +1,1 @@
+job.batch "db-index" deleted from instavote namespace

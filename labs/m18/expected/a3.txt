@@ -1,0 +1,4 @@
+NAME              READY   STATUS      RESTARTS   AGE
+db-schema-z79x8   0/1     Completed   0          3s
+CREATE TABLE
+INSERT 0 1

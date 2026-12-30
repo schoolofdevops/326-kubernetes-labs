@@ -1,0 +1,9 @@
+NAME    STATUS     COMPLETIONS   DURATION   AGE
+batch   Complete   6/6           42s        42s
+NAME          READY   STATUS      RESTARTS   AGE
+batch-4nntc   0/1     Completed   0          29s
+batch-6m6km   0/1     Completed   0          12s
+batch-894m7   0/1     Completed   0          12s
+batch-kzzgw   0/1     Completed   0          42s
+batch-l9v5r   0/1     Completed   0          42s
+batch-z4rlf   0/1     Completed   0          29s

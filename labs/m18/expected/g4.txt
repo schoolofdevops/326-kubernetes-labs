@@ -1,0 +1,4 @@
+job.batch "db-index" deleted from instavote namespace
+job.batch/db-index created
+job.batch/db-index condition met
+CREATE INDEX

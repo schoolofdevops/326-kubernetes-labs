@@ -1,0 +1,2 @@
+job.batch "fail-never" deleted from instavote namespace
+job.batch "fail-onfailure" deleted from instavote namespace

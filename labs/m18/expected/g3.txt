@@ -1,0 +1,5 @@
+ERROR:  relation "vote" does not exist
+ERROR:  relation "vote" does not exist
+ERROR:  relation "vote" does not exist
+FailureTarget=BackoffLimitExceeded
+Failed=BackoffLimitExceeded

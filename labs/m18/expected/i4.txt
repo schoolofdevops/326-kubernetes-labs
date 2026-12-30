@@ -1,0 +1,5 @@
+pass  db-index-created
+pass  no-job-left-from-optional-sections
+pass  deadline-stops-a-slow-task
+pass  restart-policy-never-new-pods-onfailure-same-pod
+4/4 checks passed

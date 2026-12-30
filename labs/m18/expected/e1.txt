@@ -1,0 +1,4 @@
+job.batch "batch" deleted from instavote namespace
+job.batch/batch created
+NAME    STATUS    COMPLETIONS   DURATION   AGE
+batch   Running   0/6           6s         6s

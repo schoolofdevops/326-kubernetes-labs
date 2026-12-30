@@ -1,0 +1,6 @@
+job.batch/fail-never created
+job.batch/fail-onfailure created
+NAME                   READY   STATUS   RESTARTS      AGE
+fail-never-dkgfw       0/1     Error    0             5s
+fail-never-vhq8t       0/1     Error    0             16s
+fail-onfailure-vx49h   0/1     Error    1 (15s ago)   16s

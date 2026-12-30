@@ -1,0 +1,6 @@
+         List of relations
+ Schema | Name  | Type  |   Owner   
+--------+-------+-------+-----------
+ public | votes | table | instavote
+(1 row)
+

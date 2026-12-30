@@ -1,0 +1,3 @@
+job.batch/db-schema configured
+NAME    STATUS     COMPLETIONS   DURATION   AGE
+batch   Complete   6/6           42s        43s
