@@ -1,0 +1,18 @@
+# The LoadBalancer Service for the web front end (finished): a load balancer controller gives it an external address.
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-lb
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote-lb
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+spec:
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/name: vote
+  ports:
+    - port: 80
+      targetPort: 8080

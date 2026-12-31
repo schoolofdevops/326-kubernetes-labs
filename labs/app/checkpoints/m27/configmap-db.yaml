@@ -1,0 +1,14 @@
+# The database name of the application. The database creates it at its first start and the worker connects to it, so both read this one ConfigMap.
+# The user and the password are not here: since module 22 they come from the Secret db-credentials (secret-db-credentials.yaml).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: db-config
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: db
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: database
+    app.kubernetes.io/version: "17"
+data:
+  POSTGRES_DB: votes

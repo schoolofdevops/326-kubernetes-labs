@@ -1,0 +1,2 @@
+deployment.apps "probe-src" deleted from instavote namespace
+service "probe-src" deleted from instavote namespace

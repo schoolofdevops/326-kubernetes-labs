@@ -1,0 +1,15 @@
+# An alias for the database: a Service of type ExternalName has no selector, no pods and no address of its own. The cluster DNS answers
+# a lookup of db-alias with a CNAME record that points to the name below. Here the name is the database Service inside this cluster, so
+# the alias works without any outside network; a real use points it at the host name of a database outside the cluster.
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-alias
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: db-alias
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: database
+spec:
+  type: ExternalName
+  externalName: db.instavote.svc.cluster.local

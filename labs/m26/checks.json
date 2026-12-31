@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "clusterip-services-unchanged",
+      "describe": "vote, redis and db are still of type ClusterIP",
+      "run": "kubectl --context kind-k8s-lab get services vote redis db -n instavote -o json | jq -r '[.items[] | \"\\(.metadata.name)=\\(.spec.type)\"] | sort | join(\" \")'",
+      "assert": {
+        "matches": "^db=ClusterIP redis=ClusterIP vote=ClusterIP$"
+      },
+      "hint": "Do not change the type of the three Services of module 25; add new Services beside them"
+    },
+    {
+      "id": "nodeport-service-spec",
+      "describe": "vote-nodeport is a NodePort Service on node port 30080 that selects the web front end and sends to 8080",
+      "run": "kubectl --context kind-k8s-lab get service vote-nodeport -n instavote -o json | jq -r '[.spec.type, (.spec.ports[0]|\"\\(.port)>\\(.targetPort) \\(.nodePort)\"), (.spec.selector == {\"app.kubernetes.io/name\": \"vote\"})] | join(\" \")'",
+      "assert": {
+        "matches": "^NodePort 80>8080 30080 true$"
+      },
+      "hint": "Part B: complete TODO 1 and TODO 2 in labs/m26/starter/service-vote-nodeport.yaml and apply it"
+    },
+    {
+      "id": "lb-service-spec",
+      "describe": "vote-lb is a LoadBalancer Service that selects the web front end and sends to 8080, and was given a node port",
+      "run": "kubectl --context kind-k8s-lab get service vote-lb -n instavote -o json | jq -r '[.spec.type, (.spec.ports[0]|\"\\(.port)>\\(.targetPort)\"), (.spec.selector == {\"app.kubernetes.io/name\": \"vote\"}), (.spec.ports[0].nodePort >= 30000 and .spec.ports[0].nodePort <= 32767)] | join(\" \")'",
+      "assert": {
+        "matches": "^LoadBalancer 80>8080 true true$"
+      },
+      "hint": "Part C: complete TODO 1 in labs/m26/starter/service-vote-lb.yaml and apply it"
+    },
+    {
+      "id": "metallb-is-running",
+      "describe": "MetalLB's controller is available and one speaker runs on every node",
+      "run": "kubectl --context kind-k8s-lab get deployment controller -n metallb-system -o jsonpath='{.status.availableReplicas}' ; kubectl --context kind-k8s-lab get daemonset speaker -n metallb-system -o jsonpath=' {.status.numberReady}/{.status.desiredNumberScheduled}'",
+      "assert": {
+        "matches": "^1 [1-9][0-9]*/[1-9][0-9]*$"
+      },
+      "hint": "Part C: labs/platform/metallb/install.sh"
+    },
+    {
+      "id": "lb-address-is-from-the-pool",
+      "describe": "vote-lb got an external address from the pool computed from the kind network",
+      "run": "bash labs/m26/check.sh lb-address",
+      "assert": {
+        "matches": "^address-from-pool$"
+      },
+      "hint": "Part C: wait a few seconds and read the Service again; the pool is made by labs/platform/metallb/install.sh"
+    },
+    {
+      "id": "three-pods-behind-each-new-service",
+      "describe": "vote-nodeport and vote-lb each have three ready endpoints in their EndpointSlices",
+      "run": "for s in vote-nodeport vote-lb; do kubectl --context kind-k8s-lab get endpointslices -n instavote -l kubernetes.io/service-name=$s -o json | jq -r '[.items[].endpoints[]? | select(.conditions.ready == true)] | length'; done | tr '\\n' ' '",
+      "assert": {
+        "matches": "^3 3 $"
+      },
+      "hint": "The new Services must select app.kubernetes.io/name: vote, the same pods as the Service vote"
+    },
+    {
+      "id": "nodeport-answers-on-your-machine",
+      "describe": "The web front end answers on 127.0.0.1:8080 through the kind port mapping and the node port",
+      "run": "for i in $(seq 1 15); do curl -s -m 5 http://127.0.0.1:${LAB_HTTP_PORT:-8080}/version && break; sleep 2; done",
+      "assert": {
+        "matches": "\"service\":\"vote\""
+      },
+      "hint": "Part B: the node port must be 30080, the port kind maps your 8080 to"
+    },
+    {
+      "id": "nodeport-answers-on-the-kind-network",
+      "describe": "The node port answers on a node address of the kind network",
+      "run": "bash labs/m26/check.sh node-request",
+      "assert": {
+        "matches": "^answered$"
+      },
+      "hint": "Part B: the node port is 30080"
+    },
+    {
+      "id": "lb-address-answers",
+      "describe": "A request from a container on the kind network to the load balancer address is answered by the web front end",
+      "run": "bash labs/m26/check.sh lb-request",
+      "assert": {
+        "matches": "^answered$"
+      },
+      "hint": "Part C: the address is in the EXTERNAL-IP column of kubectl get service vote-lb -n instavote"
+    },
+    {
+      "id": "a-vote-through-the-load-balancer-is-stored",
+      "describe": "A vote sent to the load balancer address reaches the database",
+      "run": "bash labs/m26/check.sh lb-vote-stored",
+      "assert": {
+        "matches": "^stored$"
+      },
+      "hint": "Part C: send the vote to http://<EXTERNAL-IP>/vote from a container on the kind network"
+    }
+  ]
+}

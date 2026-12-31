@@ -1,0 +1,19 @@
+# The NodePort Service for the web front end (finished): every node listens on 30080 and sends it to the vote pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-nodeport
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote-nodeport
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: vote
+  ports:
+    - port: 80
+      targetPort: 8080
+      nodePort: 30080

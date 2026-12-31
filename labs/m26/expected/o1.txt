@@ -1,0 +1,5 @@
+pass  externalname-is-a-dns-alias
+pass  db-service-is-untouched
+pass  local-policy-keeps-the-client-address
+pass  no-demo-object-is-left
+4/4 checks passed

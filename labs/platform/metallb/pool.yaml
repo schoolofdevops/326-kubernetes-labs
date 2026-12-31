@@ -1,0 +1,19 @@
+# The address pool MetalLB hands out to Services of type LoadBalancer, and the announcement of those addresses on the local network (layer 2).
+# install.sh replaces __POOL_RANGE__ with a range computed from the subnet of your Docker network "kind" (never a fixed range), then applies this file.
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: lab-pool
+  namespace: metallb-system
+spec:
+  addresses:
+    - __POOL_RANGE__
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: lab-l2
+  namespace: metallb-system
+spec:
+  ipAddressPools:
+    - lab-pool

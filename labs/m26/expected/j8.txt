@@ -1,0 +1,5 @@
+pass  nodeport-is-30080
+pass  service-still-selects-the-web-front-end
+pass  your-machine-reaches-the-web-front-end
+pass  node-port-answers-inside-the-kind-network
+4/4 checks passed

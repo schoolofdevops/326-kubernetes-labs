@@ -1,0 +1,1 @@
+for i in $(seq 1 20); do n=$(kubectl exec deploy/db -n instavote -- sh -c 'psql -U "$POSTGRES_USER" -d votes -tA -c "select count(*) from votes"'); [ "$n" -ge 1 ] && break; sleep 1; done; echo "votes in the table: $n"

@@ -1,0 +1,2 @@
+curl: (56) Recv failure: Connection reset by peer
+{"hostname":"vote-78c8cb8f9f-qvh26","service":"vote","version":"v3"}

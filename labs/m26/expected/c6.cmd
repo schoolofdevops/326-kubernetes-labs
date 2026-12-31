@@ -1,0 +1,1 @@
+for i in $(seq 1 10); do docker run --rm --network kind busybox:1.37.0 wget -qO- -T 10 --header 'Content-Type: application/json' --header "X-Voter-ID: lab-$(date +%s)" --post-data '{"choice":"cats"}' http://$LB_IP/vote && break; sleep 2; done

@@ -1,0 +1,2 @@
+NAME            TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+vote-nodeport   NodePort   10.96.25.182   <none>        80:30080/TCP   0s

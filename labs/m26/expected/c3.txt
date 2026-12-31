@@ -1,0 +1,2 @@
+NAME      TYPE           CLUSTER-IP      EXTERNAL-IP      PORT(S)        AGE
+vote-lb   LoadBalancer   10.96.105.143   172.18.255.200   80:31521/TCP   23s

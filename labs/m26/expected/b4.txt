@@ -1,0 +1,8 @@
+node 172.18.0.4:
+{"hostname":"vote-78c8cb8f9f-qvh26","service":"vote","version":"v3"}
+node 172.18.0.5:
+{"hostname":"vote-78c8cb8f9f-k84bf","service":"vote","version":"v3"}
+node 172.18.0.3:
+{"hostname":"vote-78c8cb8f9f-qvh26","service":"vote","version":"v3"}
+node 172.18.0.2:
+{"hostname":"vote-78c8cb8f9f-qvh26","service":"vote","version":"v3"}

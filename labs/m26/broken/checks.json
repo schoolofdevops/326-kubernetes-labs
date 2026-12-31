@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "nodeport-is-30080",
+      "describe": "vote-nodeport uses node port 30080",
+      "run": "kubectl --context kind-k8s-lab get service vote-nodeport -n instavote -o jsonpath='{.spec.ports[0].nodePort}'",
+      "assert": {
+        "matches": "^30080$"
+      },
+      "hint": "Change nodePort in the Service file back to 30080 and kubectl apply it"
+    },
+    {
+      "id": "service-still-selects-the-web-front-end",
+      "describe": "vote-nodeport still has three ready endpoints",
+      "run": "kubectl --context kind-k8s-lab get endpointslices -n instavote -l kubernetes.io/service-name=vote-nodeport -o json | jq -r '[.items[].endpoints[]? | select(.conditions.ready == true)] | length'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "The Service and the pods were never the problem: kubectl get endpointslices -n instavote"
+    },
+    {
+      "id": "your-machine-reaches-the-web-front-end",
+      "describe": "The web front end answers on 127.0.0.1:8080",
+      "run": "for i in $(seq 1 15); do curl -s -m 5 http://127.0.0.1:${LAB_HTTP_PORT:-8080}/version && break; sleep 2; done",
+      "assert": {
+        "matches": "\"service\":\"vote\""
+      },
+      "hint": "Your 8080 is mapped by kind to node port 30080 only: docker port k8s-lab-control-plane"
+    },
+    {
+      "id": "node-port-answers-inside-the-kind-network",
+      "describe": "The node port also answers on a node address of the kind network",
+      "run": "bash labs/m26/check.sh node-request",
+      "assert": {
+        "matches": "^answered$"
+      },
+      "hint": "The node port must be 30080"
+    }
+  ]
+}

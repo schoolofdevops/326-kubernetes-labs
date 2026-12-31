@@ -1,0 +1,3 @@
+service/vote-lb created
+NAME      TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+vote-lb   LoadBalancer   10.96.105.143   <pending>     80:31521/TCP   0s

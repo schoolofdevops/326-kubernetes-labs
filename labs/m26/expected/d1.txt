@@ -1,0 +1,6 @@
+NAME            TYPE           PORT   NODEPORT   EXTERNAL-IP
+db              ClusterIP      5432   <none>     <none>
+redis           ClusterIP      6379   <none>     <none>
+vote            ClusterIP      80     <none>     <none>
+vote-lb         LoadBalancer   80     31521      172.18.255.200
+vote-nodeport   NodePort       80     30080      <none>

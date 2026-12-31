@@ -1,0 +1,4 @@
+deployment.apps/probe-src created
+service/probe-src created
+Waiting for deployment "probe-src" rollout to finish: 0 of 1 updated replicas are available...
+deployment "probe-src" successfully rolled out

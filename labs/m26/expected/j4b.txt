@@ -1,0 +1,5 @@
+FAIL  nodeport-is-30080  (Change nodePort in the Service file back to 30080 and kubectl apply it)
+pass  service-still-selects-the-web-front-end
+FAIL  your-machine-reaches-the-web-front-end  (Your 8080 is mapped by kind to node port 30080 only: docker port k8s-lab-control-plane)
+FAIL  node-port-answers-inside-the-kind-network  (The node port must be 30080)
+1/4 checks passed

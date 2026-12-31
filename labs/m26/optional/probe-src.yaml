@@ -1,0 +1,43 @@
+# A small web server that logs the address of every client it is asked by (busybox httpd -vv), behind a LoadBalancer Service.
+# It stands in for the web front end, which does not log client addresses. Namespace instavote; removed again at the end of the section.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: probe-src
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: probe-src
+    app.kubernetes.io/part-of: instavote
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: probe-src
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: probe-src
+        app.kubernetes.io/part-of: instavote
+    spec:
+      containers:
+        - name: web
+          image: busybox:1.37.0
+          command: [sh, -c, 'mkdir -p /www; echo ok > /www/index.html; exec httpd -f -vv -p 8080 -h /www']
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: probe-src
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: probe-src
+    app.kubernetes.io/part-of: instavote
+spec:
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/name: probe-src
+  ports:
+    - port: 80
+      targetPort: 8080

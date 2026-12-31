@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "externalname-is-a-dns-alias",
+      "describe": "An ExternalName Service answers a lookup with a CNAME to the database Service and a TCP connection to the alias reaches the database",
+      "run": "bash labs/m26/check.sh alias-works",
+      "assert": {
+        "matches": "^alias-works$"
+      },
+      "hint": "Optional 2: an ExternalName Service has spec.externalName and no selector"
+    },
+    {
+      "id": "db-service-is-untouched",
+      "describe": "The Service db is still a ClusterIP Service on port 5432 that selects the database",
+      "run": "kubectl --context kind-k8s-lab get service db -n instavote -o json | jq -r '[.spec.type, .spec.ports[0].port, (.spec.selector == {\"app.kubernetes.io/name\": \"db\"})] | join(\" \")'",
+      "assert": {
+        "matches": "^ClusterIP 5432 true$"
+      },
+      "hint": "Never edit the Service db; the alias is a separate Service"
+    },
+    {
+      "id": "local-policy-keeps-the-client-address",
+      "describe": "With externalTrafficPolicy Local the pod logs the client's address; with Cluster it logs a node address",
+      "run": "bash labs/m26/check.sh source-ip-kept",
+      "assert": {
+        "matches": "^source-ip-kept$"
+      },
+      "hint": "Optional 3: patch the Service with externalTrafficPolicy Local"
+    },
+    {
+      "id": "no-demo-object-is-left",
+      "describe": "The optional sections leave no demo object behind",
+      "run": "bash labs/m26/check.sh no-demo-left",
+      "assert": {
+        "matches": "^clean$"
+      },
+      "hint": "Remove probe-src and db-alias at the end of each optional section"
+    }
+  ]
+}

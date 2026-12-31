@@ -1,0 +1,8 @@
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+db-alias.instavote.svc.cluster.local	canonical name = db.instavote.svc.cluster.local
+Name:	db.instavote.svc.cluster.local
+Address: 10.96.37.115
+

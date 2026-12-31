@@ -1,0 +1,3 @@
+service/db-alias created
+NAME       TYPE           CLUSTER-IP   EXTERNAL-IP                      PORT(S)   AGE
+db-alias   ExternalName   <none>       db.instavote.svc.cluster.local   <none>    0s

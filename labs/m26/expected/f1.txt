@@ -1,0 +1,12 @@
+pass  context-is-lab
+pass  clusterip-services-unchanged
+pass  nodeport-service-spec
+pass  lb-service-spec
+pass  metallb-is-running
+pass  lb-address-is-from-the-pool
+pass  three-pods-behind-each-new-service
+pass  nodeport-answers-on-your-machine
+pass  nodeport-answers-on-the-kind-network
+pass  lb-address-answers
+pass  a-vote-through-the-load-balancer-is-stored
+11/11 checks passed

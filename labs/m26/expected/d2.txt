@@ -1,0 +1,4 @@
+NAME                  ADDRESSTYPE   PORTS   ENDPOINTS                                AGE
+vote-lb-lklhn         IPv4          8080    10.244.1.117,10.244.2.163,10.244.3.183   25s
+vote-nodeport-rhsgr   IPv4          8080    10.244.1.117,10.244.2.163,10.244.3.183   34s
+vote-vr549            IPv4          8080    10.244.3.183,10.244.1.117,10.244.2.163   44s

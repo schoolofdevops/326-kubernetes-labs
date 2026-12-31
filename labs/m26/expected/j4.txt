@@ -1,0 +1,8 @@
+NAME            TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+vote-nodeport   NodePort   10.96.25.182   <none>        80:30081/TCP   54s
+NAME                  ADDRESSTYPE   PORTS   ENDPOINTS                                AGE
+vote-nodeport-rhsgr   IPv4          8080    10.244.1.117,10.244.2.163,10.244.3.183   54s
+NAME                    READY   STATUS    RESTARTS   AGE
+vote-78c8cb8f9f-k84bf   1/1     Running   0          64s
+vote-78c8cb8f9f-qmfhp   1/1     Running   0          64s
+vote-78c8cb8f9f-qvh26   1/1     Running   0          64s

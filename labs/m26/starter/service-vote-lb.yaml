@@ -1,0 +1,19 @@
+# A third Service for the web front end, of type LoadBalancer: the cluster asks a load balancer controller for an external address.
+# Fill in the one place marked TODO, then apply the file.
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-lb
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote-lb
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+spec:
+  # TODO 1: the type of this Service, LoadBalancer
+  selector:
+    app.kubernetes.io/name: vote
+  ports:
+    - port: 80
+      targetPort: 8080
