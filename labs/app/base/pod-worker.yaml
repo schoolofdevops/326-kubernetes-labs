@@ -1,7 +1,7 @@
 # The worker after module 21: a native sidecar (log-shipper) prints the log file, an init container (wait-for-db) holds the Pod
 # back until the database answers, then the worker program starts. Its settings come from two ConfigMaps: worker-config (the queue,
-# the database address, the concurrency) and db-config (the database name and user, shared with the database itself). The password
-# stays a plain lab value until module 22 (Secrets).
+# the database address, the concurrency) and db-config (the database name, shared with the database itself). Since module 22 the
+# database user and password come from the Secret db-credentials.
 apiVersion: v1
 kind: Pod
 metadata:
@@ -48,8 +48,16 @@ spec:
         - configMapRef:
             name: db-config
       env:
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: username
         - name: POSTGRES_PASSWORD
-          value: lab-only-password
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: password
       ports:
         - name: health
           containerPort: 8081

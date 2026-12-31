@@ -1,0 +1,2 @@
+deployment.apps/vote-private created
+deployment "vote-private" successfully rolled out

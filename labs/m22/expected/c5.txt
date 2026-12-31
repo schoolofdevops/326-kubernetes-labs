@@ -1,0 +1,4 @@
+POSTGRES_USER: db-credentials/username
+POSTGRES_PASSWORD: db-credentials/password
+POSTGRES_USER: db-credentials/username
+POSTGRES_PASSWORD: db-credentials/password

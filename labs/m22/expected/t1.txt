@@ -1,0 +1,1 @@
+wrote a self-signed certificate for vote.lab.local and its key to labs/m22/.work/tls/ (valid for 30 days, ignored by Git)

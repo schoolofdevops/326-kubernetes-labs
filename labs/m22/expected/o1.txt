@@ -1,0 +1,6 @@
+pass  tls-secret-has-type-keys-and-subject
+pass  mounted-secret-is-a-tmpfs-with-the-modes-asked-for
+pass  mounted-secret-refreshes-variable-does-not
+pass  apply-leaves-a-copy-create-does-not
+pass  no-demo-object-left
+5/5 checks passed

@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "tls-secret-has-type-keys-and-subject",
+      "describe": "A TLS Secret has the type kubernetes.io/tls, the keys tls.crt and tls.key, and a certificate with the subject it was made for",
+      "run": "bash labs/m22/check.sh tls",
+      "assert": {
+        "matches": "^tls$"
+      },
+      "hint": "kubectl create secret tls <name> --cert=<file> --key=<file>; the files come from labs/m22/optional/make-tls.sh"
+    },
+    {
+      "id": "mounted-secret-is-a-tmpfs-with-the-modes-asked-for",
+      "describe": "A mounted Secret is a tmpfs and its files have the modes defaultMode and mode ask for",
+      "run": "bash labs/m22/check.sh modes",
+      "assert": {
+        "matches": "^modes$"
+      },
+      "hint": "defaultMode is under the secret volume; mode is under one entry of items"
+    },
+    {
+      "id": "mounted-secret-refreshes-variable-does-not",
+      "describe": "A mounted Secret shows a new value after a delay and a variable from the same Secret keeps the old one (waits up to four minutes)",
+      "run": "bash labs/m22/check.sh refresh",
+      "assert": {
+        "matches": "^refreshed$"
+      },
+      "hint": "The wait is the kubelet's sync period; run the check again"
+    },
+    {
+      "id": "apply-leaves-a-copy-create-does-not",
+      "describe": "kubectl apply of a Secret manifest leaves a copy of its values in an annotation; kubectl create secret does not",
+      "run": "bash labs/m22/check.sh applycopy",
+      "assert": {
+        "matches": "^copy$"
+      },
+      "hint": "The annotation is kubectl.kubernetes.io/last-applied-configuration"
+    },
+    {
+      "id": "no-demo-object-left",
+      "describe": "None of the demo Secrets or Pods of the optional sections is left",
+      "run": "bash labs/m22/check.sh no-demo-left",
+      "assert": {
+        "matches": "^clean$"
+      },
+      "hint": "Delete what the section created: kubectl delete -f labs/m22/optional/<file> -n instavote"
+    }
+  ]
+}

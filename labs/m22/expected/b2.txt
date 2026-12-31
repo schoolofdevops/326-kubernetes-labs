@@ -1,0 +1,15 @@
+NAME             TYPE     DATA   AGE
+db-credentials   Opaque   2      0s
+Name:         db-credentials
+Namespace:    instavote
+Labels:       app.kubernetes.io/component=database
+              app.kubernetes.io/name=db
+              app.kubernetes.io/part-of=instavote
+Annotations:  <none>
+
+Type:  Opaque
+
+Data
+====
+password:  17 bytes
+username:  9 bytes

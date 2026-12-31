@@ -1,0 +1,5 @@
+FAIL  vote-private-rollout-finished  (Give the pods a pull secret and let the stuck pod be created again)
+FAIL  no-pod-is-stuck-pulling  (kubectl describe pod <the new pod> -n instavote and read the Failed events)
+FAIL  default-serviceaccount-names-the-pull-secret  (kubectl patch serviceaccount default -n instavote -p '{"imagePullSecrets":[{"name":"registry-login"}]}')
+FAIL  no-replica-is-unavailable  (A pod is added the pull secret of the ServiceAccount only when it is created: delete the stuck pod)
+0/4 checks passed

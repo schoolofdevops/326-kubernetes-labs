@@ -1,0 +1,5 @@
+NAME                            READY   STATUS         RESTARTS   AGE
+vote-private-68785dfdf9-v5tnh   1/1     Running        0          95s
+vote-private-6cc6fc44bb-t4hr5   0/1     ErrImagePull   0          2s
+Waiting for deployment "vote-private" rollout to finish: 1 old replicas are pending termination...
+error: timed out waiting for the condition

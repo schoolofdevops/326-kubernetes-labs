@@ -1,0 +1,2 @@
+secret/registry-login created
+secret/registry-login labeled

@@ -1,0 +1,13 @@
+NAME             TYPE                             DATA   AGE
+registry-login   kubernetes.io/dockerconfigjson   1      0s
+Name:         registry-login
+Namespace:    instavote
+Labels:       app.kubernetes.io/name=vote-private
+              app.kubernetes.io/part-of=instavote
+Annotations:  <none>
+
+Type:  kubernetes.io/dockerconfigjson
+
+Data
+====
+.dockerconfigjson:  150 bytes

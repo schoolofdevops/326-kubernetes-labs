@@ -1,0 +1,14 @@
+secret/demo-tls created
+NAME       TYPE                DATA   AGE
+demo-tls   kubernetes.io/tls   2      0s
+Name:         demo-tls
+Namespace:    instavote
+Labels:       <none>
+Annotations:  <none>
+
+Type:  kubernetes.io/tls
+
+Data
+====
+tls.crt:  1127 bytes
+tls.key:  1704 bytes

@@ -1,0 +1,3 @@
+secret/modes-secret patched
+file: lab-only-password-v2
+variable: lab-only-password-v1

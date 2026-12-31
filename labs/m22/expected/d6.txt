@@ -1,0 +1,2 @@
+NAME                            IMAGE                              PULL-SECRET      READY
+vote-private-68785dfdf9-v5tnh   localhost:5002/instavote/vote:v3   registry-login   true

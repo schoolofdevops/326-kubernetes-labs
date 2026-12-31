@@ -1,0 +1,2 @@
+secret/db-credentials created
+secret/db-credentials labeled

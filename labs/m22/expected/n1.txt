@@ -1,0 +1,7 @@
+secret/modes-secret created
+pod/modes-demo created
+pod/modes-demo condition met
+total 8
+-r--------    1 root     root            20 Dec 31 01:01 password
+-r--r--r--    1 root     root            13 Dec 31 01:01 user
+tmpfs /etc/modes-secret tmpfs

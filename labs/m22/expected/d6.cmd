@@ -1,0 +1,1 @@
+kubectl get pods -n instavote -l app.kubernetes.io/name=vote-private -o custom-columns='NAME:.metadata.name,IMAGE:.spec.containers[0].image,PULL-SECRET:.spec.imagePullSecrets[0].name,READY:.status.containerStatuses[0].ready'

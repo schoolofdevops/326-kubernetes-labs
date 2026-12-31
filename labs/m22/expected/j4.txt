@@ -1,0 +1,3 @@
+serviceaccount/default patched
+pod "vote-private-6cc6fc44bb-t4hr5" deleted from instavote namespace
+deployment "vote-private" successfully rolled out

@@ -1,0 +1,3 @@
+deployment.apps/vote-private configured
+deployment "vote-private" successfully rolled out
+serviceaccount/default patched

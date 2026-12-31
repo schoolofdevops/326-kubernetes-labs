@@ -1,0 +1,12 @@
+pass  context-is-lab
+pass  db-credentials-secret-exists
+pass  database-reads-login-from-secret
+pass  database-manifest-holds-no-plain-password
+pass  worker-reads-login-from-secret
+pass  a-vote-reaches-the-table
+pass  registry-login-is-a-docker-registry-secret
+pass  vote-private-pulls-from-the-private-registry
+pass  vote-rollout-is-complete
+pass  finished-files-hold-no-plain-password
+pass  finished-files-equal-the-checkpoint
+11/11 checks passed

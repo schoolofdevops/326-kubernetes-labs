@@ -1,0 +1,1 @@
+private registry ready at localhost:5002 (login required, user lab-user)

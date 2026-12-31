@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "db-credentials-secret-exists",
+      "describe": "The Secret db-credentials is an Opaque Secret with the keys password and username",
+      "run": "kubectl --context kind-k8s-lab get secret db-credentials -n instavote -o json | jq -r '[.type, (.data | keys | join(\",\"))] | join(\"|\")'",
+      "assert": {
+        "matches": "^Opaque\\|password,username$"
+      },
+      "hint": "Part B: kubectl create secret generic db-credentials -n instavote --from-literal=username=... --from-literal=password=..."
+    },
+    {
+      "id": "database-reads-login-from-secret",
+      "describe": "The Deployment db takes POSTGRES_USER and POSTGRES_PASSWORD from the keys username and password of db-credentials",
+      "run": "kubectl --context kind-k8s-lab get deployment db -n instavote -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.valueFrom.secretKeyRef.name}/{.valueFrom.secretKeyRef.key} {end}'",
+      "assert": {
+        "matches": "^POSTGRES_USER=db-credentials/username POSTGRES_PASSWORD=db-credentials/password $"
+      },
+      "hint": "TODO 1 in labs/m22/starter/deployment-db.yaml, then kubectl apply -f labs/m22/supplied/configmap-db.yaml -f labs/m22/starter/deployment-db.yaml (Part C)"
+    },
+    {
+      "id": "database-manifest-holds-no-plain-password",
+      "describe": "The Deployment db has no plain value for POSTGRES_PASSWORD",
+      "run": "kubectl --context kind-k8s-lab get deployment db -n instavote -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name==\"POSTGRES_PASSWORD\")].value}'",
+      "assert": {
+        "matches": "^$"
+      },
+      "hint": "The env entry must use valueFrom and secretKeyRef, not value"
+    },
+    {
+      "id": "worker-reads-login-from-secret",
+      "describe": "The Pod worker takes POSTGRES_USER and POSTGRES_PASSWORD from db-credentials and keeps no plain value",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{range .spec.containers[?(@.name==\"worker\")].env[*]}{.name}={.valueFrom.secretKeyRef.name}/{.valueFrom.secretKeyRef.key}/{.value} {end}'",
+      "assert": {
+        "matches": "^POSTGRES_USER=db-credentials/username/ POSTGRES_PASSWORD=db-credentials/password/ $"
+      },
+      "hint": "Part C: kubectl replace --force -f labs/m22/supplied/pod-worker.yaml"
+    },
+    {
+      "id": "a-vote-reaches-the-table",
+      "describe": "A vote sent to the Service vote reaches the table votes (the login from the Secret works for the database and the worker)",
+      "run": "bash labs/m22/check.sh chain",
+      "assert": {
+        "matches": "^stored$"
+      },
+      "hint": "Look at the worker: kubectl logs worker -c log-shipper -n instavote; and at the Secret the database reads: kubectl describe secret db-credentials -n instavote"
+    },
+    {
+      "id": "registry-login-is-a-docker-registry-secret",
+      "describe": "The Secret registry-login has the type kubernetes.io/dockerconfigjson",
+      "run": "kubectl --context kind-k8s-lab get secret registry-login -n instavote -o jsonpath='{.type}'",
+      "assert": {
+        "matches": "^kubernetes.io/dockerconfigjson$"
+      },
+      "hint": "Part D: kubectl create secret docker-registry registry-login -n instavote --docker-server=localhost:5002 ..."
+    },
+    {
+      "id": "vote-private-pulls-from-the-private-registry",
+      "describe": "The Deployment vote-private runs the image from localhost:5002, names the pull secret registry-login and has one ready pod",
+      "run": "kubectl --context kind-k8s-lab get deployment vote-private -n instavote -o jsonpath='{.spec.template.spec.containers[0].image}|{.spec.template.spec.imagePullSecrets[0].name}|{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^localhost:5002/instavote/vote:v3\\|registry-login\\|1$"
+      },
+      "hint": "TODO 2 in labs/m22/starter/deployment-vote-private.yaml, then kubectl apply -f labs/m22/starter/deployment-vote-private.yaml (Part D)"
+    },
+    {
+      "id": "vote-rollout-is-complete",
+      "describe": "The Deployment vote has 3 ready and 3 updated pods",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}|{.status.updatedReplicas}'",
+      "assert": {
+        "matches": "^3\\|3$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "finished-files-hold-no-plain-password",
+      "describe": "The finished manifests of the database and the worker hold no plain password",
+      "run": "test -f labs/m22/solution/deployment-db.yaml && test -f labs/m22/supplied/pod-worker.yaml && test -f labs/app/checkpoints/m23/deployment-db.yaml && test -f labs/app/checkpoints/m23/pod-worker.yaml && ! grep -q lab-only-password labs/m22/solution/deployment-db.yaml labs/m22/supplied/pod-worker.yaml labs/app/checkpoints/m23/deployment-db.yaml labs/app/checkpoints/m23/pod-worker.yaml",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Compare your file with labs/m22/solution/deployment-db.yaml (diff)"
+    },
+    {
+      "id": "finished-files-equal-the-checkpoint",
+      "describe": "The finished files and the supplied files are the ones module 23 starts from",
+      "run": "cmp -s labs/m22/solution/deployment-db.yaml labs/app/checkpoints/m23/deployment-db.yaml && cmp -s labs/m22/supplied/configmap-db.yaml labs/app/checkpoints/m23/configmap-db.yaml && cmp -s labs/m22/supplied/pod-worker.yaml labs/app/checkpoints/m23/pod-worker.yaml",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Compare your file with labs/m22/solution/ (diff)"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Events:
+  Type     Reason     Age               From               Message
+  ----     ------     ----              ----               -------
+  Normal   Scheduled  22s               default-scheduler  Successfully assigned instavote/vote-private-6cc6fc44bb-t4hr5 to k8s-lab-worker3
+  Normal   BackOff    21s               kubelet            spec.containers{vote}: Back-off pulling image "localhost:5002/instavote/vote:v3"
+  Warning  Failed     21s               kubelet            spec.containers{vote}: Error: ImagePullBackOff
+  Normal   Pulling    7s (x2 over 22s)  kubelet            spec.containers{vote}: Pulling image "localhost:5002/instavote/vote:v3"
+  Warning  Failed     7s (x2 over 22s)  kubelet            spec.containers{vote}: Failed to pull image "localhost:5002/instavote/vote:v3": failed to pull and unpack image "localhost:5002/instavote/vote:v3": failed to resolve reference "localhost:5002/instavote/vote:v3": pull access denied, repository does not exist or may require authorization: authorization failed: no basic auth credentials
+  Warning  Failed     7s (x2 over 22s)  kubelet            spec.containers{vote}: Error: ErrImagePull

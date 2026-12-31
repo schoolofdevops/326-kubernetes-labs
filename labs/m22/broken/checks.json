@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "vote-private-rollout-finished",
+      "describe": "The Deployment vote-private has exactly 1 pod, updated and ready (no old pod is left beside the new one)",
+      "run": "kubectl --context kind-k8s-lab get deployment vote-private -n instavote -o jsonpath='{.status.replicas}|{.status.updatedReplicas}|{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^1\\|1\\|1$"
+      },
+      "hint": "Give the pods a pull secret and let the stuck pod be created again"
+    },
+    {
+      "id": "no-pod-is-stuck-pulling",
+      "describe": "No vote-private pod waits with ErrImagePull or ImagePullBackOff",
+      "run": "kubectl --context kind-k8s-lab get pods -n instavote -l app.kubernetes.io/name=vote-private -o jsonpath='{.items[*].status.containerStatuses[*].state.waiting.reason}'",
+      "assert": {
+        "absent": "ImagePull"
+      },
+      "hint": "kubectl describe pod <the new pod> -n instavote and read the Failed events"
+    },
+    {
+      "id": "default-serviceaccount-names-the-pull-secret",
+      "describe": "The default ServiceAccount of the namespace lists registry-login under imagePullSecrets",
+      "run": "kubectl --context kind-k8s-lab get serviceaccount default -n instavote -o jsonpath='{.imagePullSecrets[*].name}'",
+      "assert": {
+        "matches": "^registry-login$"
+      },
+      "hint": "kubectl patch serviceaccount default -n instavote -p '{\"imagePullSecrets\":[{\"name\":\"registry-login\"}]}'"
+    },
+    {
+      "id": "no-replica-is-unavailable",
+      "describe": "The Deployment vote-private reports no unavailable replica",
+      "run": "kubectl --context kind-k8s-lab get deployment vote-private -n instavote -o jsonpath='{.status.unavailableReplicas}'",
+      "assert": {
+        "matches": "^$"
+      },
+      "hint": "A pod is added the pull secret of the ServiceAccount only when it is created: delete the stuck pod"
+    }
+  ]
+}

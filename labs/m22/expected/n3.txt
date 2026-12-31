@@ -1,0 +1,2 @@
+secret "modes-secret" deleted from instavote namespace
+pod "modes-demo" deleted from instavote namespace

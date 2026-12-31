@@ -1,0 +1,3 @@
+POSTGRES_PASSWORD=lab-only-password
+POSTGRES_PASSWORD=lab-only-password
+{"POSTGRES_DB":"votes","POSTGRES_USER":"instavote"}

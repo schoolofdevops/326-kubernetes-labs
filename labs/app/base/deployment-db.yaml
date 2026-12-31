@@ -1,5 +1,6 @@
 # The database (given ready-made in module 10). The data folder is an emptyDir: the data goes away with the pod.
-# After module 21 the database name and user come from the ConfigMap db-config. The password stays a plain lab value until module 22 (Secrets).
+# After module 21 the database name comes from the ConfigMap db-config. Since module 22 the user and the password come from the Secret
+# db-credentials: the manifest names the Secret and the key, never the value.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -30,8 +31,16 @@ spec:
             - configMapRef:
                 name: db-config
           env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: username
             - name: POSTGRES_PASSWORD
-              value: lab-only-password
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: password
           ports:
             - containerPort: 5432
           volumeMounts:

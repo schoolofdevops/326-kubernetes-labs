@@ -1,0 +1,51 @@
+# A throwaway Secret and Pod for the optional section on file modes. The Secret is mounted as files with mode 0400 (the owner can read
+# them and nobody else can); the key username gets mode 0444 on its own. The key password is also given as a variable, so the section
+# can compare what a change to the Secret does to a variable and to a file. Both values are lab placeholders.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: modes-secret
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: modes-demo
+    app.kubernetes.io/part-of: instavote
+type: Opaque
+stringData:
+  username: lab-only-user
+  password: lab-only-password-v1
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: modes-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: modes-demo
+    app.kubernetes.io/part-of: instavote
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: demo
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+      env:
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: modes-secret
+              key: password
+      volumeMounts:
+        - name: creds
+          mountPath: /etc/modes-secret
+          readOnly: true
+  volumes:
+    - name: creds
+      secret:
+        secretName: modes-secret
+        defaultMode: 0400
+        items:
+          - key: password
+            path: password
+          - key: username
+            path: user
+            mode: 0444

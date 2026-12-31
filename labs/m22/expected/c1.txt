@@ -1,0 +1,3 @@
+configmap/db-config configured
+deployment.apps/db configured
+deployment "db" successfully rolled out

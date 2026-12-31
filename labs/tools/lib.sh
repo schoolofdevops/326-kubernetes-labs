@@ -128,3 +128,18 @@ build_vote_release() {
     docker push -q "$ref" >/dev/null || die 1 "docker push failed for ${ref}"
   done
 }
+
+# apply_checkpoint_secrets_first <dir>: like apply_checkpoint, but the Secret manifests of the folder (secret-*.yaml) are applied
+# right after the namespace and before everything else, so that no Pod starts before the Secret it reads exists (a Pod that
+# starts first waits in CreateContainerConfigError until the kubelet retries). Use it for the checkpoints of module 23 onwards.
+# The Secret manifests of the course hold published lab placeholders only. Added by m22 (S114).
+apply_checkpoint_secrets_first() {
+  local dir="${1:?apply_checkpoint_secrets_first needs a folder}" f
+  for f in "$dir"/namespace-*.yaml; do
+    [[ -e "$f" ]] && kubectl apply -f "$f" >&2
+  done
+  for f in "$dir"/secret-*.yaml; do
+    [[ -e "$f" ]] && kubectl apply -f "$f" >&2
+  done
+  kubectl apply -f "$dir" >&2
+}

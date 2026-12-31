@@ -1,0 +1,2 @@
+secret "demo-secret" deleted from instavote namespace
+secret "demo-secret-created" deleted from instavote namespace

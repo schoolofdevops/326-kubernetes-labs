@@ -1,0 +1,1 @@
+secret "demo-tls" deleted from instavote namespace

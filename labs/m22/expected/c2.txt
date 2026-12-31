@@ -1,0 +1,3 @@
+pod "worker" deleted from instavote namespace
+pod/worker replaced
+pod/worker condition met

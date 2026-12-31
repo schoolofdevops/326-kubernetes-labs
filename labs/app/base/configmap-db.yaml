@@ -1,5 +1,5 @@
-# The database name and the user of the application. The database creates them at its first start and the worker connects with them,
-# so both read this one ConfigMap. The password is not here: it stays a plain lab value in the manifests until module 22 (Secrets).
+# The database name of the application. The database creates it at its first start and the worker connects to it, so both read this one ConfigMap.
+# The user and the password are not here: since module 22 they come from the Secret db-credentials (secret-db-credentials.yaml).
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -12,4 +12,3 @@ metadata:
     app.kubernetes.io/version: "17"
 data:
   POSTGRES_DB: votes
-  POSTGRES_USER: instavote
