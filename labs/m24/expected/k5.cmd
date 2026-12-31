@@ -1,0 +1,2 @@
+kubectl get deployment vote vote-auto -n instavote -o custom-columns='NAME:.metadata.name,REVISION:.metadata.annotations.deployment\.kubernetes\.io/revision'
+for p in $(kubectl get pods -n instavote -l 'app.kubernetes.io/name in (vote,vote-auto)' -o json | jq -r '.items[] | select(.metadata.deletionTimestamp == null) | .metadata.name'); do echo "$p: LOG_LEVEL $(kubectl exec $p -n instavote -- printenv LOG_LEVEL)"; done

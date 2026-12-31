@@ -1,0 +1,3 @@
+configmap/vote-config patched
+deployment.apps/vote restarted
+deployment "vote" successfully rolled out

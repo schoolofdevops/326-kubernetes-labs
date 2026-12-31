@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "fleet-agrees-after-the-break",
+      "describe": "Every running vote pod reads REDIS_HOST as the ConfigMap holds it",
+      "run": "bash labs/m24/check.sh fleet REDIS_HOST",
+      "assert": {
+        "matches": "^fleet$"
+      },
+      "hint": "Optional 1: fix the ConfigMap first, then kubectl rollout restart deployment/vote -n instavote"
+    },
+    {
+      "id": "signal-reloads-a-program-that-traps-it",
+      "describe": "A program with a SIGHUP trap reads its file again on the signal once the file has changed (waits up to four minutes)",
+      "run": "bash labs/m24/check.sh signal-reloads",
+      "assert": {
+        "matches": "^signal-reloads$"
+      },
+      "hint": "The signal does not make the file arrive sooner: wait for the file, then send it"
+    },
+    {
+      "id": "kubelet-sync-period-and-cache",
+      "describe": "The kubelet syncs every 1m0s and follows ConfigMaps by watch",
+      "run": "bash labs/m24/check.sh kubelet",
+      "assert": {
+        "matches": "^kubelet$"
+      },
+      "hint": "kubectl get --raw /api/v1/nodes/k8s-lab-worker/proxy/configz"
+    },
+    {
+      "id": "reloader-is-removed",
+      "describe": "The Helm release reloader, its namespace and its cluster roles are gone",
+      "run": "bash labs/m24/check.sh no-reloader-left",
+      "assert": {
+        "matches": "^reloader-gone$"
+      },
+      "hint": "helm uninstall reloader -n reloader; kubectl delete namespace reloader"
+    }
+  ]
+}

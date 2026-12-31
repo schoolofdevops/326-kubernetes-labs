@@ -1,0 +1,4 @@
+configmap/vote-config patched
+deployment "vote-auto" successfully rolled out
+{"name":"STAKATER_VOTE_CONFIG_CONFIGMAP","hash_length":40}
+level=info msg="Changes detected in 'vote-config' of type 'CONFIGMAP' in namespace 'instavote'; updated 'vote-auto' of type 'Deployment' in namespace 'instavote'"

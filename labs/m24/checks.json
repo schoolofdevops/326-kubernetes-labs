@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "template-carries-the-checksum-of-the-config-file",
+      "describe": "The pod template of vote carries checksum/vote-config and it equals the first 12 characters of the SHA-256 of configmap-vote.yaml",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.metadata.annotations.checksum/vote-config}' | tr -d '\\n'; echo \" $( (sha256sum labs/m24/solution/configmap-vote.yaml 2>/dev/null || shasum -a 256 labs/m24/solution/configmap-vote.yaml) | cut -c1-12)\"",
+      "assert": {
+        "matches": "^([0-9a-f]{12}) \\1$"
+      },
+      "hint": "Part B (TODO 1) and Part F: kubectl apply -f labs/m24/solution/configmap-vote.yaml -f labs/m24/solution/deployment-vote.yaml"
+    },
+    {
+      "id": "live-configmap-holds-the-checkpoint-value",
+      "describe": "The ConfigMap vote-config holds LOG_LEVEL INFO and REDIS_HOST redis",
+      "run": "kubectl --context kind-k8s-lab get configmap vote-config -n instavote -o jsonpath='{.data.LOG_LEVEL}|{.data.REDIS_HOST}|{.data.REDIS_PORT}'",
+      "assert": {
+        "matches": "^INFO\\|redis\\|6379$"
+      },
+      "hint": "Part F puts the ConfigMap back: kubectl apply -f labs/m24/solution/configmap-vote.yaml"
+    },
+    {
+      "id": "deployment-names-vote-config-twice",
+      "describe": "The Deployment vote reads the ConfigMap vote-config as variables and as the projected directory",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o json | jq -r '[.spec.template.spec.containers[0].envFrom[0].configMapRef.name, (.spec.template.spec.volumes[] | select(.name==\"config\") | .projected.sources[0].configMap.name)] | join(\",\")'",
+      "assert": {
+        "matches": "^vote-config,vote-config$"
+      },
+      "hint": "Part D changed the names to vote-config-v2: Part F applies the solution file that names vote-config again"
+    },
+    {
+      "id": "vote-rollout-is-complete",
+      "describe": "Three vote pods are ready and updated",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}|{.status.updatedReplicas}|{.status.replicas}'",
+      "assert": {
+        "matches": "^3\\|3\\|3$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "every-pod-reads-the-configmap-value",
+      "describe": "Every running vote pod reads LOG_LEVEL from the ConfigMap, as a variable and as a file",
+      "run": "bash labs/m24/check.sh fleet",
+      "assert": {
+        "matches": "^fleet$"
+      },
+      "hint": "Part F: kubectl rollout restart deployment/vote -n instavote, then run the check again"
+    },
+    {
+      "id": "a-changed-annotation-rolls-a-deployment",
+      "describe": "A changed annotation on the pod template starts a rollout (throwaway Deployment)",
+      "run": "bash labs/m24/check.sh checksum-rolls",
+      "assert": {
+        "matches": "^checksum-rolls$"
+      },
+      "hint": "The annotation must sit under spec.template.metadata.annotations, not under metadata.annotations"
+    },
+    {
+      "id": "the-program-never-opens-the-config-directory",
+      "describe": "The program of the web front end never opens /etc/vote",
+      "run": "kubectl --context kind-k8s-lab exec deploy/vote -n instavote -- sh -c 'grep -c /etc/vote /app/app.py || true'",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "Part A reads the program inside a pod"
+    },
+    {
+      "id": "a-vote-reaches-the-table",
+      "describe": "A vote sent to the web front end reaches the table votes",
+      "run": "bash labs/m24/check.sh chain",
+      "assert": {
+        "matches": "^stored$"
+      },
+      "hint": "kubectl get pods -n instavote"
+    },
+    {
+      "id": "finished-files-equal-the-checkpoint",
+      "describe": "labs/m24/solution/ equals the files of checkpoint m25",
+      "run": "cmp labs/m24/solution/deployment-vote.yaml labs/app/checkpoints/m25/deployment-vote.yaml && cmp labs/m24/solution/configmap-vote.yaml labs/app/checkpoints/m25/configmap-vote.yaml && echo equal",
+      "assert": {
+        "matches": "^equal$"
+      },
+      "hint": "The solution folder is the reference for the next module"
+    },
+    {
+      "id": "no-demo-object-is-left",
+      "describe": "None of the demo objects of the lab is left in the namespace",
+      "run": "bash labs/m24/check.sh no-demo-left",
+      "assert": {
+        "matches": "^clean$"
+      },
+      "hint": "Part F deletes the watcher pods, watcher-config, watcher-script and vote-config-v2"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+configmap "watcher-config" deleted from instavote namespace
+configmap "watcher-script" deleted from instavote namespace
+pod "watch-poll" deleted from instavote namespace
+pod "watch-signal" deleted from instavote namespace

@@ -1,0 +1,4 @@
+NAME: reloader
+NAMESPACE: reloader
+STATUS: deployed
+REVISION: 1

@@ -1,0 +1,2 @@
+release "reloader" uninstalled
+namespace "reloader" deleted

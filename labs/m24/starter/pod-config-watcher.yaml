@@ -1,0 +1,97 @@
+# Two small programs for Part E, one pod each, reading one message from a ConfigMap folder. The program is a shell script held in the
+# ConfigMap watcher-script, so that both pods run the same code; it stands for any program that has one of two habits. Both pods read
+# the file when they start. The pod watch-poll (MODE=poll) also looks at the file every two seconds and reads it again when it
+# changed. The pod watch-signal (MODE=signal) reads it again only when it receives the signal SIGHUP. Nothing in the application uses
+# these pods; Part F removes them.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: watcher-config
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: watcher-config
+    app.kubernetes.io/part-of: instavote
+data:
+  MESSAGE: hello
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: watcher-script
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: watcher-script
+    app.kubernetes.io/part-of: instavote
+data:
+  watch.sh: |
+    load() { MSG="$(cat /etc/watch/MESSAGE)"; echo "$(date +%s) loaded: $MSG"; }
+    load
+    # TODO 3: make the program read the file again when it receives the signal SIGHUP: one line, "trap load HUP".
+    while true; do
+      sleep 2
+      if [ "$MODE" = poll ] && [ "$(cat /etc/watch/MESSAGE)" != "$MSG" ]; then load; fi
+    done
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: watch-poll
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: watch-poll
+    app.kubernetes.io/part-of: instavote
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: watcher
+      image: busybox:1.37.0
+      env:
+        - name: MODE
+          value: poll
+      command: ["sh", "/scripts/watch.sh"]
+      volumeMounts:
+        - name: watch
+          mountPath: /etc/watch
+          readOnly: true
+        - name: script
+          mountPath: /scripts
+          readOnly: true
+  volumes:
+    - name: watch
+      configMap:
+        name: watcher-config
+    - name: script
+      configMap:
+        name: watcher-script
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: watch-signal
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: watch-signal
+    app.kubernetes.io/part-of: instavote
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: watcher
+      image: busybox:1.37.0
+      env:
+        - name: MODE
+          value: signal
+      command: ["sh", "/scripts/watch.sh"]
+      volumeMounts:
+        - name: watch
+          mountPath: /etc/watch
+          readOnly: true
+        - name: script
+          mountPath: /scripts
+          readOnly: true
+  volumes:
+    - name: watch
+      configMap:
+        name: watcher-config
+    - name: script
+      configMap:
+        name: watcher-script

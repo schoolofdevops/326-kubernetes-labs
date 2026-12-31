@@ -1,0 +1,1 @@
+for p in $(kubectl get pods -n instavote -l app.kubernetes.io/name=vote -o json | jq -r '.items[] | select(.metadata.deletionTimestamp == null) | .metadata.name'); do echo "$p: variable $(kubectl exec $p -n instavote -- printenv LOG_LEVEL), file $(kubectl exec $p -n instavote -- cat /etc/vote/LOG_LEVEL)"; done

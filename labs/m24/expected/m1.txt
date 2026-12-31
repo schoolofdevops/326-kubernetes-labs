@@ -1,0 +1,8 @@
+configmap/watcher-config created
+configmap/watcher-script created
+pod/watch-poll created
+pod/watch-signal created
+pod/watch-poll condition met
+round 1: the program saw the change after 2 seconds
+round 2: the program saw the change after 74 seconds
+round 3: the program saw the change after 82 seconds

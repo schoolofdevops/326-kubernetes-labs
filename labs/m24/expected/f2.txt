@@ -1,0 +1,12 @@
+pass  context-is-lab
+pass  template-carries-the-checksum-of-the-config-file
+pass  live-configmap-holds-the-checkpoint-value
+pass  deployment-names-vote-config-twice
+pass  vote-rollout-is-complete
+pass  every-pod-reads-the-configmap-value
+pass  a-changed-annotation-rolls-a-deployment
+pass  the-program-never-opens-the-config-directory
+pass  a-vote-reaches-the-table
+pass  finished-files-equal-the-checkpoint
+pass  no-demo-object-is-left
+11/11 checks passed

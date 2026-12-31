@@ -1,0 +1,2 @@
+deployment.apps/vote-auto created
+deployment "vote-auto" successfully rolled out

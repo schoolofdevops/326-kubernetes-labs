@@ -1,0 +1,7 @@
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+vote   3/4     4            3           5m15s
+NAME                    READY   STATUS    RESTARTS   AGE
+vote-5bd9fb6cdc-9v796   1/1     Running   0          88s
+vote-5bd9fb6cdc-bs8wk   1/1     Running   0          92s
+vote-5bd9fb6cdc-dh4dl   1/1     Running   0          83s
+vote-5bd9fb6cdc-mq6fg   0/1     Running   0          2s

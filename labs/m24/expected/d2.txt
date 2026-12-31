@@ -1,0 +1,8 @@
+NAME             LOG_LEVEL
+vote-config      INFO
+vote-config-v2   WARNING
+Warning: resource deployments/vote was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/vote rolled back
+deployment "vote" successfully rolled out
+vote-config
+vote-6d486c585f-cm7nk: LOG_LEVEL INFO

@@ -1,0 +1,3 @@
+lines that mention /etc/vote: 0
+197:signal.signal(signal.SIGTERM, shutdown_handler)
+198:signal.signal(signal.SIGINT, shutdown_handler)

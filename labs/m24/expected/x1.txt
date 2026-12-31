@@ -1,0 +1,13 @@
+configmap/db-config
+configmap/kube-root-ca.crt
+configmap/vote-config
+configmap/worker-config
+deployment.apps/db
+deployment.apps/redis
+deployment.apps/vote
+pod/db-7d5cfb7888-zh4k8
+pod/redis-79b77b5469-2qnxz
+pod/vote-5dd774cf6b-4w6nt
+pod/vote-5dd774cf6b-b8zfc
+pod/vote-5dd774cf6b-qf2fs
+pod/worker

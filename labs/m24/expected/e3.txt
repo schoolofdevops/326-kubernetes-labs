@@ -1,0 +1,5 @@
+1798684609 loaded: hello
+1798684697 loaded: closed for the night
+NAME           RESTARTS
+watch-poll     0
+watch-signal   0

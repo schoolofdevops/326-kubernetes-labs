@@ -1,0 +1,7 @@
+NAME        REVISION
+vote        8
+vote-auto   2
+vote-5dd774cf6b-4w6nt: LOG_LEVEL INFO
+vote-5dd774cf6b-b8zfc: LOG_LEVEL INFO
+vote-5dd774cf6b-qf2fs: LOG_LEVEL INFO
+vote-auto-75c7df4cb4-5pvv2: LOG_LEVEL WARNING

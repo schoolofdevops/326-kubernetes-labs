@@ -1,0 +1,2 @@
+deployment.apps "vote-auto" deleted from instavote namespace
+configmap/vote-config configured

@@ -1,0 +1,6 @@
+configmap/watcher-config patched
+== watch-poll
+1798684609 loaded: hello
+1798684689 loaded: closed for the night
+== watch-signal
+1798684609 loaded: hello

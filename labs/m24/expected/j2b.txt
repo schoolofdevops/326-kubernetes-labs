@@ -1,0 +1,5 @@
+FAIL  three-ready-pods  (kubectl scale deployment/vote -n instavote --replicas=3, then wait for the rollout)
+FAIL  deployment-is-available  (kubectl rollout status deployment/vote -n instavote)
+FAIL  the-configmap-holds-the-right-queue-host  (kubectl patch configmap vote-config -n instavote -p '{"data":{"REDIS_HOST":"redis"}}')
+FAIL  every-pod-agrees-with-the-configmap  (A pod only takes a new value when it is replaced: kubectl rollout restart deployment/vote -n instavote)
+0/4 checks passed

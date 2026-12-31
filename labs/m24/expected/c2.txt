@@ -1,0 +1,7 @@
+{
+  "checksum/vote-config": "98cbf37db5d7",
+  "kubectl.kubernetes.io/restartedAt": "2026-12-31T02:36:04Z"
+}
+vote-6d486c585f-8jldj: LOG_LEVEL INFO
+vote-6d486c585f-n79p2: LOG_LEVEL INFO
+vote-6d486c585f-sqfcw: LOG_LEVEL INFO

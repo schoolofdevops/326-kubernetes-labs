@@ -1,0 +1,1 @@
+helm install reloader reloader --repo https://stakater.github.io/stakater-charts --version 2.2.21 --namespace reloader --create-namespace --set image.tag=v1.4.25 --wait --timeout 3m 2>&1 | grep -E '^(NAME|NAMESPACE|STATUS|REVISION):'

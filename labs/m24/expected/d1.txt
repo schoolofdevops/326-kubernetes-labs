@@ -1,0 +1,4 @@
+configmap/vote-config-v2 created
+deployment.apps/vote configured
+deployment "vote" successfully rolled out
+vote-6977576647-5kwrr: LOG_LEVEL WARNING

@@ -1,0 +1,7 @@
+vote-5bd9fb6cdc-9v796: REDIS_HOST redis
+vote-5bd9fb6cdc-bs8wk: REDIS_HOST redis
+vote-5bd9fb6cdc-dh4dl: REDIS_HOST redis
+vote-5bd9fb6cdc-mq6fg: REDIS_HOST redis-old
+ConfigMap: REDIS_HOST redis-old
+  Warning  Unhealthy  29s (x2 over 35s)   kubelet            spec.containers{vote}: Readiness probe failed: HTTP probe failed with statuscode: 503
+  Warning  Unhealthy  14s (x20 over 75s)  kubelet            spec.containers{vote}: Readiness probe failed: Get "http://10.244.2.93:8080/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)

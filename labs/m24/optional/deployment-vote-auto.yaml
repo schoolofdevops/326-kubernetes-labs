@@ -1,0 +1,38 @@
+# A second copy of the web front end for optional section 2, with one pod and no checksum. The annotation reloader.stakater.com/auto on
+# the Deployment (not on the pod template) tells the reloader to watch every ConfigMap and Secret this Deployment uses and to roll it
+# when one changes. It has its own name label, so the Service vote and the Deployment vote never pick it up (module 15).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote-auto
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote-auto
+    app.kubernetes.io/part-of: instavote
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vote-auto
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vote-auto
+        app.kubernetes.io/part-of: instavote
+    spec:
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v3
+          envFrom:
+            - configMapRef:
+                name: vote-config
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 3

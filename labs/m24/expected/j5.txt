@@ -1,0 +1,5 @@
+pass  three-ready-pods
+pass  deployment-is-available
+pass  the-configmap-holds-the-right-queue-host
+pass  every-pod-agrees-with-the-configmap
+4/4 checks passed

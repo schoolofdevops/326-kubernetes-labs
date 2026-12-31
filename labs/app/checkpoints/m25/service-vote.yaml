@@ -1,0 +1,18 @@
+# The Service in front of the web front end pods, in the instavote namespace.
+# It selects pods by app.kubernetes.io/name only, so a new version label never breaks it.
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+spec:
+  selector:
+    app.kubernetes.io/name: vote
+  ports:
+    - port: 80
+      targetPort: 8080

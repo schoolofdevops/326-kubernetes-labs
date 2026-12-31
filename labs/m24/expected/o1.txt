@@ -1,0 +1,5 @@
+pass  fleet-agrees-after-the-break
+pass  signal-reloads-a-program-that-traps-it
+pass  kubelet-sync-period-and-cache
+pass  reloader-is-removed
+4/4 checks passed

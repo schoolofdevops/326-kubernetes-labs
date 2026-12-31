@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "three-ready-pods",
+      "describe": "Three vote pods are ready, none is missing",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.replicas}|{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^3\\|3$"
+      },
+      "hint": "kubectl scale deployment/vote -n instavote --replicas=3, then wait for the rollout"
+    },
+    {
+      "id": "deployment-is-available",
+      "describe": "The Deployment vote is available",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Available\")].status}'",
+      "assert": {
+        "matches": "^True$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "the-configmap-holds-the-right-queue-host",
+      "describe": "The ConfigMap vote-config names the queue as redis",
+      "run": "kubectl --context kind-k8s-lab get configmap vote-config -n instavote -o jsonpath='{.data.REDIS_HOST}'",
+      "assert": {
+        "matches": "^redis$"
+      },
+      "hint": "kubectl patch configmap vote-config -n instavote -p '{\"data\":{\"REDIS_HOST\":\"redis\"}}'"
+    },
+    {
+      "id": "every-pod-agrees-with-the-configmap",
+      "describe": "Every running vote pod reads REDIS_HOST as the ConfigMap holds it",
+      "run": "bash labs/m24/check.sh fleet REDIS_HOST",
+      "assert": {
+        "matches": "^fleet$"
+      },
+      "hint": "A pod only takes a new value when it is replaced: kubectl rollout restart deployment/vote -n instavote"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+configmap/vote-config configured
+deployment.apps/vote configured
+deployment "vote" successfully rolled out

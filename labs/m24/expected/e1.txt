@@ -1,0 +1,6 @@
+configmap/watcher-config created
+configmap/watcher-script created
+pod/watch-poll created
+pod/watch-signal created
+pod/watch-poll condition met
+pod/watch-signal condition met
