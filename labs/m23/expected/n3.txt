@@ -1,0 +1,2 @@
+deployment.apps "vote-banner" deleted from instavote namespace
+configmap "banner" deleted from instavote namespace

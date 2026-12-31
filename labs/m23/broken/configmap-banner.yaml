@@ -1,0 +1,12 @@
+# A one-line banner for the demo copy of the web front end (optional sections 1 and 2). It is a plain file the program does not read:
+# the point of the sections is where the file lands inside the container.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: banner
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote-banner
+    app.kubernetes.io/part-of: instavote
+data:
+  banner.txt: Voting is open

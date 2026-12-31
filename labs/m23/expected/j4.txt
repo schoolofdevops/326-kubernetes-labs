@@ -1,0 +1,5 @@
+deployment.apps/vote-banner configured
+deployment "vote-banner" successfully rolled out
+app.py
+banner.txt
+templates

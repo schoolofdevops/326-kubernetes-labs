@@ -1,0 +1,1 @@
+kubectl exec deploy/vote -n instavote -- sh -c 'ls /etc/vote; echo; ls /etc/vote/podinfo; echo; cat /etc/vote/podinfo/labels; echo; echo "memory limit in MiB: $(cat /etc/vote/podinfo/memory_limit_mib)"'

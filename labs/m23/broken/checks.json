@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "vote-banner-rollout-finished",
+      "describe": "vote-banner: vote banner rollout finished",
+      "run": "kubectl --context kind-k8s-lab get deployment vote-banner -n instavote -o jsonpath='{.status.replicas}|{.status.updatedReplicas}|{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^1\\|1\\|1$"
+      },
+      "hint": "Repair the mount, then kubectl apply -f labs/m23/broken/deployment-vote-banner.yaml"
+    },
+    {
+      "id": "deployment-is-available",
+      "describe": "vote-banner: the Deployment is available",
+      "run": "kubectl --context kind-k8s-lab get deployment vote-banner -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Available\")].status}'",
+      "assert": {
+        "matches": "^True$"
+      },
+      "hint": "kubectl logs deploy/vote-banner -n instavote"
+    },
+    {
+      "id": "program-and-banner-are-side-by-side",
+      "describe": "vote-banner: program and banner are side by side",
+      "run": "bash labs/m23/check.sh banner",
+      "assert": {
+        "matches": "^banner$"
+      },
+      "hint": "The banner file needs mountPath: /app/banner.txt and subPath: banner.txt"
+    },
+    {
+      "id": "no-replica-is-unavailable",
+      "describe": "vote-banner: no replica is unavailable",
+      "run": "kubectl --context kind-k8s-lab get deployment vote-banner -n instavote -o jsonpath='{.status.unavailableReplicas}'",
+      "assert": {
+        "matches": "^$"
+      },
+      "hint": "kubectl rollout status deployment/vote-banner -n instavote"
+    }
+  ]
+}

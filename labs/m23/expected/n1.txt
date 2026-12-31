@@ -1,0 +1,4 @@
+deployment.apps/vote-banner configured
+deployment "vote-banner" successfully rolled out
+subPath file: Voting is open
+folder file:  Voting is open

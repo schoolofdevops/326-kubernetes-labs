@@ -1,0 +1,12 @@
+LOG_LEVEL: INFO
+username: instavote
+password: 17 bytes
+--- labels
+app.kubernetes.io/name="projected-demo"
+app.kubernetes.io/part-of="instavote"
+app.kubernetes.io/version="v3"
+topology.kubernetes.io/zone="zone-c"
+--- annotation runbook
+runbook="https://wiki.lab.local/instavote/vote"
+--- memory limit in MiB
+31982

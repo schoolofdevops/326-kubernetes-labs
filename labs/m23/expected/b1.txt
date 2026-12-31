@@ -1,0 +1,2 @@
+pod/projected-demo created
+pod/projected-demo condition met

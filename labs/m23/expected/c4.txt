@@ -1,0 +1,3 @@
+vote-7c9d5d966c-94mh5 says: I am vote-7c9d5d966c-94mh5 in instavote on k8s-lab-worker
+vote-7c9d5d966c-spn94 says: I am vote-7c9d5d966c-spn94 in instavote on k8s-lab-worker3
+vote-7c9d5d966c-w8ncq says: I am vote-7c9d5d966c-w8ncq in instavote on k8s-lab-worker2

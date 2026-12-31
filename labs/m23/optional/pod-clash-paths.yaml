@@ -1,0 +1,29 @@
+# The same clash, but each source names the path of its file. The API server compares the paths and refuses the pod. Use it with
+# kubectl apply --dry-run=server, so that nothing is created.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: clash-paths
+  namespace: instavote
+spec:
+  containers:
+    - name: demo
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: both
+          mountPath: /etc/both
+  volumes:
+    - name: both
+      projected:
+        sources:
+          - configMap:
+              name: vote-config
+              items:
+                - key: LOG_LEVEL
+                  path: settings
+          - secret:
+              name: db-credentials
+              items:
+                - key: username
+                  path: settings

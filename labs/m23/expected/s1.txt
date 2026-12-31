@@ -1,0 +1,2 @@
+module 23 is ready: cluster k8s-lab with 4 nodes, Deployment vote with 3 ready pods, the Pod worker and the database in the instavote namespace
+current context: kind-k8s-lab

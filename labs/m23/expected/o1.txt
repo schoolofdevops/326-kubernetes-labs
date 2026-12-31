@@ -1,0 +1,6 @@
+pass  mounting-over-a-folder-hides-its-files-subpath-does-not
+pass  same-file-name-in-two-sources
+pass  subpath-file-does-not-follow-the-configmap
+pass  projected-token-has-its-audience-and-expiry
+pass  no-demo-object-left
+5/5 checks passed

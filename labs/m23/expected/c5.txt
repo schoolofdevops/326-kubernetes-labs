@@ -1,0 +1,6 @@
+{"choice":"cats","status":"success"}
+ voter_id  | choice 
+-----------+--------
+ lab-m23-1 | cats
+(1 row)
+

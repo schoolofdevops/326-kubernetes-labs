@@ -1,0 +1,30 @@
+# A small demo pod for the lab: it only sleeps, so that you can look at one directory that is built from three sources. It has no limits
+# on purpose (see what the memory file reports). It is removed again in Part B of the lab; nothing in the application uses it.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: projected-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: projected-demo
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/version: v3
+  annotations:
+    runbook: https://wiki.lab.local/instavote/vote
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: demo
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: merged
+          mountPath: /etc/merged
+          readOnly: true
+  volumes:
+    - name: merged
+      projected:
+        defaultMode: 0440
+        # TODO 1: add sources here, at the same indent as defaultMode, with three entries: the ConfigMap vote-config, the Secret
+        # db-credentials and a downwardAPI source with three files: podinfo/labels (all the labels), podinfo/annotations (all the
+        # annotations) and podinfo/memory_limit_mib (the memory limit of the container demo, in mebibytes).

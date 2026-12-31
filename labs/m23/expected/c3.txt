@@ -1,0 +1,15 @@
+LOG_LEVEL
+REDIS_HOST
+REDIS_PORT
+podinfo
+
+labels
+memory_limit_mib
+
+app.kubernetes.io/component="frontend"
+app.kubernetes.io/name="vote"
+app.kubernetes.io/part-of="instavote"
+app.kubernetes.io/version="v3"
+pod-template-hash="7c9d5d966c"
+topology.kubernetes.io/zone="zone-a"
+memory limit in MiB: 256

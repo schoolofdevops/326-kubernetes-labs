@@ -1,0 +1,3 @@
+configmap/banner patched
+subPath file: Voting is open
+folder file:  Voting is closed

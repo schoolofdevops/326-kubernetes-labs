@@ -1,0 +1,5 @@
+[{"serviceAccountToken":{"path":"token","expirationSeconds":3607}},{"configMap":"kube-root-ca.crt"},{"downwardAPI":["namespace"]}]
+total 12
+-rw-r--r-- 1 root root 1107 Dec 31 01:52 ca.crt
+-rw-r--r-- 1 root root    9 Dec 31 01:52 namespace
+-rw-r--r-- 1 root root 1184 Dec 31 01:52 token

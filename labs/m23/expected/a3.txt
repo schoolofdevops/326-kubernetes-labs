@@ -1,0 +1,1 @@
+no variable tells the program its pod, namespace or node

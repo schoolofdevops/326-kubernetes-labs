@@ -1,0 +1,2 @@
+NAME                          READY   STATUS    RESTARTS   AGE
+vote-banner-b9f8bf5d6-s5pgr   0/1     Running   0          3s

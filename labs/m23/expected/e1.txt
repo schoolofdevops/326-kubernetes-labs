@@ -1,0 +1,13 @@
+pass  context-is-lab
+pass  config-volume-is-projected-from-configmap-and-downward-api
+pass  vote-takes-its-own-fields-from-the-pod
+pass  vote-has-a-memory-limit
+pass  vote-does-not-get-the-database-login
+pass  vote-rollout-is-complete
+pass  a-pod-reports-its-own-name-namespace-node-and-limit
+pass  config-directory-holds-settings-and-pod-files
+pass  a-projected-volume-merges-configmap-secret-and-pod-fields
+pass  a-vote-reaches-the-table
+pass  finished-file-equals-the-checkpoint
+pass  demo-pod-is-removed
+12/12 checks passed

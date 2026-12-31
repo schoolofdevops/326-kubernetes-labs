@@ -1,0 +1,6 @@
+pod/vote-7c9d5d966c-94mh5 labeled
+configmap/vote-config patched
+pod/vote-7c9d5d966c-94mh5 patched
+release:   file app.kubernetes.io/version="v3-canary", variable v3
+log level: file DEBUG, variable INFO
+memory:    file 384 MiB, variable 256 MiB

@@ -1,0 +1,13 @@
+LOG_LEVEL
+REDIS_HOST
+REDIS_PORT
+password
+podinfo
+username
+
+annotations
+labels
+memory_limit_mib
+
+440 /etc/merged/LOG_LEVEL
+440 /etc/merged/password

@@ -1,0 +1,2 @@
+configmap "clash-demo" deleted from instavote namespace
+pod "clash-demo" deleted from instavote namespace

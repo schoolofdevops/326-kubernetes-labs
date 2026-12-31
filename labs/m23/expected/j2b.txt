@@ -1,0 +1,5 @@
+FAIL  vote-banner-rollout-finished  (Repair the mount, then kubectl apply -f labs/m23/broken/deployment-vote-banner.yaml)
+FAIL  deployment-is-available  (kubectl logs deploy/vote-banner -n instavote)
+FAIL  program-and-banner-are-side-by-side  (The banner file needs mountPath: /app/banner.txt and subPath: banner.txt)
+FAIL  no-replica-is-unavailable  (kubectl rollout status deployment/vote-banner -n instavote)
+0/4 checks passed

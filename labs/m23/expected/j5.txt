@@ -1,0 +1,5 @@
+pass  vote-banner-rollout-finished
+pass  deployment-is-available
+pass  program-and-banner-are-side-by-side
+pass  no-replica-is-unavailable
+4/4 checks passed

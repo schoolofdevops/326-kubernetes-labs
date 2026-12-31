@@ -1,0 +1,2 @@
+kubectl get pod -n instavote -l app.kubernetes.io/name=vote -o json | jq -c '.items[0].spec.volumes[] | select(.name | startswith("kube-api-access")) | .projected.sources | map(if .serviceAccountToken then {serviceAccountToken: {path: .serviceAccountToken.path, expirationSeconds: .serviceAccountToken.expirationSeconds}} elif .configMap then {configMap: .configMap.name} else {downwardAPI: [.downwardAPI.items[].path]} end)'
+kubectl exec deploy/vote -n instavote -- ls -lL /var/run/secrets/kubernetes.io/serviceaccount

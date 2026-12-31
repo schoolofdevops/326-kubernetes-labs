@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "config-volume-is-projected-from-configmap-and-downward-api",
+      "describe": "The volume config of the Deployment vote is a projected volume with the sources configMap vote-config and downwardAPI",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o json | jq -r '.spec.template.spec.volumes[] | select(.name==\"config\") | .projected.sources | map(keys[0] + \":\" + (.configMap.name // \"-\")) | join(\",\")'",
+      "assert": {
+        "matches": "^configMap:vote-config,downwardAPI:-$"
+      },
+      "hint": "TODO 3 in labs/m23/starter/deployment-vote.yaml, then kubectl apply -f labs/m23/starter/deployment-vote.yaml (Part C)"
+    },
+    {
+      "id": "vote-takes-its-own-fields-from-the-pod",
+      "describe": "The Deployment vote sets POD_NAME, POD_NAMESPACE, NODE_NAME, POD_VERSION and MEMORY_LIMIT_MIB from the pod itself",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.valueFrom.fieldRef.fieldPath}{.valueFrom.resourceFieldRef.resource} {end}'",
+      "assert": {
+        "matches": "^POD_NAME=metadata.name POD_NAMESPACE=metadata.namespace NODE_NAME=spec.nodeName POD_VERSION=metadata.labels\\['app.kubernetes.io/version'\\] MEMORY_LIMIT_MIB=limits.memory $"
+      },
+      "hint": "TODO 2 in labs/m23/starter/deployment-vote.yaml (Part C)"
+    },
+    {
+      "id": "vote-has-a-memory-limit",
+      "describe": "The container vote has a memory limit of 256Mi",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].resources.limits.memory}'",
+      "assert": {
+        "matches": "^256Mi$"
+      },
+      "hint": "Add resources: limits: memory: 256Mi to the container (TODO 2)"
+    },
+    {
+      "id": "vote-does-not-get-the-database-login",
+      "describe": "The Deployment vote does not name the Secret db-credentials",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o json | jq -r '[.. | .secretKeyRef?, .secret?, .secretRef? | select(. != null)] | length'",
+      "assert": {
+        "matches": "^0$"
+      },
+      "hint": "The web front end does not talk to the database: leave the Secret out of its pod"
+    },
+    {
+      "id": "vote-rollout-is-complete",
+      "describe": "Three vote pods are ready and updated",
+      "run": "kubectl --context kind-k8s-lab get deployment vote -n instavote -o jsonpath='{.status.readyReplicas}|{.status.updatedReplicas}'",
+      "assert": {
+        "matches": "^3\\|3$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote"
+    },
+    {
+      "id": "a-pod-reports-its-own-name-namespace-node-and-limit",
+      "describe": "A running vote pod prints the name, namespace, node and limit the API holds for it",
+      "run": "bash labs/m23/check.sh selfinfo",
+      "assert": {
+        "matches": "^selfinfo$"
+      },
+      "hint": "Part C: apply the edited deployment-vote.yaml and wait for the rollout"
+    },
+    {
+      "id": "config-directory-holds-settings-and-pod-files",
+      "describe": "/etc/vote has the settings of the ConfigMap and, under podinfo, the labels and the memory limit",
+      "run": "bash labs/m23/check.sh files",
+      "assert": {
+        "matches": "^files$"
+      },
+      "hint": "TODO 3: the volume config must list the downwardAPI source with both files"
+    },
+    {
+      "id": "a-projected-volume-merges-configmap-secret-and-pod-fields",
+      "describe": "A projected volume holds a ConfigMap, a Secret and a pod field in one directory, with the mode asked for",
+      "run": "bash labs/m23/check.sh merged",
+      "assert": {
+        "matches": "^merged$"
+      },
+      "hint": "Each source goes under sources; defaultMode is set once, on the projected volume"
+    },
+    {
+      "id": "a-vote-reaches-the-table",
+      "describe": "A vote sent to the Service vote is stored in the table votes",
+      "run": "bash labs/m23/check.sh chain",
+      "assert": {
+        "matches": "^stored$"
+      },
+      "hint": "kubectl get pods -n instavote"
+    },
+    {
+      "id": "finished-file-equals-the-checkpoint",
+      "describe": "The finished Deployment is the one module 24 starts from",
+      "run": "cmp -s labs/m23/solution/deployment-vote.yaml labs/app/checkpoints/m24/deployment-vote.yaml",
+      "assert": {
+        "exit": 0
+      },
+      "hint": "Compare your file with labs/m23/solution/ (diff)"
+    },
+    {
+      "id": "demo-pod-is-removed",
+      "describe": "The demo pod of Part B is gone",
+      "run": "bash labs/m23/check.sh no-demo-left",
+      "assert": {
+        "matches": "^clean$"
+      },
+      "hint": "kubectl delete pod projected-demo -n instavote"
+    }
+  ]
+}

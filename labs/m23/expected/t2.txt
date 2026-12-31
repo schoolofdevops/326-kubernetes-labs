@@ -1,0 +1,2 @@
+{"audience":"vote-lab","expirationSeconds":600,"path":"token"}
+{"expirationSeconds":3607}

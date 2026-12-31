@@ -1,0 +1,28 @@
+# A demo pod with a service account token of its own: valid for 10 minutes (the shortest the API server accepts) and meant for one
+# audience, vote-lab. The kubelet writes the token to a file in memory and renews it before it expires. The lab never prints it.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: token-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: token-demo
+    app.kubernetes.io/part-of: instavote
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: demo
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: lab-token
+          mountPath: /var/run/lab-token
+          readOnly: true
+  volumes:
+    - name: lab-token
+      projected:
+        sources:
+          - serviceAccountToken:
+              path: token
+              audience: vote-lab
+              expirationSeconds: 600

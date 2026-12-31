@@ -1,0 +1,89 @@
+# The web front end as module 21 left it: its settings come from the ConfigMap vote-config, as variables (envFrom) and as files under
+# /etc/vote. You change two places in this file. First, the container learns its own pod name, namespace, node, release and memory limit
+# through the downward API, and gets a memory limit to report. Second, the volume that holds /etc/vote becomes a projected volume that
+# also carries files about the pod. The Secret db-credentials is not given to this Deployment: the web front end does not talk to the
+# database. A Service named redis makes Kubernetes put a variable called REDIS_PORT into every new pod, in a form the program cannot
+# read: the ConfigMap sets REDIS_PORT explicitly, and a variable from envFrom wins over the one the Service adds.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+  annotations:
+    runbook: https://wiki.lab.local/instavote/vote
+    owner: web team, reachable at web@lab.local
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vote
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vote
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: frontend
+        app.kubernetes.io/version: v3
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v3
+          envFrom:
+            - configMapRef:
+                name: vote-config
+          # TODO 2: add an env list here, at the same indent as envFrom, with five variables from the pod itself:
+          # POD_NAME (metadata.name), POD_NAMESPACE (metadata.namespace), NODE_NAME (spec.nodeName),
+          # POD_VERSION (the label app.kubernetes.io/version) and MEMORY_LIMIT_MIB (limits.memory in mebibytes).
+          # Then give the container a memory limit of 256Mi under resources, so that there is a limit to report.
+          ports:
+            - containerPort: 8080
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - sh
+                  - -c
+                  - echo '{"message":"postStart hook ran"}' > /proc/1/fd/1
+            preStop:
+              sleep:
+                seconds: 10
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 3
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          volumeMounts:
+            - name: config
+              mountPath: /etc/vote
+              readOnly: true
+      volumes:
+        - name: config
+          # TODO 3: replace the configMap volume below with a projected volume that has two sources: the ConfigMap vote-config
+          # and a downwardAPI source with two files, podinfo/labels (all the labels) and podinfo/memory_limit_mib (the memory limit).
+          configMap:
+            name: vote-config

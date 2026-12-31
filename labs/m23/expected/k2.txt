@@ -1,0 +1,3 @@
+The Pod "clash-paths" is invalid: 
+* spec.volumes[0].projected: Invalid value: "db-credentials": conflicting duplicate paths
+* spec.containers[0].volumeMounts[0].name: Not found: "both"

@@ -1,5 +1,8 @@
-# The web front end after module 21: its settings come from the ConfigMap vote-config, as environment variables (envFrom) and as files
-# under /etc/vote. The rolling update strategy, the three probes of module 11, the hooks and the 20 second grace period are unchanged.
+# The web front end after module 23: it knows its own pod name, namespace, node, release and memory limit (the downward API, as
+# variables), and its configuration directory /etc/vote is a projected volume that holds the ConfigMap vote-config and files about the pod
+# (its labels and its memory limit). Settings from vote-config still arrive as variables (envFrom). The rolling update strategy, the three
+# probes of module 11, the hooks and the 20 second grace period are unchanged. The Secret db-credentials is not given to this Deployment:
+# the web front end does not talk to the database, so it gets no database login.
 # A Service named redis makes Kubernetes put a variable called REDIS_PORT into every new pod, in a form the program cannot read:
 # the ConfigMap sets REDIS_PORT explicitly, and a variable from envFrom wins over the one the Service adds.
 apiVersion: apps/v1
@@ -40,6 +43,31 @@ spec:
           envFrom:
             - configMapRef:
                 name: vote-config
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: POD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: "metadata.labels['app.kubernetes.io/version']"
+            - name: MEMORY_LIMIT_MIB
+              valueFrom:
+                resourceFieldRef:
+                  resource: limits.memory
+                  divisor: 1Mi
+          resources:
+            limits:
+              memory: 256Mi
           ports:
             - containerPort: 8080
           lifecycle:
@@ -77,5 +105,17 @@ spec:
               readOnly: true
       volumes:
         - name: config
-          configMap:
-            name: vote-config
+          projected:
+            sources:
+              - configMap:
+                  name: vote-config
+              - downwardAPI:
+                  items:
+                    - path: podinfo/labels
+                      fieldRef:
+                        fieldPath: metadata.labels
+                    - path: podinfo/memory_limit_mib
+                      resourceFieldRef:
+                        containerName: vote
+                        resource: limits.memory
+                        divisor: 1Mi

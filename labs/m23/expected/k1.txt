@@ -1,0 +1,6 @@
+configmap/clash-demo created
+pod/clash-demo created
+pod/clash-demo condition met
+password
+username
+username: instavote

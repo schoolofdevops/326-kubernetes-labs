@@ -1,0 +1,39 @@
+# A ConfigMap and the Secret db-credentials both have a key called username. The projected volume lists no items, so both sources
+# write a file called username. The pod starts; the source listed later wins. The Secret value is the published lab placeholder.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: clash-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: clash-demo
+    app.kubernetes.io/part-of: instavote
+data:
+  username: from-the-configmap
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: clash-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: clash-demo
+    app.kubernetes.io/part-of: instavote
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: demo
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: both
+          mountPath: /etc/both
+          readOnly: true
+  volumes:
+    - name: both
+      projected:
+        sources:
+          - configMap:
+              name: clash-demo
+          - secret:
+              name: db-credentials

@@ -1,0 +1,2 @@
+config: configMap
+kube-api-access-v724k: projected

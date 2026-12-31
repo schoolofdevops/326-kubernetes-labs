@@ -1,0 +1,1 @@
+for p in $(kubectl get pods -n instavote -l app.kubernetes.io/name=vote -o json | jq -r '.items[] | select(.metadata.deletionTimestamp == null) | .metadata.name'); do echo "$p says: $(kubectl exec $p -n instavote -- sh -c 'echo "I am $POD_NAME in $POD_NAMESPACE on $NODE_NAME"')"; done

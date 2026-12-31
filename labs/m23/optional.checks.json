@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "mounting-over-a-folder-hides-its-files-subpath-does-not",
+      "describe": "A ConfigMap mounted at /app hides the program; a subPath mount adds one file beside it",
+      "run": "bash labs/m23/check.sh mountover",
+      "assert": {
+        "matches": "^mountover$"
+      },
+      "hint": "Use mountPath: /app/banner.txt with subPath: banner.txt"
+    },
+    {
+      "id": "same-file-name-in-two-sources",
+      "describe": "The later source wins when two sources write the same file name; two items with one path are refused",
+      "run": "bash labs/m23/check.sh clash",
+      "assert": {
+        "matches": "^clash$"
+      },
+      "hint": "Sources are written in the order they are listed"
+    },
+    {
+      "id": "subpath-file-does-not-follow-the-configmap",
+      "describe": "A folder mount of a ConfigMap follows a change and a subPath mount of the same file does not (waits up to four minutes)",
+      "run": "bash labs/m23/check.sh subpath",
+      "assert": {
+        "matches": "^subpath$"
+      },
+      "hint": "The wait is the kubelet's sync period; run the check again"
+    },
+    {
+      "id": "projected-token-has-its-audience-and-expiry",
+      "describe": "A projected service account token has the audience and expiry asked for, in a file in memory (the token is never read)",
+      "run": "bash labs/m23/check.sh token",
+      "assert": {
+        "matches": "^token$"
+      },
+      "hint": "expirationSeconds is at least 600; audience is a name of your choice"
+    },
+    {
+      "id": "no-demo-object-left",
+      "describe": "None of the demo objects of the optional sections is left",
+      "run": "bash labs/m23/check.sh no-demo-left",
+      "assert": {
+        "matches": "^clean$"
+      },
+      "hint": "Run the cleanup commands of the sections"
+    }
+  ]
+}
