@@ -1,0 +1,13 @@
+
+corp.lab:53 {
+    errors
+    cache 30
+    forward . <address of corp-dns>
+}
+configmap/coredns replaced
+deployment.apps/coredns restarted
+Waiting for deployment "coredns" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "coredns" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "coredns" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "coredns" rollout to finish: 1 of 2 updated replicas are available...
+deployment "coredns" successfully rolled out

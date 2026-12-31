@@ -1,0 +1,2 @@
+intranet.corp.lab -> 10.20.30.40
+kubernetes.default -> 10.96.0.1

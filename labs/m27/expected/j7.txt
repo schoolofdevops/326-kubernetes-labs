@@ -1,0 +1,4 @@
+pass  pod-got-a-name-server
+pass  pod-is-running
+pass  lookup-of-db-works
+3/3 checks passed

@@ -1,0 +1,10 @@
+pod/dnspolicy-clusterfirst created
+pod/dnspolicy-default created
+pod/dnspolicy-hostnet-clusterfirst created
+pod/dnspolicy-hostnet-withhostnet created
+pod/dnspolicy-none created
+pod/dnspolicy-clusterfirst condition met
+pod/dnspolicy-default condition met
+pod/dnspolicy-hostnet-clusterfirst condition met
+pod/dnspolicy-hostnet-withhostnet condition met
+pod/dnspolicy-none condition met

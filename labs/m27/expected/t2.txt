@@ -1,0 +1,2 @@
+status: NXDOMAIN
+address of corp-dns: 10.96.155.136

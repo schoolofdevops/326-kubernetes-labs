@@ -1,0 +1,2 @@
+pod/dnsutils created
+pod/dnsutils condition met

@@ -1,0 +1,7 @@
+;; communications error to 10.96.0.99#53: timed out
+
+; <<>> DiG 9.18.50 <<>> +search +time=2 +tries=1 db
+;; global options: +cmd
+;; no servers could be reached
+command terminated with exit code 9
+dig exit code: 9

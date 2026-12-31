@@ -1,0 +1,68 @@
+---
+# A small DNS server for the made-up zone corp.lab, for the stub-domain section. It is a second CoreDNS from the image the cluster already runs,
+# with one zone and a fixed list of names. Supplied: the section is about the cluster's Corefile, not about this server.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: corp-dns
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/name: corp-dns
+    app.kubernetes.io/part-of: instavote
+data:
+  Corefile: |
+    corp.lab:53 {
+        hosts {
+            10.20.30.40 intranet.corp.lab
+            fallthrough
+        }
+        errors
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: corp-dns
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/name: corp-dns
+    app.kubernetes.io/part-of: instavote
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: corp-dns
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: corp-dns
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: coredns
+          image: registry.k8s.io/coredns/coredns:v1.15.0
+          args: ["-conf", "/etc/coredns/Corefile"]
+          ports:
+            - {containerPort: 53, protocol: UDP}
+            - {containerPort: 53, protocol: TCP}
+          volumeMounts:
+            - {name: conf, mountPath: /etc/coredns, readOnly: true}
+      volumes:
+        - name: conf
+          configMap:
+            name: corp-dns
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: corp-dns
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/name: corp-dns
+    app.kubernetes.io/part-of: instavote
+spec:
+  selector:
+    app.kubernetes.io/name: corp-dns
+  ports:
+    - {name: dns, port: 53, protocol: UDP, targetPort: 53}
+    - {name: dns-tcp, port: 53, protocol: TCP, targetPort: 53}

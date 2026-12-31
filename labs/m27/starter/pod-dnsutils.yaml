@@ -1,0 +1,18 @@
+---
+# A throwaway pod for DNS work: an image with dig and nslookup that stays running so you can run commands in it.
+# Fill in the two places marked TODO, then apply the file.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dnsutils
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: dnsutils
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: tools
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: dnsutils
+      # TODO 1: the image, registry.k8s.io/e2e-test-images/agnhost:2.68.0 (Alpine with dig, nslookup and getent)
+      # TODO 2: the command that keeps the container running: sleep infinity

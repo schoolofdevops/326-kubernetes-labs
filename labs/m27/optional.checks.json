@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "names-still-resolve-after-the-sections",
+      "describe": "After the sections the names of the application still resolve to the database Service's ClusterIP and an unknown name gives NXDOMAIN",
+      "run": "bash labs/m27/check.sh names-resolve",
+      "assert": {
+        "matches": "^resolved$"
+      },
+      "hint": "The sections must restore CoreDNS (the last block of Optional 2 and 3)"
+    },
+    {
+      "id": "corefile-is-default-after-the-sections",
+      "describe": "After the sections CoreDNS has two ready pods and the default Corefile again",
+      "run": "bash labs/m27/check.sh corefile-default",
+      "assert": {
+        "matches": "^default$"
+      },
+      "hint": "Put the saved Corefile back (the last block of Optional 3)"
+    },
+    {
+      "id": "lab-dns-server-is-gone",
+      "describe": "The lab's DNS server is removed",
+      "run": "bash labs/m27/check.sh no-demo-left",
+      "assert": {
+        "matches": "^clean$"
+      },
+      "hint": "Delete the Deployment, Service and ConfigMap named corp-dns in kube-system"
+    }
+  ]
+}

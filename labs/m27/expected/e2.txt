@@ -1,0 +1,18 @@
+--- dnspolicy-clusterfirst
+search instavote.svc.cluster.local svc.cluster.local cluster.local
+nameserver 10.96.0.10
+options ndots:5
+--- dnspolicy-default
+nameserver 172.18.0.1
+options edns0 trust-ad ndots:0
+--- dnspolicy-hostnet-clusterfirst
+nameserver 172.18.0.1
+options edns0 trust-ad ndots:0
+--- dnspolicy-hostnet-withhostnet
+search instavote.svc.cluster.local svc.cluster.local cluster.local
+nameserver 10.96.0.10
+options ndots:5
+--- dnspolicy-none
+search instavote.svc.cluster.local
+nameserver 10.96.0.10
+options ndots:2

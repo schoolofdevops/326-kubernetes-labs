@@ -1,0 +1,7 @@
+pod/dnsutils created
+configmap/corp-dns created
+deployment.apps/corp-dns created
+service/corp-dns created
+Waiting for deployment "corp-dns" rollout to finish: 0 of 1 updated replicas are available...
+deployment "corp-dns" successfully rolled out
+pod/dnsutils condition met

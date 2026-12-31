@@ -1,0 +1,3 @@
+pod "dnsutils-broken" deleted from instavote namespace
+pod/dnsutils-broken created
+pod/dnsutils-broken condition met

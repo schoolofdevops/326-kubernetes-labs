@@ -1,0 +1,4 @@
+db -> 10.96.161.196
+db.instavote -> 10.96.161.196
+db.instavote.svc -> 10.96.161.196
+db.instavote.svc.cluster.local -> 10.96.161.196

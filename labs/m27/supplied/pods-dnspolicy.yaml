@@ -1,0 +1,99 @@
+# Five pods that only print the /etc/resolv.conf they received and stop, one per dnsPolicy setting. Supplied: you read their output, you do not write them.
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dnspolicy-clusterfirst
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: dnspolicy-clusterfirst
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: dns-demo
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  dnsPolicy: ClusterFirst
+  containers:
+    - name: show
+      image: registry.k8s.io/e2e-test-images/agnhost:2.68.0
+      command: ["cat", "/etc/resolv.conf"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dnspolicy-default
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: dnspolicy-default
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: dns-demo
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  dnsPolicy: Default
+  containers:
+    - name: show
+      image: registry.k8s.io/e2e-test-images/agnhost:2.68.0
+      command: ["cat", "/etc/resolv.conf"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dnspolicy-hostnet-clusterfirst
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: dnspolicy-hostnet-clusterfirst
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: dns-demo
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  hostNetwork: true
+  dnsPolicy: ClusterFirst
+  containers:
+    - name: show
+      image: registry.k8s.io/e2e-test-images/agnhost:2.68.0
+      command: ["cat", "/etc/resolv.conf"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dnspolicy-hostnet-withhostnet
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: dnspolicy-hostnet-withhostnet
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: dns-demo
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  hostNetwork: true
+  dnsPolicy: ClusterFirstWithHostNet
+  containers:
+    - name: show
+      image: registry.k8s.io/e2e-test-images/agnhost:2.68.0
+      command: ["cat", "/etc/resolv.conf"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dnspolicy-none
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: dnspolicy-none
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: dns-demo
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  dnsPolicy: None
+  dnsConfig:
+    nameservers: ["10.96.0.10"]
+    searches: ["instavote.svc.cluster.local"]
+    options:
+      - name: ndots
+        value: "2"
+  containers:
+    - name: show
+      image: registry.k8s.io/e2e-test-images/agnhost:2.68.0
+      command: ["cat", "/etc/resolv.conf"]

@@ -1,0 +1,18 @@
+---
+# A Service named db in a second namespace. It has the same name as the application's database Service: only the namespace differs.
+# Fill in the two places marked TODO, then apply the file.
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  # TODO 1: the namespace of this Service, instavote-staging
+  labels:
+    app.kubernetes.io/name: db
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: database
+    app.kubernetes.io/version: "17"
+spec:
+  selector:
+    app.kubernetes.io/name: db
+  ports:
+    # TODO 2: the Service port, 5432 (the database port), and the same number as target port

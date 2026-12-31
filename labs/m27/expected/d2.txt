@@ -1,0 +1,4 @@
+service/db created
+NAMESPACE           NAME   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+instavote-staging   db     ClusterIP   10.96.105.225   <none>        5432/TCP   0s
+instavote           db     ClusterIP   10.96.161.196   <none>        5432/TCP   4m

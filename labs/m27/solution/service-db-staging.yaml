@@ -1,0 +1,18 @@
+---
+# A Service named db in a second namespace. It has the same name as the application's database Service: only the namespace differs.
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  namespace: instavote-staging
+  labels:
+    app.kubernetes.io/name: db
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: database
+    app.kubernetes.io/version: "17"
+spec:
+  selector:
+    app.kubernetes.io/name: db
+  ports:
+    - port: 5432
+      targetPort: 5432

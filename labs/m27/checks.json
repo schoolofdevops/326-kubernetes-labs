@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "application-is-unchanged",
+      "describe": "The namespace instavote holds exactly the three ClusterIP Services of the checkpoint",
+      "run": "kubectl --context kind-k8s-lab get services -n instavote -o json | jq -r '[.items[] | \"\\(.metadata.name)=\\(.spec.type)\"] | sort | join(\" \")'",
+      "assert": {
+        "matches": "^db=ClusterIP redis=ClusterIP vote=ClusterIP$"
+      },
+      "hint": "Do not edit or delete the Services of the application; the lab adds a Service only in instavote-staging"
+    },
+    {
+      "id": "application-deployments-ready",
+      "describe": "The Deployments db, redis and vote have all their replicas ready",
+      "run": "kubectl --context kind-k8s-lab get deployments -n instavote -o json | jq -r '[.items[] | select(.status.readyReplicas == .spec.replicas) | .metadata.name] | sort | join(\" \")'",
+      "assert": {
+        "matches": "^db redis vote$"
+      },
+      "hint": "Run labs/m27/setup.sh again to restore the application"
+    },
+    {
+      "id": "coredns-default",
+      "describe": "CoreDNS has two ready pods and the default Corefile",
+      "run": "bash labs/m27/check.sh corefile-default",
+      "assert": {
+        "matches": "^default$"
+      },
+      "hint": "Put the default Corefile back: labs/m27/setup.sh restores it, or the last step of the optional section"
+    },
+    {
+      "id": "names-resolve",
+      "describe": "The short, namespace and full names of the database Service give its ClusterIP from a pod, and an unknown name gives NXDOMAIN",
+      "run": "bash labs/m27/check.sh names-resolve",
+      "assert": {
+        "matches": "^resolved$"
+      },
+      "hint": "Part B: dig +search follows the search list of the pod"
+    },
+    {
+      "id": "cluster-dns-address",
+      "describe": "The address in a pod's resolv.conf is the ClusterIP of the Service kube-dns",
+      "run": "bash labs/m27/check.sh resolv-nameserver",
+      "assert": {
+        "matches": "^matches$"
+      },
+      "hint": "Part A: the Service kube-dns is the name server of every pod"
+    },
+    {
+      "id": "vote-is-stored-by-service-name",
+      "describe": "A vote sent to the Service name vote reaches the table through the names redis and db",
+      "run": "bash labs/m27/check.sh vote-stored",
+      "assert": {
+        "matches": "^stored$"
+      },
+      "hint": "The application finds the queue and the database by DNS name: check the Services redis and db and the worker"
+    },
+    {
+      "id": "no-demo-object-is-left",
+      "describe": "No debug pod, demo pod, staging namespace or lab DNS server is left",
+      "run": "bash labs/m27/check.sh no-demo-left",
+      "assert": {
+        "matches": "^clean$"
+      },
+      "hint": "Part F: delete the pod dnsutils and the namespace instavote-staging"
+    }
+  ]
+}

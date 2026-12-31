@@ -1,0 +1,7 @@
+pod "dnsutils" deleted from instavote namespace
+Error from server (NotFound): error when deleting "labs/m27/supplied/pods-dnspolicy.yaml": pods "dnspolicy-clusterfirst" not found
+Error from server (NotFound): error when deleting "labs/m27/supplied/pods-dnspolicy.yaml": pods "dnspolicy-default" not found
+Error from server (NotFound): error when deleting "labs/m27/supplied/pods-dnspolicy.yaml": pods "dnspolicy-hostnet-clusterfirst" not found
+Error from server (NotFound): error when deleting "labs/m27/supplied/pods-dnspolicy.yaml": pods "dnspolicy-hostnet-withhostnet" not found
+Error from server (NotFound): error when deleting "labs/m27/supplied/pods-dnspolicy.yaml": pods "dnspolicy-none" not found
+namespace "instavote-staging" deleted

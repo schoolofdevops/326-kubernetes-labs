@@ -1,0 +1,11 @@
+configmap/coredns replaced
+deployment.apps/coredns restarted
+configmap "corp-dns" deleted from kube-system namespace
+deployment.apps "corp-dns" deleted from kube-system namespace
+service "corp-dns" deleted from kube-system namespace
+pod "dnsutils" deleted from instavote namespace
+Waiting for deployment "coredns" rollout to finish: 1 of 2 updated replicas are available...
+Waiting for deployment "coredns" rollout to finish: 1 of 2 updated replicas are available...
+Waiting for deployment "coredns" rollout to finish: 1 of 2 updated replicas are available...
+deployment "coredns" successfully rolled out
+default

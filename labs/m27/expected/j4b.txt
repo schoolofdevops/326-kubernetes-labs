@@ -1,0 +1,4 @@
+FAIL  pod-got-a-name-server  (Break and fix: the name server address is wrong)
+pass  pod-is-running
+FAIL  lookup-of-db-works  (Read /etc/resolv.conf in the pod and compare its nameserver with the Service kube-dns)
+1/3 checks passed

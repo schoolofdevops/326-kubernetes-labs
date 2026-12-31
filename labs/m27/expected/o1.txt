@@ -1,0 +1,4 @@
+pass  names-still-resolve-after-the-sections
+pass  corefile-is-default-after-the-sections
+pass  lab-dns-server-is-gone
+3/3 checks passed

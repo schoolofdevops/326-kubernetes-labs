@@ -1,0 +1,9 @@
+pass  context-is-lab
+pass  application-is-unchanged
+pass  application-deployments-ready
+pass  coredns-default
+pass  names-resolve
+pass  cluster-dns-address
+pass  vote-is-stored-by-service-name
+pass  no-demo-object-is-left
+8/8 checks passed

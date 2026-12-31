@@ -1,0 +1,5 @@
+pod/stg-probe created
+pod/stg-probe condition met
+db -> 10.96.128.219
+db.instavote -> 10.96.161.196
+db.instavote-staging -> 10.96.128.219

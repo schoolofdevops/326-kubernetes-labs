@@ -1,0 +1,9 @@
+10.96.0.10        kube-dns.kube-system.svc.cluster.local  kube-dns.kube-system.svc.cluster.local
+      2 "A IN kube-dns.kube-system.svc.cluster.local.
+      2 "A IN kube-dns.kube-system.svc.cluster.local.cluster.local.
+      2 "A IN kube-dns.kube-system.svc.cluster.local.instavote.svc.cluster.local.
+      2 "A IN kube-dns.kube-system.svc.cluster.local.svc.cluster.local.
+      1 "AAAA IN kube-dns.kube-system.svc.cluster.local.
+      1 "AAAA IN kube-dns.kube-system.svc.cluster.local.cluster.local.
+      1 "AAAA IN kube-dns.kube-system.svc.cluster.local.instavote.svc.cluster.local.
+      1 "AAAA IN kube-dns.kube-system.svc.cluster.local.svc.cluster.local.

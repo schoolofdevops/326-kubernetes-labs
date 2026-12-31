@@ -1,0 +1,18 @@
+# The Service in front of the queue: one stable name and address for whichever redis pod exists. The selector uses the
+# app.kubernetes.io/name label only. The EndpointSlice controller keeps a list of the addresses of the ready pods behind it (module 25).
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: redis
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: queue
+    app.kubernetes.io/version: "7.4"
+spec:
+  selector:
+    app.kubernetes.io/name: redis
+  ports:
+    - port: 6379
+      targetPort: 6379

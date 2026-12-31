@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "pod-got-a-name-server",
+      "describe": "The pod dnsutils-broken has a name server other than the Service kube-dns in its resolv.conf, or the repaired file points at it",
+      "run": "kubectl --context kind-k8s-lab get pod dnsutils-broken -n instavote -o json | jq -r '.spec.dnsConfig.nameservers // [\"cluster\"] | join(\" \")'",
+      "assert": {
+        "matches": "^(cluster|10\\.96\\.0\\.10)$"
+      },
+      "hint": "Break and fix: the name server address is wrong"
+    },
+    {
+      "id": "pod-is-running",
+      "describe": "The pod dnsutils-broken is Running",
+      "run": "kubectl --context kind-k8s-lab get pod dnsutils-broken -n instavote -o jsonpath='{.status.phase}'",
+      "assert": {
+        "matches": "^Running$"
+      },
+      "hint": "The pod itself is healthy; the fault is in what it was told about DNS"
+    },
+    {
+      "id": "lookup-of-db-works",
+      "describe": "The pod resolves the short name db",
+      "run": "bash labs/m27/check.sh repaired",
+      "assert": {
+        "matches": "^resolved$"
+      },
+      "hint": "Read /etc/resolv.conf in the pod and compare its nameserver with the Service kube-dns"
+    }
+  ]
+}
