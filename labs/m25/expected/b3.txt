@@ -1,0 +1,50 @@
+apiVersion: v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.244.3.147
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: k8s-lab-worker
+    targetRef:
+      kind: Pod
+      name: redis-79b77b5469-jcm2s
+      namespace: instavote
+      uid: 01ecf84d-e5c4-4016-bb55-ae24bc01ed17
+    zone: zone-a
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-31T03:52:10Z"
+    creationTimestamp: "2026-12-31T03:52:10Z"
+    generateName: redis-
+    generation: 1
+    labels:
+      app.kubernetes.io/component: queue
+      app.kubernetes.io/name: redis
+      app.kubernetes.io/part-of: instavote
+      app.kubernetes.io/version: "7.4"
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: redis
+    name: redis-jnk4g
+    namespace: instavote
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: redis
+      uid: b7c6809d-683d-4f24-8b3c-28bcc2690a00
+    resourceVersion: "49198"
+    uid: 3ff238fe-a019-41ba-9b71-b3650a1d41f9
+  ports:
+  - name: ""
+    port: 6379
+    protocol: TCP
+kind: List
+metadata:
+  resourceVersion: ""

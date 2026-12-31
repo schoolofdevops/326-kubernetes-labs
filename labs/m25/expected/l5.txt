@@ -1,0 +1,3 @@
+deployment.apps "named-demo" deleted from instavote namespace
+service "named-demo" deleted from instavote namespace
+service "number-demo" deleted from instavote namespace

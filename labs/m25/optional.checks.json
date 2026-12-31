@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "readiness-leaves-the-slice",
+      "describe": "A pod that fails its readiness probe is listed ready=false in the EndpointSlice, keeps running with no restart, and returns when the probe passes (throwaway Deployment)",
+      "run": "bash labs/m25/check.sh readiness-leaves-slice",
+      "assert": {
+        "matches": "^readiness-leaves-slice$"
+      },
+      "hint": "Optional section 2: remove /tmp/ready in one pod with kubectl exec and read the EndpointSlice"
+    },
+    {
+      "id": "named-port-follows-a-container-port-change",
+      "describe": "A Service with a named targetPort keeps answering after the container port changes; a Service with the old number is refused (throwaway Deployment)",
+      "run": "bash labs/m25/check.sh named-port-follows",
+      "assert": {
+        "matches": "^named-port-follows$"
+      },
+      "hint": "Optional section 3: change the port in the two places of the Deployment"
+    },
+    {
+      "id": "not-ready-pods-can-be-published",
+      "describe": "With publishNotReadyAddresses a not-ready pod is listed ready=true in the slice; without it ready=false (throwaway Deployment)",
+      "run": "bash labs/m25/check.sh not-ready-published",
+      "assert": {
+        "matches": "^not-ready-published$"
+      },
+      "hint": "Optional section 2, last block"
+    },
+    {
+      "id": "no-demo-object-is-left",
+      "describe": "None of the demo Deployments, Services or pods is left",
+      "run": "bash labs/m25/check.sh no-demo-left",
+      "assert": {
+        "matches": "^clean$"
+      },
+      "hint": "kubectl delete -f labs/m25/optional/probe-demo.yaml -f labs/m25/optional/named-demo.yaml"
+    }
+  ]
+}

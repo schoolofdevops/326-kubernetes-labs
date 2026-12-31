@@ -1,0 +1,9 @@
+deployment.apps/vote scaled
+Waiting for deployment "vote" rollout to finish: 3 of 5 updated replicas are available...
+Waiting for deployment "vote" rollout to finish: 4 of 5 updated replicas are available...
+deployment "vote" successfully rolled out
+vote-78c8cb8f9f-8gmg7  10.244.1.101  ready=true
+vote-78c8cb8f9f-7rmr5  10.244.2.135  ready=true
+vote-78c8cb8f9f-bs85d  10.244.3.148  ready=true
+vote-78c8cb8f9f-2khnm  10.244.2.136  ready=true
+vote-78c8cb8f9f-pvxqn  10.244.3.149  ready=true

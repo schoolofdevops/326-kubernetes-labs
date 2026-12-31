@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "vote-service-sends-to-8080",
+      "describe": "The Service vote sends traffic to the container port 8080",
+      "run": "kubectl --context kind-k8s-lab get service vote -n instavote -o jsonpath='{.spec.ports[0].targetPort}'",
+      "assert": {
+        "matches": "^8080$"
+      },
+      "hint": "Change targetPort in the Service file back to 8080 and kubectl apply it"
+    },
+    {
+      "id": "slice-of-vote-shows-port-8080",
+      "describe": "The EndpointSlice of vote lists port 8080",
+      "run": "kubectl --context kind-k8s-lab get endpointslices -n instavote -l kubernetes.io/service-name=vote -o json | jq -r '[.items[].ports[]?.port] | unique | join(\",\")'",
+      "assert": {
+        "matches": "^8080$"
+      },
+      "hint": "Read the PORTS column: kubectl get endpointslices -n instavote"
+    },
+    {
+      "id": "three-pods-are-ready-behind-vote",
+      "describe": "Three vote pods are ready in the EndpointSlice",
+      "run": "kubectl --context kind-k8s-lab get endpointslices -n instavote -l kubernetes.io/service-name=vote -o json | jq -r '[.items[].endpoints[]? | select(.conditions.ready == true)] | length'",
+      "assert": {
+        "matches": "^3$"
+      },
+      "hint": "The pods were never the problem: kubectl get pods -n instavote"
+    },
+    {
+      "id": "web-front-end-answers-through-the-service",
+      "describe": "A request to http://vote/version from the Pod worker is answered",
+      "run": "bash labs/m25/check.sh request vote",
+      "assert": {
+        "matches": "^answered$"
+      },
+      "hint": "Compare the Service's targetPort with the port the container listens on"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+FAIL  vote-service-sends-to-8080  (Change targetPort in the Service file back to 8080 and kubectl apply it)
+FAIL  slice-of-vote-shows-port-8080  (Read the PORTS column: kubectl get endpointslices -n instavote)
+pass  three-pods-are-ready-behind-vote
+FAIL  web-front-end-answers-through-the-service  (Compare the Service's targetPort with the port the container listens on)
+1/4 checks passed

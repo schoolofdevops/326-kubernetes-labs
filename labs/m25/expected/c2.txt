@@ -1,0 +1,8 @@
+pod/worker condition met
+NAME                     READY   STATUS    RESTARTS   AGE
+db-7d5cfb7888-77fx8      1/1     Running   0          25s
+redis-79b77b5469-jcm2s   1/1     Running   0          25s
+vote-78c8cb8f9f-7rmr5    1/1     Running   0          24s
+vote-78c8cb8f9f-8gmg7    1/1     Running   0          25s
+vote-78c8cb8f9f-bs85d    1/1     Running   0          24s
+worker                   2/2     Running   0          24s

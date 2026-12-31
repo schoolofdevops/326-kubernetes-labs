@@ -1,0 +1,5 @@
+pass  readiness-leaves-the-slice
+pass  named-port-follows-a-container-port-change
+pass  not-ready-pods-can-be-published
+pass  no-demo-object-is-left
+4/4 checks passed

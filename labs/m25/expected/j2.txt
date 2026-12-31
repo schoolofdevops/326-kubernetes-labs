@@ -1,0 +1,7 @@
+NAME                        READY   STATUS    RESTARTS   AGE
+pod/vote-78c8cb8f9f-7rmr5   1/1     Running   0          43s
+pod/vote-78c8cb8f9f-8gmg7   1/1     Running   0          44s
+pod/vote-78c8cb8f9f-bs85d   1/1     Running   0          43s
+
+NAME                                        ADDRESSTYPE   PORTS   ENDPOINTS                                AGE
+endpointslice.discovery.k8s.io/vote-75j8p   IPv4          80      10.244.1.101,10.244.3.148,10.244.2.135   27s

@@ -1,0 +1,7 @@
+NAME            TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/redis   ClusterIP   10.96.221.220   <none>        6379/TCP   0s
+
+NAME                                         ADDRESSTYPE   PORTS   ENDPOINTS      AGE
+endpointslice.discovery.k8s.io/redis-jnk4g   IPv4          6379    10.244.3.147   0s
+NAME                     READY   STATUS    RESTARTS   AGE   IP             NODE             NOMINATED NODE   READINESS GATES
+redis-79b77b5469-jcm2s   1/1     Running   0          15s   10.244.3.147   k8s-lab-worker   <none>           <none>

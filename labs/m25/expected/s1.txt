@@ -1,0 +1,2 @@
+module 25 is ready: cluster k8s-lab with 4 nodes, the application in the instavote namespace with 0 Services
+current context: kind-k8s-lab

@@ -1,0 +1,5 @@
+pass  vote-service-sends-to-8080
+pass  slice-of-vote-shows-port-8080
+pass  three-pods-are-ready-behind-vote
+pass  web-front-end-answers-through-the-service
+4/4 checks passed

@@ -1,0 +1,1 @@
+kubectl get endpointslices -n instavote -l kubernetes.io/service-name=probe-demo -o jsonpath='{range .items[*].endpoints[*]}{.targetRef.name}{"  ready="}{.conditions.ready}{"  serving="}{.conditions.serving}{"  terminating="}{.conditions.terminating}{"\n"}{end}'

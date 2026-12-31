@@ -1,0 +1,5 @@
+probe-demo-696c899b85-l2x9d  ready=true  serving=true  terminating=false
+probe-demo-696c899b85-h9p8x  ready=true  serving=true  terminating=false
+probe-demo-696c899b85-cl6wm  ready=false  serving=false  terminating=false
+NAME               ADDRESSTYPE   PORTS   ENDPOINTS                                AGE
+probe-demo-bgl6t   IPv4          8080    10.244.2.137,10.244.1.103,10.244.3.150   4s

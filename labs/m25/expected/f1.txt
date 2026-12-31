@@ -1,0 +1,12 @@
+pass  context-is-lab
+pass  three-services-with-the-right-ports
+pass  each-selector-is-the-name-label
+pass  deployments-are-ready
+pass  worker-is-ready
+pass  slices-follow-pods
+pass  vote-slice-lists-three-ready-pods-on-8080
+pass  web-front-end-answers-through-the-service
+pass  vote-reaches-the-table-through-the-services
+pass  finished-files-equal-the-checkpoint
+pass  no-demo-object-is-left
+11/11 checks passed

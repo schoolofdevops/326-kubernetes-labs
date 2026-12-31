@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "three-services-with-the-right-ports",
+      "describe": "The Services db, redis and vote exist with port and targetPort 5432 to 5432, 6379 to 6379 and 80 to 8080",
+      "run": "kubectl --context kind-k8s-lab get services -n instavote -o json | jq -r '[.items[] | select(.metadata.name==\"db\" or .metadata.name==\"redis\" or .metadata.name==\"vote\") | \"\\(.metadata.name):\\(.spec.ports[0].port)>\\(.spec.ports[0].targetPort)\"] | sort | join(\",\")'",
+      "assert": {
+        "matches": "^db:5432>5432,redis:6379>6379,vote:80>8080$"
+      },
+      "hint": "Part B and C: kubectl apply -f labs/m25/starter/service-redis.yaml -f labs/m25/starter/service-db.yaml -f labs/m25/starter/service-vote.yaml"
+    },
+    {
+      "id": "each-selector-is-the-name-label",
+      "describe": "Each of the three Services selects pods by app.kubernetes.io/name and nothing else",
+      "run": "kubectl --context kind-k8s-lab get services -n instavote -o json | jq -r '[.items[] | select(.metadata.name==\"db\" or .metadata.name==\"redis\" or .metadata.name==\"vote\") | (.spec.selector == {\"app.kubernetes.io/name\": .metadata.name})] | map(tostring) | join(\",\")'",
+      "assert": {
+        "matches": "^true,true,true$"
+      },
+      "hint": "Fix the selector under TODO 1 in the starter file and apply it again"
+    },
+    {
+      "id": "deployments-are-ready",
+      "describe": "vote has three ready pods, redis and db one each",
+      "run": "kubectl --context kind-k8s-lab get deployments -n instavote -o json | jq -r '[.items[] | select(.metadata.name==\"vote\" or .metadata.name==\"redis\" or .metadata.name==\"db\") | \"\\(.metadata.name)=\\(.status.readyReplicas // 0)\"] | sort | join(\",\")'",
+      "assert": {
+        "matches": "^db=1,redis=1,vote=3$"
+      },
+      "hint": "kubectl rollout status deployment/vote -n instavote; the queue needs its Service before the web front end is ready"
+    },
+    {
+      "id": "worker-is-ready",
+      "describe": "The Pod worker is ready (its init container found the database by name)",
+      "run": "kubectl --context kind-k8s-lab get pod worker -n instavote -o jsonpath='{.status.conditions[?(@.type==\"Ready\")].status}'",
+      "assert": {
+        "matches": "^True$"
+      },
+      "hint": "kubectl wait --for=condition=Ready pod/worker -n instavote --timeout=3m"
+    },
+    {
+      "id": "slices-follow-pods",
+      "describe": "For the queue, the database and the web front end, the ready addresses of the EndpointSlice are the IPs of the ready pods",
+      "run": "bash labs/m25/check.sh slices-follow-pods",
+      "assert": {
+        "matches": "^slices-follow-pods$"
+      },
+      "hint": "Compare: kubectl get endpointslices -n instavote and kubectl get pods -n instavote -o wide"
+    },
+    {
+      "id": "vote-slice-lists-three-ready-pods-on-8080",
+      "describe": "The EndpointSlice of vote lists three ready pods on port 8080 (the targetPort, not the Service port)",
+      "run": "kubectl --context kind-k8s-lab get endpointslices -n instavote -l kubernetes.io/service-name=vote -o json | jq -r '\"\\([.items[].endpoints[]? | select(.conditions.ready == true)] | length)|\\([.items[].ports[]?.port] | unique | join(\",\"))\"'",
+      "assert": {
+        "matches": "^3\\|8080$"
+      },
+      "hint": "kubectl scale deployment/vote -n instavote --replicas=3 and check the targetPort of the Service"
+    },
+    {
+      "id": "web-front-end-answers-through-the-service",
+      "describe": "A request to http://vote/version from the Pod worker is answered",
+      "run": "bash labs/m25/check.sh request vote",
+      "assert": {
+        "matches": "^answered$"
+      },
+      "hint": "kubectl get endpointslices -n instavote -l kubernetes.io/service-name=vote"
+    },
+    {
+      "id": "vote-reaches-the-table-through-the-services",
+      "describe": "A vote sent to the Service vote reaches the table votes in the database",
+      "run": "bash labs/m25/check.sh chain",
+      "assert": {
+        "matches": "^stored$"
+      },
+      "hint": "The queue and the database need their Services: kubectl get services -n instavote"
+    },
+    {
+      "id": "finished-files-equal-the-checkpoint",
+      "describe": "The solution files equal the Services of the checkpoint the next module starts from",
+      "run": "for s in db redis vote; do cmp -s labs/m25/solution/service-$s.yaml labs/app/checkpoints/m26/service-$s.yaml || { echo differ: $s; exit 1; }; done; echo equal",
+      "assert": {
+        "matches": "^equal$"
+      },
+      "hint": "The solution folder and labs/app/checkpoints/m26 must hold the same three Service files"
+    },
+    {
+      "id": "no-demo-object-is-left",
+      "describe": "None of the lab's demo Deployments, Services or pods is left",
+      "run": "bash labs/m25/check.sh no-demo-left",
+      "assert": {
+        "matches": "^clean$"
+      },
+      "hint": "kubectl delete -f labs/m25/optional/probe-demo.yaml -f labs/m25/optional/named-demo.yaml"
+    }
+  ]
+}

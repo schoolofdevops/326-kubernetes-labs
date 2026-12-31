@@ -1,0 +1,2 @@
+{"hostname":"vote-78c8cb8f9f-7rmr5","service":"vote","version":"v3"}
+port=80 targetPort=80

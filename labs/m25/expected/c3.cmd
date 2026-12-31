@@ -1,0 +1,1 @@
+for i in $(seq 1 10); do kubectl exec worker -c worker -n instavote -- wget -qO- -T 10 --header 'Content-Type: application/json' --header "X-Voter-ID: lab-$(date +%s)" --post-data '{"choice":"cats"}' http://vote/vote && break; sleep 2; done

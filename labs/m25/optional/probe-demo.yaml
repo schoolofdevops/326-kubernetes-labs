@@ -1,0 +1,66 @@
+# A small web server, three copies, used to watch readiness decide who is in a Service. Each pod answers with its own name.
+# It is ready while the file /tmp/ready exists: the readiness probe runs `cat /tmp/ready` every 2 seconds. Remove the file in one pod and
+# that pod fails its probe; put the file back and it passes again. The second Service asks for not-ready pods to be published too.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: probe-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: probe-demo
+    app.kubernetes.io/part-of: instavote
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: probe-demo
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: probe-demo
+        app.kubernetes.io/part-of: instavote
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: web
+          image: busybox:1.37.0
+          command: ["sh", "-c", 'mkdir -p /www; echo "$HOSTNAME" > /www/index.html; touch /tmp/ready; exec httpd -f -p 8080 -h /www']
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            exec:
+              command: ["cat", "/tmp/ready"]
+            periodSeconds: 2
+            failureThreshold: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: probe-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: probe-demo
+    app.kubernetes.io/part-of: instavote
+spec:
+  selector:
+    app.kubernetes.io/name: probe-demo
+  ports:
+    - port: 80
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: probe-demo-all
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: probe-demo-all
+    app.kubernetes.io/part-of: instavote
+spec:
+  publishNotReadyAddresses: true
+  selector:
+    app.kubernetes.io/name: probe-demo
+  ports:
+    - port: 80
+      targetPort: http

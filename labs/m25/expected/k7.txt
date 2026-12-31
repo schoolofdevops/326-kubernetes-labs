@@ -1,0 +1,3 @@
+probe-demo-696c899b85-l2x9d  ready=true  serving=true
+probe-demo-696c899b85-cl6wm  ready=true  serving=false
+probe-demo-696c899b85-h9p8x  ready=true  serving=true

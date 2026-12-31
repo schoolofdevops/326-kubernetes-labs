@@ -1,0 +1,18 @@
+# The Service in front of the web front end: clients use port 80, the pods listen on 8080.
+# Fill in the two places marked TODO, then apply the file.
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+spec:
+  selector:
+    # TODO 1: send traffic to the pods that carry the label app.kubernetes.io/name: vote
+  ports:
+    - port: 80
+      # TODO 2: the port the web front end container listens on, 8080 (targetPort)

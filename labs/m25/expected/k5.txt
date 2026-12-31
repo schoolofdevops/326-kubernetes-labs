@@ -1,0 +1,5 @@
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME         ENDPOINTS                             AGE
+probe-demo   10.244.1.103:8080,10.244.2.137:8080   5s
+      5 probe-demo-696c899b85-h9p8x
+      7 probe-demo-696c899b85-l2x9d

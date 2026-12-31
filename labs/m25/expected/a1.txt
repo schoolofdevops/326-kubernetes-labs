@@ -1,0 +1,7 @@
+NAME                     READY   STATUS     RESTARTS   AGE   IP             NODE              NOMINATED NODE   READINESS GATES
+db-7d5cfb7888-77fx8      1/1     Running    0          14s   10.244.2.134   k8s-lab-worker2   <none>           <none>
+redis-79b77b5469-jcm2s   1/1     Running    0          14s   10.244.3.147   k8s-lab-worker    <none>           <none>
+vote-78c8cb8f9f-7rmr5    0/1     Running    0          13s   10.244.2.135   k8s-lab-worker2   <none>           <none>
+vote-78c8cb8f9f-8gmg7    0/1     Running    0          14s   10.244.1.101   k8s-lab-worker3   <none>           <none>
+vote-78c8cb8f9f-bs85d    0/1     Running    0          13s   10.244.3.148   k8s-lab-worker    <none>           <none>
+worker                   1/2     Init:1/2   0          13s   10.244.1.102   k8s-lab-worker3   <none>           <none>

@@ -1,0 +1,12 @@
+deployment.apps/db
+deployment.apps/redis
+deployment.apps/vote
+pod/db-7d5cfb7888-77fx8
+pod/redis-79b77b5469-jcm2s
+pod/vote-78c8cb8f9f-7rmr5
+pod/vote-78c8cb8f9f-8gmg7
+pod/vote-78c8cb8f9f-bs85d
+pod/worker
+service/db
+service/redis
+service/vote

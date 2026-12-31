@@ -1,0 +1,6 @@
+deployment.apps/vote scaled
+vote-78c8cb8f9f-8gmg7  ready=true  serving=true  terminating=false
+vote-78c8cb8f9f-7rmr5  ready=true  serving=true  terminating=false
+vote-78c8cb8f9f-bs85d  ready=true  serving=true  terminating=false
+vote-78c8cb8f9f-2khnm  ready=false  serving=true  terminating=true
+vote-78c8cb8f9f-pvxqn  ready=false  serving=true  terminating=true

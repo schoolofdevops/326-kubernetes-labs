@@ -1,0 +1,4 @@
+NAME                          READY   STATUS    RESTARTS   AGE
+probe-demo-696c899b85-cl6wm   0/1     Running   0          4s
+probe-demo-696c899b85-h9p8x   1/1     Running   0          4s
+probe-demo-696c899b85-l2x9d   1/1     Running   0          4s

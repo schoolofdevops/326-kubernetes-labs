@@ -1,4 +1,5 @@
-# The Service in front of the queue.
+# The Service in front of the queue: one stable name and address for whichever redis pod exists. The selector uses the
+# app.kubernetes.io/name label only. The EndpointSlice controller keeps a list of the addresses of the ready pods behind it (module 25).
 apiVersion: v1
 kind: Service
 metadata:

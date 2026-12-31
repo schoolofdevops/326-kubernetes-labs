@@ -1,0 +1,2 @@
+for i in $(seq 1 90); do [ "$(kubectl get endpointslices -n instavote -l kubernetes.io/service-name=vote -o jsonpath='{.items[*].endpoints[*].addresses[0]}' | wc -w)" -eq 3 ] && break; sleep 1; done
+kubectl get endpointslices -n instavote -l kubernetes.io/service-name=vote -o jsonpath='{range .items[*].endpoints[*]}{.targetRef.name}{"  ready="}{.conditions.ready}{"  serving="}{.conditions.serving}{"  terminating="}{.conditions.terminating}{"\n"}{end}'

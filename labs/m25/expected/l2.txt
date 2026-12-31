@@ -1,0 +1,2 @@
+named-demo: named-demo-7888bc68cc-gqvmc
+number-demo: named-demo-7888bc68cc-pkhqx

@@ -1,0 +1,4 @@
+NAME               ADDRESSTYPE   PORTS   ENDPOINTS                                AGE
+named-demo-fphl9   IPv4          9090    10.244.2.139,10.244.3.152,10.244.1.105   6s
+named-demo: named-demo-66c99db985-mv2r5
+number-demo: wget: can't connect to remote host (10.96.14.73): Connection refused
