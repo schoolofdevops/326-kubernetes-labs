@@ -1,6 +1,6 @@
     State:          Terminated
       Reason:       Error
-      Exit Code:    1
+      Exit Code:    3
     Last State:     Terminated
       Reason:       Error
       Exit Code:    1

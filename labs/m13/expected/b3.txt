@@ -1,2 +1,2 @@
     REDIS_PORT = int(os.environ.get('REDIS_PORT', 6379))
-ValueError: invalid literal for int() with base 10: 'tcp://10.96.199.195:6379'
+ValueError: invalid literal for int() with base 10: 'tcp://10.96.163.212:6379'

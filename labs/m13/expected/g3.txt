@@ -1,1 +1,1 @@
-pod "node-debugger-k8s-lab-worker-4zspl" deleted from instavote namespace
+pod "node-debugger-k8s-lab-worker-49mkp" deleted from instavote namespace

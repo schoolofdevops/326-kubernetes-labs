@@ -1,2 +1,2 @@
 NAME             READY   STATUS    RESTARTS     AGE
-debug-restarts   1/1     Running   1 (0s ago)   18s
+debug-restarts   1/1     Running   1 (1s ago)   19s

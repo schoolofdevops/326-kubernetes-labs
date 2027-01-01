@@ -1,2 +1,2 @@
 NAME          READY   STATUS   RESTARTS      AGE
-debug-crash   0/1     Error    2 (16s ago)   20s
+debug-crash   0/1     Error    2 (17s ago)   20s

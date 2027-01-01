@@ -1,2 +1,2 @@
 {"hostname":"vote-copy","service":"vote","version":"v2"}
-{"hostname":"vote-68bb65894c-7qznz","service":"vote","version":"v3"}
+{"hostname":"vote-68bb65894c-72m79","service":"vote","version":"v3"}
