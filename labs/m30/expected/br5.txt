@@ -1,0 +1,2 @@
+NAME	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                	APP VERSION
+cnpg	cnpg-system	1       	2027-01-01 10:04:17.405425213 +0000 UTC	deployed	cloudnative-pg-0.30.0	1.31.0     

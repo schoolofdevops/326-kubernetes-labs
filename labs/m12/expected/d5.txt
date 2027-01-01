@@ -1,1 +1,1 @@
-{"duration_actual":8.00002408027649,"duration_requested":8,"intensity":1.0}
+{"duration_actual":8.000038862228394,"duration_requested":8,"intensity":1.0}

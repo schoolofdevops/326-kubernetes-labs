@@ -1,0 +1,15 @@
+{
+  "spec": {
+    "instances": 1,
+    "image": "ghcr.io/cloudnative-pg/postgresql:17.11-minimal-trixie",
+    "storage": {
+      "resizeInUseVolumes": true,
+      "size": "1Gi"
+    }
+  },
+  "status": {
+    "phase": "Cluster in healthy state",
+    "primary": "votes-db-1",
+    "ready": 1
+  }
+}

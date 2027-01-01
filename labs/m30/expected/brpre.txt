@@ -1,0 +1,4 @@
+FAIL  types-back  (helm upgrade cnpg cnpg/cloudnative-pg --version 0.30.0 -n cnpg-system --wait applies the chart's objects again)
+FAIL  cluster-is-back  (The objects of the old cluster were deleted with the type; apply your cluster file again)
+FAIL  database-answers  (Wait for kubectl get cluster votes-db -n instavote to read Cluster in healthy state)
+0/3 checks passed

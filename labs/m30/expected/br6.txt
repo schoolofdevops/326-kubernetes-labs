@@ -1,0 +1,9 @@
+Release "cnpg" has been upgraded. Happy Helming!
+NAME: cnpg
+LAST DEPLOYED: Fri Jan  1 10:08:12 2027
+NAMESPACE: cnpg-system
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+11

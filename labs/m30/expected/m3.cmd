@@ -1,0 +1,1 @@
+kubectl get pods,pvc,svc,secret -n instavote -l cnpg.io/cluster=votes-db -o custom-columns='KIND:.kind,NAME:.metadata.name,OWNER-KIND:.metadata.ownerReferences[0].kind,OWNER:.metadata.ownerReferences[0].name'

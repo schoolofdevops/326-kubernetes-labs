@@ -1,0 +1,6 @@
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+db       1/1     1            1           2m15s
+redis    1/1     1            1           2m15s
+result   1/1     1            1           2m15s
+vote     3/3     3            3           2m15s
+worker   1/1     1            1           2m15s

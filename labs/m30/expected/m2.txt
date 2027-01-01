@@ -1,0 +1,2 @@
+NAME       IMAGE                                                    INSTANCES   PHASE                      PRIMARY
+votes-db   ghcr.io/cloudnative-pg/postgresql:17.11-minimal-trixie   2           Cluster in healthy state   votes-db-1

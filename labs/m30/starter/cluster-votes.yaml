@@ -1,0 +1,23 @@
+# A custom resource of the type Cluster (group postgresql.cnpg.io, version v1), which exists only because the operator's chart installed the type.
+# You describe the database you want; the operator creates the pods, volumes, Services and Secrets and keeps them that way.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: votes-db
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: votes-db
+    app.kubernetes.io/part-of: instavote
+spec:
+  # TODO 1: instances: how many PostgreSQL pods the operator runs. Start with 1 (one primary); a later part of the lab raises it to 2.
+
+  # The PostgreSQL image the operator starts in each pod (PostgreSQL 17, the version of the application's own database).
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.11-minimal-trixie
+
+  # TODO 2: storage: the size of the volume each instance gets (the operator makes one volume claim per instance). Use 1Gi.
+
+  # The database and the user the operator creates when it first starts the cluster. It also makes a Secret with this user's login.
+  bootstrap:
+    initdb:
+      database: votes
+      owner: instavote

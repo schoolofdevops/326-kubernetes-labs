@@ -1,0 +1,4 @@
+pass  types-back
+pass  cluster-is-back
+pass  database-answers
+3/3 checks passed

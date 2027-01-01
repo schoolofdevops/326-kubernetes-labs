@@ -1,0 +1,23 @@
+Name:         votes-db-app
+Namespace:    instavote
+Labels:       app.kubernetes.io/managed-by=cloudnative-pg
+              cnpg.io/cluster=votes-db
+              cnpg.io/reload=true
+              cnpg.io/userType=app
+Annotations:  cnpg.io/operatorVersion: 1.31.0
+
+Type:  kubernetes.io/basic-auth
+
+Data
+====
+dbname:         5 bytes
+fqdn-jdbc-uri:  157 bytes
+fqdn-uri:       138 bytes
+host:           11 bytes
+jdbc-uri:       139 bytes
+password:       64 bytes
+pgpass:         98 bytes
+port:           4 bytes
+uri:            120 bytes
+user:           9 bytes
+username:       9 bytes

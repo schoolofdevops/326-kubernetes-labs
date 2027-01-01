@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"id": "types-back", "describe": "The eleven resource types exist again and the type Cluster is established", "run": "bash labs/m30/check.sh types", "assert": {"matches": "^installed$"}, "hint": "helm upgrade cnpg cnpg/cloudnative-pg --version 0.30.0 -n cnpg-system --wait applies the chart's objects again"},
+    {"id": "cluster-is-back", "describe": "The custom resource votes-db exists again with two instances ready", "run": "bash labs/m30/check.sh cluster", "assert": {"matches": "^ready$"}, "hint": "The objects of the old cluster were deleted with the type; apply your cluster file again"},
+    {"id": "database-answers", "describe": "The new primary answers a query and the replica follows it", "run": "bash labs/m30/check.sh answers", "assert": {"matches": "^answers$"}, "hint": "Wait for kubectl get cluster votes-db -n instavote to read Cluster in healthy state"}
+  ]
+}

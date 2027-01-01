@@ -1,0 +1,2 @@
+pod "exit-code-demo" deleted from instavote namespace
+exit code: 137

@@ -1,0 +1,12 @@
+{
+  "checks": [
+    {"id": "context-is-lab", "describe": "The current kubectl context is kind-k8s-lab", "run": "kubectl config current-context", "assert": {"matches": "^kind-k8s-lab$"}, "hint": "Switch with kubectl config use-context kind-k8s-lab"},
+    {"id": "operator-running", "describe": "The Helm release cnpg is deployed in cnpg-system and the operator's pod is ready", "run": "bash labs/m30/check.sh operator", "assert": {"matches": "^deployed$"}, "hint": "Part B: helm install cnpg cnpg/cloudnative-pg --version 0.30.0 -n cnpg-system --create-namespace --wait"},
+    {"id": "types-installed", "describe": "The eleven resource types of the group postgresql.cnpg.io exist and the type Cluster is established", "run": "bash labs/m30/check.sh types", "assert": {"matches": "^installed$"}, "hint": "Part B installs the types with the chart; kubectl get crd lists them"},
+    {"id": "cluster-ready", "describe": "The custom resource votes-db asks for two instances and reports both ready", "run": "bash labs/m30/check.sh cluster", "assert": {"matches": "^ready$"}, "hint": "Parts D and F: kubectl apply -f your cluster file with instances: 2, then kubectl wait for readyInstances 2"},
+    {"id": "pods-owned-by-cluster", "describe": "The pods, volume claims and Services of the database name the Cluster as their owner, and there is one primary and one replica", "run": "bash labs/m30/check.sh owned", "assert": {"matches": "^owned$"}, "hint": "Part E reads the owner reference; the operator created these objects, not you"},
+    {"id": "login-secret-keys", "describe": "The operator made the Secret votes-db-app with the keys dbname, username and password (key names only are read)", "run": "bash labs/m30/check.sh secret-keys", "assert": {"matches": "^keys$"}, "hint": "Part E: kubectl describe secret votes-db-app -n instavote"},
+    {"id": "database-answers-and-replicates", "describe": "The primary answers a query and the replica is following it", "run": "bash labs/m30/check.sh answers", "assert": {"matches": "^answers$"}, "hint": "Part F: wait until kubectl get cluster votes-db -n instavote reads Cluster in healthy state with 2 ready"},
+    {"id": "application-untouched", "describe": "The application's five Deployments are ready and none is owned by the operator", "run": "bash labs/m30/check.sh app-untouched", "assert": {"matches": "^untouched$"}, "hint": "This lab runs a second database beside the application; run labs/m30/setup.sh to start again"}
+  ]
+}

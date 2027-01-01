@@ -1,0 +1,1 @@
+kubectl get cluster votes-db -n instavote -o json | jq '{spec: {instances: .spec.instances, image: .spec.imageName, storage: .spec.storage}, status: {phase: .status.phase, primary: .status.currentPrimary, ready: .status.readyInstances}}'

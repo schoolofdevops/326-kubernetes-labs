@@ -1,1 +1,1 @@
-pod/vote-68bb65894c-djdvs 10.244.3.38
+pod/vote-68bb65894c-7z5gs 10.244.2.250

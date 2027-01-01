@@ -1,0 +1,1 @@
+The Cluster "no-storage" is invalid: spec.storage.size: Invalid value: "": Size not configured. Please add it, or a storage request in the pvcTemplate.

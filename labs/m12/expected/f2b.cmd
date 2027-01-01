@@ -1,0 +1,1 @@
+kubectl delete pod exit-code-demo -n instavote --wait=false; for i in $(seq 1 150); do c=$(kubectl get pod exit-code-demo -n instavote -o jsonpath='{.status.containerStatuses[0].state.terminated.exitCode}' 2>/dev/null); [ -n "$c" ] && break; sleep 0.2; done; echo "exit code: $c"

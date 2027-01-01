@@ -1,0 +1,17 @@
+# A Pod that cannot be restarted (restartPolicy Never) whose process 1 is a shell without a handler for SIGTERM,
+# with a short grace period, so that the kubelet has to end it with SIGKILL. The exit code stays readable for a moment.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: exit-code-demo
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: exit-code-demo
+    app.kubernetes.io/part-of: instavote
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 5
+  containers:
+    - name: app
+      image: redis:7.4-alpine
+      command: ["sh", "-c", "sleep 3600; echo done"]

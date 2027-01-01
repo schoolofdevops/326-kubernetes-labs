@@ -1,0 +1,9 @@
+pass  context-is-lab
+pass  operator-running
+pass  types-installed
+pass  cluster-ready
+pass  pods-owned-by-cluster
+pass  login-secret-keys
+pass  database-answers-and-replicates
+pass  application-untouched
+8/8 checks passed

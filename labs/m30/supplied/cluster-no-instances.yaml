@@ -1,0 +1,9 @@
+# Optional section 2: a Cluster with no instances field. The schema of the type marks it required; the operator's webhook fills it in first.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: no-instances
+  namespace: instavote
+spec:
+  storage:
+    size: 1Gi

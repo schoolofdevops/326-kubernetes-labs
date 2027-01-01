@@ -1,0 +1,1 @@
+pod "votes-db-1" deleted from instavote namespace

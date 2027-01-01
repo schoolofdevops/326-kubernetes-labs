@@ -1,2 +1,2 @@
-pod/vote-68bb65894c-djdvs condition met
+pod/vote-68bb65894c-7z5gs condition met
 pod gone after 12 seconds

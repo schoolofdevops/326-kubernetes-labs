@@ -1,2 +1,3 @@
-pod "vote-55db75f757-956l8" deleted from instavote namespace
+06:12:57
+pod "vote-55db75f757-4vm4z" deleted from instavote namespace
 pod gone after 1 seconds

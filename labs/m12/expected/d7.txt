@@ -1,5 +1,5 @@
 REASON      MESSAGE
-Scheduled   Successfully assigned instavote/vote-68bb65894c-djdvs to k8s-lab-worker
+Scheduled   Successfully assigned instavote/vote-68bb65894c-7z5gs to k8s-lab-worker2
 Pulled      Container image "localhost:5001/instavote/vote:v3" already present on machine and can be accessed by the pod
 Created     Container created
 Started     Container started

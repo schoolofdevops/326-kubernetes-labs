@@ -1,0 +1,15 @@
+NAME       AGE   INSTANCES   READY   STATUS                     PRIMARY
+votes-db   46s   1           1       Cluster in healthy state   votes-db-1
+NAME             READY   STATUS    RESTARTS   AGE
+pod/votes-db-1   1/1     Running   0          45s
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/votes-db-1   Bound    pvc-4b1db3da-8e3f-4358-b1d5-9ca5cc7acc7d   1Gi        RWO            standard       <unset>                 45s
+
+NAME                  TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/votes-db-r    ClusterIP   10.96.16.196   <none>        5432/TCP   45s
+service/votes-db-ro   ClusterIP   10.96.99.97    <none>        5432/TCP   45s
+service/votes-db-rw   ClusterIP   10.96.221.87   <none>        5432/TCP   45s
+
+NAME                  TYPE                       DATA   AGE
+secret/votes-db-app   kubernetes.io/basic-auth   11     45s

@@ -1,0 +1,6 @@
+{
+  "checks": [
+    {"id": "optional-left-nothing", "describe": "The optional sections leave no other custom resource of the type Cluster in instavote", "run": "bash labs/m30/check.sh optional-clean", "assert": {"matches": "^clean$"}, "hint": "Optional 2 only asks the server to check the files (--dry-run=server) and creates nothing; delete any cluster it made"},
+    {"id": "optional-cluster-healthy", "describe": "The repaired cluster is ready with two instances after the break-and-fix section", "run": "bash labs/m30/check.sh cluster", "assert": {"matches": "^ready$"}, "hint": "Optional 1: helm upgrade the chart again, then apply your cluster file"}
+  ]
+}

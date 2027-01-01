@@ -1,0 +1,12 @@
+No resources found in instavote namespace.
+NAME                                      SCOPE        VERSIONS      CREATED AT
+backups.postgresql.cnpg.io                Namespaced   v1(storage)   2027-01-01T10:04:18Z
+clusterimagecatalogs.postgresql.cnpg.io   Cluster      v1(storage)   2027-01-01T10:04:18Z
+databaseroles.postgresql.cnpg.io          Namespaced   v1(storage)   2027-01-01T10:04:18Z
+databases.postgresql.cnpg.io              Namespaced   v1(storage)   2027-01-01T10:04:18Z
+failoverquorums.postgresql.cnpg.io        Namespaced   v1(storage)   2027-01-01T10:04:18Z
+imagecatalogs.postgresql.cnpg.io          Namespaced   v1(storage)   2027-01-01T10:04:18Z
+poolers.postgresql.cnpg.io                Namespaced   v1(storage)   2027-01-01T10:04:18Z
+publications.postgresql.cnpg.io           Namespaced   v1(storage)   2027-01-01T10:04:18Z
+scheduledbackups.postgresql.cnpg.io       Namespaced   v1(storage)   2027-01-01T10:04:18Z
+subscriptions.postgresql.cnpg.io          Namespaced   v1(storage)   2027-01-01T10:04:18Z

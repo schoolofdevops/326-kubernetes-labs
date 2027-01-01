@@ -1,0 +1,4 @@
+cluster.postgresql.cnpg.io/votes-db condition met
+NAME         READY   STATUS    RESTARTS   AGE   INSTANCEROLE
+votes-db-1   1/1     Running   0          30s   replica
+votes-db-2   1/1     Running   0          91s   primary

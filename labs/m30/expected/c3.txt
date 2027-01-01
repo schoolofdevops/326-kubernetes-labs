@@ -1,0 +1,5 @@
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cnpg-cloudnative-pg   1/1     1            1           11s
+
+NAME                                       READY   STATUS    RESTARTS   AGE
+pod/cnpg-cloudnative-pg-54dd8dd88c-45nnm   1/1     Running   0          11s

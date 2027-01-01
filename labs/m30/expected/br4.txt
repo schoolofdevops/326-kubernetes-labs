@@ -1,0 +1,5 @@
+NAME                                   READY   STATUS    RESTARTS   AGE
+cnpg-cloudnative-pg-54dd8dd88c-45nnm   1/1     Running   0          3m53s
+Failed to watch: 404 page not found
+Failed to watch: failed to list *v1.Cluster: 404 page not found
+Failed to watch: failed to list *v1.Cluster: 404 page not found

@@ -1,0 +1,5 @@
+NAME       AGE   INSTANCES   READY   STATUS                                       PRIMARY
+votes-db   93s   2           2       Waiting for the instances to become active   votes-db-1
+NAME         READY   STATUS    RESTARTS   AGE   INSTANCEROLE
+votes-db-1   1/1     Running   0          92s   primary
+votes-db-2   1/1     Running   0          46s   replica

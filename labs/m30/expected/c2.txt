@@ -1,0 +1,7 @@
+NAME: cnpg
+LAST DEPLOYED: Fri Jan  1 10:04:17 2027
+NAMESPACE: cnpg-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None

@@ -143,3 +143,39 @@ apply_checkpoint_secrets_first() {
   done
   kubectl apply -f "$dir" >&2
 }
+
+# remove_cnpg_operator: removes everything the CloudNativePG operator of module 30 leaves on the cluster, in the order that cannot hang:
+# the Helm release (when helm and the release exist), the webhook configurations (so that no request waits for a webhook that is gone),
+# the cluster roles and bindings, the custom resource definitions (which deletes every custom resource of those types, and through their
+# owner references the pods, volume claims, Services and Secrets of each database cluster) and the namespace of the operator. The chart marks its
+# definitions with helm.sh/resource-policy: keep, so helm uninstall alone leaves them. Safe to run when nothing is installed. Added by m30 (S173).
+remove_cnpg_operator() {
+  local ns="${M30_NAMESPACE}" rel="${M30_RELEASE}" crd end
+  if command -v helm >/dev/null 2>&1 && helm status "$rel" -n "$ns" >/dev/null 2>&1; then
+    helm uninstall "$rel" -n "$ns" --wait --timeout 3m >&2 || true
+  fi
+  kubectl delete mutatingwebhookconfiguration cnpg-mutating-webhook-configuration --ignore-not-found >&2
+  kubectl delete validatingwebhookconfiguration cnpg-validating-webhook-configuration --ignore-not-found >&2
+  kubectl delete clusterrolebinding cnpg-cloudnative-pg --ignore-not-found >&2
+  kubectl delete clusterrole cnpg-cloudnative-pg cnpg-cloudnative-pg-edit cnpg-cloudnative-pg-view --ignore-not-found >&2
+  for crd in $(kubectl get crd -o name 2>/dev/null | grep '\.postgresql\.cnpg\.io$' || true); do
+    kubectl delete "$crd" --ignore-not-found --wait=true --timeout=3m >&2 || true
+  done
+  if kubectl get namespace "$ns" >/dev/null 2>&1; then
+    kubectl delete namespace "$ns" --wait=false >&2
+    end=$((SECONDS + 120))
+    while kubectl get namespace "$ns" >/dev/null 2>&1; do
+      if (( SECONDS >= end )); then
+        kubectl delete pods --all -n "$ns" --force --grace-period=0 >&2 || true
+        end=$((SECONDS + 480))
+        until ! kubectl get namespace "$ns" >/dev/null 2>&1; do
+          (( SECONDS >= end )) && { log "the namespace ${ns} did not go away"; return 1; }
+          sleep 2
+        done
+        break
+      fi
+      sleep 2
+    done
+  fi
+  return 0
+}

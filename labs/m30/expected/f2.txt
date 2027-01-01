@@ -1,0 +1,5 @@
+Initialized=True  BootstrapCompleted
+ReplicasHealthy=True  AllReplicasHealthy
+ConsistentSystemID=True  Unique
+Ready=True  ClusterIsReady
+ContinuousArchiving=True  ContinuousArchivingSuccess

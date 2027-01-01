@@ -1,0 +1,3 @@
+cluster.postgresql.cnpg.io/votes-db condition met
+NAME       AGE    INSTANCES   READY   STATUS         PRIMARY
+votes-db   107s   2           1       Failing over   votes-db-2

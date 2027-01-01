@@ -1,0 +1,2 @@
+Warning: This cluster has no synchronous replication configured. A primary failure can cause data loss for transactions not yet replicated. Consider configuring .spec.postgresql.synchronous to protect against data loss.
+cluster.postgresql.cnpg.io/votes-db configured
