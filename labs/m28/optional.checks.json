@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "seed-and-cleanup-left-nothing",
+      "describe": "No Job, CronJob or seed row is left by the optional section 2",
+      "run": "bash labs/m28/check.sh seed-clean",
+      "assert": {
+        "matches": "^clean$"
+      },
+      "hint": "Optional 2: delete the Job, the CronJob and the seed rows"
+    },
+    {
+      "id": "probes-and-requests-on-every-deployment",
+      "describe": "Every Deployment has a readiness probe and a CPU request",
+      "run": "bash labs/m28/check.sh probes-and-requests",
+      "assert": {
+        "matches": "^set$"
+      },
+      "hint": "Optional 3: patch the four Deployments and set the requests on all five"
+    },
+    {
+      "id": "application-still-works-after-the-sections",
+      "describe": "One vote still travels end to end after the optional sections",
+      "run": "bash labs/m28/check.sh proof",
+      "assert": {
+        "matches": "^counted$"
+      },
+      "hint": "Optional 3: a readiness probe that never passes keeps a pod out of its Service"
+    }
+  ]
+}

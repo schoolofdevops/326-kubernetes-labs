@@ -1,0 +1,3 @@
+1
+NAME                      READY   STATUS     RESTARTS   AGE
+worker-68c986f456-hmrss   1/2     Init:1/2   0          18s

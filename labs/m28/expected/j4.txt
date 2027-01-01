@@ -1,0 +1,7 @@
+NAME              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+database          ClusterIP   10.96.156.26    <none>        5432/TCP       18s
+redis             ClusterIP   10.96.141.205   <none>        6379/TCP       55s
+result            ClusterIP   10.96.110.68    <none>        80/TCP         38s
+result-nodeport   NodePort    10.96.66.3      <none>        80:30443/TCP   26s
+vote              ClusterIP   10.96.121.3     <none>        80/TCP         55s
+vote-nodeport     NodePort    10.96.129.184   <none>        80:30080/TCP   26s

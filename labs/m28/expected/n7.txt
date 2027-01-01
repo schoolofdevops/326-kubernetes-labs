@@ -1,0 +1,4 @@
+cronjob.batch "vote-cleanup" deleted from instavote namespace
+job.batch "seed" deleted from instavote namespace
+DELETE 5
+No resources found in instavote namespace.

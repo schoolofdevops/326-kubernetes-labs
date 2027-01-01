@@ -1,0 +1,32 @@
+# The results page (starter). Complete the three TODOs, save, and apply. The finished copy is labs/m28/solution/deployment-result.yaml.
+# The program listens on 8080 as a non-root user. It needs a working database connection to start, and it takes a while before it listens.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: result
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: result
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v1
+spec:
+  replicas: 1
+  selector:
+    # TODO 1: matchLabels, so that the Deployment owns the pods of the results page: app.kubernetes.io/name: result
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: result
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: frontend
+        app.kubernetes.io/version: v1
+    spec:
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: result
+          image: localhost:5001/instavote/result:v1
+          # TODO 2: envFrom the two ConfigMaps result-config and db-config
+          # TODO 3: env POSTGRES_USER and POSTGRES_PASSWORD, each from the Secret db-credentials (keys username and password) with secretKeyRef
+          ports:
+            - containerPort: 8080

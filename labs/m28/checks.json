@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": "context-is-lab",
+      "describe": "The current kubectl context is kind-k8s-lab",
+      "run": "kubectl config current-context",
+      "assert": {
+        "matches": "^kind-k8s-lab$"
+      },
+      "hint": "Switch with kubectl config use-context kind-k8s-lab"
+    },
+    {
+      "id": "five-services-ready",
+      "describe": "The Deployments db, redis, result, vote and worker have all their replicas ready",
+      "run": "bash labs/m28/check.sh five-ready",
+      "assert": {
+        "matches": "^ready$"
+      },
+      "hint": "Part B and C: apply deployment-result.yaml and deployment-worker.yaml and wait for the rollout"
+    },
+    {
+      "id": "worker-is-not-a-bare-pod",
+      "describe": "Every pod of the namespace is owned by a controller: the Pod worker is gone",
+      "run": "bash labs/m28/check.sh no-bare-pods",
+      "assert": {
+        "matches": "^owned$"
+      },
+      "hint": "Part C: delete the Pod worker once the Deployment worker runs: kubectl delete pod worker -n instavote"
+    },
+    {
+      "id": "result-service-port",
+      "describe": "The Service result listens on 80 and forwards to 8080",
+      "run": "kubectl --context kind-k8s-lab get service result -n instavote -o jsonpath='{.spec.ports[0].port}{\" \"}{.spec.ports[0].targetPort}'",
+      "assert": {
+        "matches": "^80 8080$"
+      },
+      "hint": "Part B: the port is 80 and the targetPort is 8080"
+    },
+    {
+      "id": "login-comes-from-the-secret",
+      "describe": "No Deployment carries the password as a plain value; the database, worker and result read it from db-credentials",
+      "run": "bash labs/m28/check.sh login-from-secret",
+      "assert": {
+        "matches": "^secret$"
+      },
+      "hint": "Part B and C: use secretKeyRef with the Secret db-credentials and the keys username and password"
+    },
+    {
+      "id": "names-answer-inside",
+      "describe": "The web front end and the results page answer on their Service names from a pod",
+      "run": "bash labs/m28/check.sh services-by-name",
+      "assert": {
+        "matches": "^answered$"
+      },
+      "hint": "Parts B and D: check the selector of the Service result and the pods' labels"
+    },
+    {
+      "id": "exposed-on-laptop-ports",
+      "describe": "The two NodePort Services map to node ports 30080 and 30443",
+      "run": "kubectl --context kind-k8s-lab get services vote-nodeport result-nodeport -n instavote -o jsonpath='{.items[*].spec.ports[0].nodePort}'",
+      "assert": {
+        "matches": "^30080 30443$"
+      },
+      "hint": "Part D: apply labs/m28/supplied/services-nodeport.yaml"
+    },
+    {
+      "id": "a-vote-travels-end-to-end",
+      "describe": "One vote sent to port 8080 is counted exactly once on port 8443 (front end, queue, worker, database, results page)",
+      "run": "bash labs/m28/check.sh proof",
+      "assert": {
+        "matches": "^counted$"
+      },
+      "hint": "Part E: read the worker's log-shipper log and the database Service name"
+    }
+  ]
+}

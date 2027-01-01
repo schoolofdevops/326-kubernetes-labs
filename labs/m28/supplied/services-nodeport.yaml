@@ -1,0 +1,40 @@
+# How the two web pages are reached from the laptop. Given ready-made: NodePort Services were module 26.
+# kind maps the laptop's port 8080 to node port 30080 and port 8443 to node port 30443 on the control-plane node, so a browser on the laptop
+# reaches the web front end at http://127.0.0.1:8080 and the results page at http://127.0.0.1:8443 (plain HTTP on both; TLS comes in Part 7).
+apiVersion: v1
+kind: Service
+metadata:
+  name: vote-nodeport
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote-nodeport
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: vote
+  ports:
+    - port: 80
+      targetPort: 8080
+      nodePort: 30080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: result-nodeport
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: result-nodeport
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v1
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: result
+  ports:
+    - port: 80
+      targetPort: 8080
+      nodePort: 30443

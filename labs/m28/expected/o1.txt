@@ -1,0 +1,4 @@
+pass  seed-and-cleanup-left-nothing
+pass  probes-and-requests-on-every-deployment
+pass  application-still-works-after-the-sections
+3/3 checks passed

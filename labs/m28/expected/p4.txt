@@ -1,0 +1,6 @@
+deployment.apps/result patched
+Waiting for deployment "result" rollout to finish: 1 old replicas are pending termination...
+error: timed out waiting for the condition
+NAME                      READY   STATUS    RESTARTS   AGE
+result-657f789fcf-wktp5   1/1     Running   0          46s
+result-74b5796bf6-tkzv6   0/1     Running   0          31s

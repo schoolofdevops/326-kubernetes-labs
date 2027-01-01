@@ -1,0 +1,9 @@
+{
+  "name": "PGPASSWORD",
+  "valueFrom": {
+    "secretKeyRef": {
+      "key": "password",
+      "name": "db-credentials"
+    }
+  }
+}

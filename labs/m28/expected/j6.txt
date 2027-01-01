@@ -1,0 +1,4 @@
+FAIL  database-service-has-its-name  (Break and fix: the worker looks for the name db)
+FAIL  worker-is-ready  (Break and fix: read the log of the init container wait-for-db)
+FAIL  vote-is-counted-again  (Break and fix: the queued votes are stored as soon as the worker runs)
+0/3 checks passed

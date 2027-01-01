@@ -1,0 +1,9 @@
+service/vote-nodeport created
+service/result-nodeport created
+NAME              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+db                ClusterIP   10.96.128.111   <none>        5432/TCP       30s
+redis             ClusterIP   10.96.141.205   <none>        6379/TCP       29s
+result            ClusterIP   10.96.110.68    <none>        80/TCP         12s
+result-nodeport   NodePort    10.96.66.3      <none>        80:30443/TCP   0s
+vote              ClusterIP   10.96.121.3     <none>        80/TCP         29s
+vote-nodeport     NodePort    10.96.129.184   <none>        80:30080/TCP   0s

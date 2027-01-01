@@ -1,0 +1,15 @@
+# The settings of the results page: where the database is. The database name is in db-config (shared with the database and the worker), and the
+# user and the password come from the Secret db-credentials. Given ready-made: writing a ConfigMap was module 21.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: result-config
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: result
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v1
+data:
+  POSTGRES_HOST: db
+  POSTGRES_PORT: "5432"

@@ -1,0 +1,4 @@
+service/db created
+service "database" deleted from instavote namespace
+Waiting for deployment "worker" rollout to finish: 0 of 1 updated replicas are available...
+deployment "worker" successfully rolled out

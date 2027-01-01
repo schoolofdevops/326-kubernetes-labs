@@ -1,0 +1,9 @@
+pass  context-is-lab
+pass  five-services-ready
+pass  worker-is-not-a-bare-pod
+pass  result-service-port
+pass  login-comes-from-the-secret
+pass  names-answer-inside
+pass  exposed-on-laptop-ports
+pass  a-vote-travels-end-to-end
+8/8 checks passed

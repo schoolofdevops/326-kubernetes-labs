@@ -1,0 +1,1 @@
+kubectl get pods -n instavote -o json | jq -r '.items[] | select(.metadata.deletionTimestamp == null) | [(.status.conditions[] | select(.type == "Ready") | .lastTransitionTime), .metadata.labels["app.kubernetes.io/name"], (.status.containerStatuses[0].restartCount | tostring)] | @tsv' | sort

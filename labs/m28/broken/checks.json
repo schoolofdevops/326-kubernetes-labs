@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "database-service-has-its-name",
+      "describe": "The Service db exists with one ready endpoint and the Service database is gone",
+      "run": "bash labs/m28/check.sh database-name",
+      "assert": {
+        "matches": "^named$"
+      },
+      "hint": "Break and fix: the worker looks for the name db"
+    },
+    {
+      "id": "worker-is-ready",
+      "describe": "The Deployment worker has its pod ready",
+      "run": "kubectl --context kind-k8s-lab get deployment worker -n instavote -o jsonpath='{.status.readyReplicas}'",
+      "assert": {
+        "matches": "^1$"
+      },
+      "hint": "Break and fix: read the log of the init container wait-for-db"
+    },
+    {
+      "id": "vote-is-counted-again",
+      "describe": "One vote is counted exactly once",
+      "run": "bash labs/m28/check.sh proof",
+      "assert": {
+        "matches": "^counted$"
+      },
+      "hint": "Break and fix: the queued votes are stored as soon as the worker runs"
+    }
+  ]
+}

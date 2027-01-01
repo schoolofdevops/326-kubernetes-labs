@@ -1,0 +1,2 @@
+{"host":"redis","level":"info","message":"Connected to Redis","port":"6379","service":"worker","timestamp":"2027-01-01T04:32:59Z"}
+{"database":"votes","host":"db","level":"info","message":"Connected to PostgreSQL","port":"5432","service":"worker","timestamp":"2027-01-01T04:32:59Z"}

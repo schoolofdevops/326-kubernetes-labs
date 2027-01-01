@@ -1,0 +1,16 @@
+configmap/result-config created
+{"POSTGRES_HOST":"db","POSTGRES_PORT":"5432"}
+Name:         db-credentials
+Namespace:    instavote
+Labels:       app.kubernetes.io/component=database
+              app.kubernetes.io/name=db
+              app.kubernetes.io/part-of=instavote
+              app.kubernetes.io/version=17
+Annotations:  <none>
+
+Type:  Opaque
+
+Data
+====
+password:  17 bytes
+username:  9 bytes

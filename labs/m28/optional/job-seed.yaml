@@ -1,0 +1,52 @@
+# Seeds the database with test votes: ten votes dated ten days ago and five dated yesterday, every voter id starts with seed-. The login is not written here:
+# PGUSER and PGPASSWORD come from the Secret db-credentials, the database name from the ConfigMap db-config. psql reads PGHOST, PGDATABASE, PGUSER and PGPASSWORD itself.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: seed
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: seed
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: database
+    app.kubernetes.io/version: "1"
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: seed
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: database
+        app.kubernetes.io/version: "1"
+    spec:
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: seed
+          image: postgres:17-alpine
+          env:
+            - name: PGHOST
+              value: db
+            - name: PGDATABASE
+              valueFrom:
+                configMapKeyRef:
+                  name: db-config
+                  key: POSTGRES_DB
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: username
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: password
+          command:
+            - sh
+            - -c
+            - |
+              psql -v ON_ERROR_STOP=1 -c "insert into votes (voter_id, choice, timestamp) select 'seed-old-' || g, case when g % 2 = 0 then 'cats' else 'dogs' end, now() - interval '10 days' from generate_series(1, 10) g"
+              psql -v ON_ERROR_STOP=1 -c "insert into votes (voter_id, choice, timestamp) select 'seed-new-' || g, 'cats', now() - interval '1 day' from generate_series(1, 5) g"

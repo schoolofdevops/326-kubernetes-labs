@@ -1,0 +1,6 @@
+deployment.apps/worker created
+Waiting for deployment "worker" rollout to finish: 0 of 1 updated replicas are available...
+deployment "worker" successfully rolled out
+pod "worker" deleted from instavote namespace
+NAME                      READY   STATUS    RESTARTS   AGE
+worker-68c986f456-qlcmn   2/2     Running   0          10s

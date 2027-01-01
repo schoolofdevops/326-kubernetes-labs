@@ -1,0 +1,4 @@
+pass  database-service-has-its-name
+pass  worker-is-ready
+pass  vote-is-counted-again
+3/3 checks passed

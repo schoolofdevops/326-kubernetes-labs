@@ -1,0 +1,7 @@
+NAME                          READY   STATUS    RESTARTS   AGE
+pod/result-66485f6885-rk4pd   1/1     Running   0          1s
+
+NAME             TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/result   ClusterIP   10.96.110.68   <none>        80/TCP    1s
+{"timestamp":"2027-01-01T04:32:56.280Z","level":"info","message":"Database initialized","service":"result"}
+{"timestamp":"2027-01-01T04:32:56.283Z","level":"info","message":"Result service started","service":"result","port":"8080","postgres":"db:5432","database":"votes"}

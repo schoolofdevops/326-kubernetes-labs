@@ -1,0 +1,4 @@
+deployment.apps/result created
+service/result created
+Waiting for deployment "result" rollout to finish: 0 of 1 updated replicas are available...
+deployment "result" successfully rolled out
