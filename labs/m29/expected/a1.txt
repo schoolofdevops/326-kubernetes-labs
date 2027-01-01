@@ -1,0 +1,21 @@
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/db       1/1     1            1           20s
+deployment.apps/redis    1/1     1            1           19s
+deployment.apps/result   1/1     1            1           19s
+deployment.apps/vote     3/3     3            3           19s
+deployment.apps/worker   1/1     1            1           19s
+
+NAME                          READY   STATUS    RESTARTS      AGE
+pod/db-7d5cfb7888-jl8wg       1/1     Running   0             19s
+pod/redis-79b77b5469-ksrn4    1/1     Running   0             19s
+pod/result-66485f6885-vbcgz   1/1     Running   1 (16s ago)   19s
+pod/vote-78c8cb8f9f-6wt9m     1/1     Running   0             19s
+pod/vote-78c8cb8f9f-7kcmx     1/1     Running   0             19s
+pod/vote-78c8cb8f9f-wst44     1/1     Running   0             19s
+pod/worker-68c986f456-8nw5n   2/2     Running   0             19s
+
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/db       ClusterIP   10.96.190.211   <none>        5432/TCP   19s
+service/redis    ClusterIP   10.96.8.216     <none>        6379/TCP   19s
+service/result   ClusterIP   10.96.185.161   <none>        80/TCP     19s
+service/vote     ClusterIP   10.96.7.12      <none>        80/TCP     19s

@@ -1,0 +1,21 @@
+Release "pgdb" has been upgraded. Happy Helming!
+NAME: pgdb
+LAST DEPLOYED: Fri Jan  1 05:45:41 2027
+NAMESPACE: instavote
+STATUS: deployed
+REVISION: 6
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+USER-SUPPLIED VALUES:
+resources:
+  requests:
+    cpu: 50m
+    memory: 256Mi
+settings:
+  existingSecret: db-credentials
+  superuser:
+    secretKey: username
+  superuserPassword:
+    secretKey: password
+storage:
+  requestedSize: 1Gi

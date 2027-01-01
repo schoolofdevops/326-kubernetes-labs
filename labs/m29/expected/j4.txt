@@ -1,0 +1,5 @@
+Chart.yaml
+README.md
+RELEASENOTES.md
+templates
+values.yaml

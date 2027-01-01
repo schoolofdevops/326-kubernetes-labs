@@ -1,0 +1,7 @@
+NAME: pgdb
+LAST DEPLOYED: Fri Jan  1 05:44:11 2027
+NAMESPACE: instavote
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None

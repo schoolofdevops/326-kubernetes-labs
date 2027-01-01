@@ -1,1 +1,4 @@
-pod/vote-7b79c758df-8krt2 condition met
+NAME                    READY   STATUS    RESTARTS   AGE
+vote-7b79c758df-hwzn4   1/1     Running   0          42s
+vote-7b79c758df-hwzn4   0/1     Running   0          47s
+vote-7b79c758df-hwzn4   0/1     Running   1 (1s ago)   88s

@@ -1,0 +1,2 @@
+NAME              READY   STATUS              RESTARTS   AGE
+pgdb-postgres-0   0/1     Init:ErrImagePull   0          3s

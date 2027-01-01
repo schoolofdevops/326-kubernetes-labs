@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"id": "database-pod-ready", "describe": "The chart's pod is ready and the Service has one ready endpoint", "run": "bash labs/m29/check.sh database-ready", "assert": {"matches": "^ready$"}, "hint": "Read kubectl get pods and describe the pod; helm history shows which revision was good"},
+    {"id": "database-image-is-pinned", "describe": "The pod runs docker.io/postgres:17.10", "run": "bash labs/m29/check.sh image", "assert": {"matches": "^pinned$"}, "hint": "helm rollback pgdb <last good revision> -n instavote, then delete the stuck pod"},
+    {"id": "database-answers", "describe": "The database answers through its Service and holds the rows", "run": "bash labs/m29/check.sh rows", "assert": {"matches": "^rows$"}, "hint": "The volume kept the data; the pod must run again"}
+  ]
+}

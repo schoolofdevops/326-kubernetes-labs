@@ -1,0 +1,27 @@
+NAME	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART          	APP VERSION
+pgdb	instavote	1       	2027-01-01 05:44:11.550384949 +0000 UTC	deployed	postgres-1.5.14	17.10      
+NAME: pgdb
+LAST DEPLOYED: Fri Jan  1 05:44:11 2027
+NAMESPACE: instavote
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+RESOURCES:
+==> v1/ConfigMap
+NAME                    DATA   AGE
+pgdb-postgres-scripts   2      37s
+
+==> v1/Service
+NAME            TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+pgdb-postgres   ClusterIP   10.96.75.165   <none>        5432/TCP   37s
+
+==> v1/StatefulSet
+NAME            READY   AGE
+pgdb-postgres   1/1     37s
+
+==> v1/Pod(related)
+NAME              READY   STATUS    RESTARTS   AGE
+pgdb-postgres-0   1/1     Running   0          37s
+
+
+TEST SUITE: None

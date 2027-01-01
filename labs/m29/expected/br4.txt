@@ -1,0 +1,4 @@
+pass  database-pod-ready
+pass  database-image-is-pinned
+pass  database-answers
+3/3 checks passed

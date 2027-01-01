@@ -1,0 +1,1 @@
+helm template pgdb groundhog/postgres --version 1.5.14 -n instavote -f labs/m29/solution/values-db-upgraded.yaml --set resources.requests.memory=512Mi | kubectl diff -n instavote -f - | grep -E '^[+-] +memory'

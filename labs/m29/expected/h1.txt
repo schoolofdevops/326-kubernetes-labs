@@ -1,0 +1,9 @@
+pass  context-is-lab
+pass  release-deployed
+pass  database-pod-ready
+pass  pinned-image-and-upgrade
+pass  data-survived-and-answers
+pass  history-has-rollback-no-password
+pass  application-database-untouched
+pass  five-app-deployments-ready
+8/8 checks passed

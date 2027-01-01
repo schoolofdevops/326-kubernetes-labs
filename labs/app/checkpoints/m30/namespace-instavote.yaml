@@ -1,0 +1,8 @@
+# The namespace that holds the whole application from module 9 on. Every namespace also gets the label
+# kubernetes.io/metadata.name from the API server; the label below is the one the course adds.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: instavote
+  labels:
+    app.kubernetes.io/part-of: instavote

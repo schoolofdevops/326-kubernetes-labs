@@ -1,0 +1,11 @@
+NAME                             READY   AGE
+statefulset.apps/pgdb-postgres   1/1     37s
+
+NAME                  READY   STATUS    RESTARTS   AGE
+pod/pgdb-postgres-0   1/1     Running   0          37s
+
+NAME                    TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/pgdb-postgres   ClusterIP   10.96.75.165   <none>        5432/TCP   37s
+
+NAME                                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-data-pgdb-postgres-0   Bound    pvc-0c29f62f-8873-42d9-a40d-7cf6e1cd53b0   1Gi        RWO            standard       <unset>                 37s

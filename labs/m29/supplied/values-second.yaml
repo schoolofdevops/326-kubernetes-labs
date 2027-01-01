@@ -1,0 +1,12 @@
+# Values of the second release in optional section 3: the same chart, no volume (the data lives as long as the pod), the login from a Secret
+# that the section creates in the second namespace.
+settings:
+  existingSecret: db-credentials
+  superuser:
+    secretKey: username
+  superuserPassword:
+    secretKey: password
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi

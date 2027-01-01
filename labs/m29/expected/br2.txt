@@ -1,0 +1,4 @@
+FAIL  database-pod-ready  (Read kubectl get pods and describe the pod; helm history shows which revision was good)
+FAIL  database-image-is-pinned  (helm rollback pgdb <last good revision> -n instavote, then delete the stuck pod)
+FAIL  database-answers  (The volume kept the data; the pod must run again)
+0/3 checks passed

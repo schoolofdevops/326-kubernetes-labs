@@ -1,0 +1,18 @@
+# Values for the database chart (groundhog/postgres 1.5.14), installed as the release pgdb beside the application.
+# Only what differs from the chart's own defaults goes here: `helm show values groundhog/postgres --version 1.5.14` lists them all.
+
+# The login comes from the Secret db-credentials that the application already uses (module 22). The chart reads the user name and the
+# password from two keys of that Secret, so this file holds no password.
+settings:
+  # TODO 1: name the existing Secret (existingSecret), then the key that holds the user name (superuser: secretKey)
+  # and the key that holds the password (superuserPassword: secretKey). The Secret's keys are username and password.
+
+# A volume of 1Gi, so that the data outlives the pod (the chart turns it into a StatefulSet volume claim template).
+storage:
+  # TODO 2: requestedSize
+
+# What the pod asks the scheduler for. You change the memory request in the upgrade.
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi

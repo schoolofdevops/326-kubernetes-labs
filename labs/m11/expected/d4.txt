@@ -1,2 +1,2 @@
 NAME                    READY   STATUS    RESTARTS     AGE
-vote-7b79c758df-8krt2   0/1     Running   1 (0s ago)   2m4s
+vote-7b79c758df-hwzn4   0/1     Running   1 (1s ago)   88s

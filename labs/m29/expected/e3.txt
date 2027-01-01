@@ -1,0 +1,7 @@
+INSERT 0 1
+ id |     note      
+----+---------------
+  1 | first install
+  2 | after upgrade
+(2 rows)
+

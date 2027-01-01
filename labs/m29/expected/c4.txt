@@ -1,0 +1,6 @@
+kind: ConfigMap
+  name: pgdb-postgres-scripts
+kind: Service
+  name: pgdb-postgres
+kind: StatefulSet
+  name: pgdb-postgres

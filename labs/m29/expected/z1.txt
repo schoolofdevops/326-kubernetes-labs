@@ -1,0 +1,3 @@
+"groundhog" has been removed from your repositories
+NAME	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART          	APP VERSION
+pgdb	instavote	8       	2027-01-01 05:47:00.162580413 +0000 UTC	deployed	postgres-1.5.14	17.10      

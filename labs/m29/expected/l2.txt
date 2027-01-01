@@ -1,0 +1,7 @@
+NAME: pgdb2
+LAST DEPLOYED: Fri Jan  1 05:45:43 2027
+NAMESPACE: instavote-two
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None

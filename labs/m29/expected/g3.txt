@@ -1,0 +1,2 @@
+pod "pgdb-postgres-0" deleted from instavote namespace
+pod/pgdb-postgres-0 condition met

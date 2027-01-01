@@ -1,0 +1,17 @@
+resources: {}
+  # limits:
+  #   cpu: 100m
+  #   memory: 128Mi
+  # requests:
+--
+settings:
+  ## Optional existing secret for the Postgrest superuser
+  existingSecret:
+
+  ## The default postgres superuser (default when nothing is set: "postgres")
+--
+storage:
+  ##  Set persistentVolumenClaimName to reference an existing PVC
+  persistentVolumeClaimName:
+
+  ## Internal volume name and prefix of a created PVC

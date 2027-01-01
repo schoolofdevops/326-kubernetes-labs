@@ -1,0 +1,2 @@
+module 29 is ready: cluster k8s-lab with 4 nodes, all five services of the application in the namespace instavote (no Helm release yet)
+current context: kind-k8s-lab

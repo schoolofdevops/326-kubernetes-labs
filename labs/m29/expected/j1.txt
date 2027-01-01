@@ -1,0 +1,8 @@
+Release "pgdb" has been upgraded. Happy Helming!
+NAME: pgdb
+LAST DEPLOYED: Fri Jan  1 05:45:40 2027
+NAMESPACE: instavote
+STATUS: deployed
+REVISION: 5
+DESCRIPTION: Upgrade complete
+TEST SUITE: None

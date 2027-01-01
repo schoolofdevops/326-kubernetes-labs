@@ -1,0 +1,6 @@
+{
+  "checks": [
+    {"id": "optional-left-nothing", "describe": "The optional sections leave no second release, no second namespace and no misspelled key in the values of pgdb", "run": "bash labs/m29/check.sh optional-clean", "assert": {"matches": "^clean$"}, "hint": "Optional 1: upgrade again with the values file only. Optional 3: helm uninstall pgdb2 -n instavote-two and delete the namespace"},
+    {"id": "optional-release-healthy", "describe": "The release pgdb is still deployed and its database ready", "run": "bash labs/m29/check.sh database-ready", "assert": {"matches": "^ready$"}, "hint": "Run the sections in order; see the Teardown notes in each"}
+  ]
+}

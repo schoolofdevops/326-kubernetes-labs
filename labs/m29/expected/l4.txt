@@ -1,0 +1,2 @@
+release "pgdb2" uninstalled
+namespace "instavote-two" deleted

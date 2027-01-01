@@ -1,0 +1,17 @@
+# The settings of the web front end. The program reads REDIS_HOST, REDIS_PORT and LOG_LEVEL from its environment.
+# REDIS_PORT is written out because a Service named redis makes Kubernetes add a REDIS_PORT of its own to every pod,
+# in a form the program cannot read (tcp://10.96.0.12:6379); a variable that comes from envFrom wins over it.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vote-config
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+data:
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  LOG_LEVEL: INFO

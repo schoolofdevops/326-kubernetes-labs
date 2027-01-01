@@ -1,0 +1,13 @@
+NAME 	NAMESPACE    	REVISION	UPDATED                                	STATUS  	CHART          	APP VERSION
+pgdb 	instavote    	6       	2027-01-01 05:45:41.836827628 +0000 UTC	deployed	postgres-1.5.14	17.10      
+pgdb2	instavote-two	1       	2027-01-01 05:45:43.183169005 +0000 UTC	deployed	postgres-1.5.14	17.10      
+NAME                   READY   STATUS    RESTARTS   AGE
+pod/pgdb2-postgres-0   1/1     Running   0          21s
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/pgdb2-postgres   ClusterIP   10.96.134.106   <none>        5432/TCP   21s
+NAME                  READY   STATUS    RESTARTS   AGE
+pod/pgdb-postgres-0   1/1     Running   0          46s
+
+NAME                    TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/pgdb-postgres   ClusterIP   10.96.75.165   <none>        5432/TCP   113s

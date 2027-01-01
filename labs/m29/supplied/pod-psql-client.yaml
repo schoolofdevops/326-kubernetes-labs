@@ -1,0 +1,33 @@
+# A small client pod for the lab: it has the psql program, finds the chart's database through its Service name and takes the login from the
+# Secret db-credentials (names only here: the values stay in the Secret). The lab runs its queries with kubectl exec into this pod.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: psql-client
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: psql-client
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: lab-tool
+spec:
+  containers:
+    - name: psql
+      image: postgres:17-alpine
+      command: ["sleep", "infinity"]
+      env:
+        - name: PGHOST
+          value: pgdb-postgres
+        - name: PGDATABASE
+          value: instavote
+        - name: PGCONNECT_TIMEOUT
+          value: "5"
+        - name: PGUSER
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: username
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: password
