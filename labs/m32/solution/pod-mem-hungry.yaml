@@ -1,0 +1,33 @@
+# A throwaway pod that keeps adding 10 MB to one shell variable and prints what its control group says each second. It is deleted in Part C.
+# The finished file of the marked gap.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mem-hungry
+  namespace: instavote
+  labels:
+    lab.module: m32
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: grow
+      image: busybox:1.37.0
+      command:
+        - sh
+        - -c
+        - |
+          echo "limit=$(cat /sys/fs/cgroup/memory.max) oom.group=$(cat /sys/fs/cgroup/memory.oom.group)"
+          x=
+          while :; do
+            x="$x`head -c 10000000 /dev/zero | tr -c x x`"
+            echo "held=${#x} current=$(cat /sys/fs/cgroup/memory.current) events: $(tr '\n' ' ' < /sys/fs/cgroup/memory.events)"
+            sleep 1
+          done
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          cpu: 200m
+          memory: 64Mi

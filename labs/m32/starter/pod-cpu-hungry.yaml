@@ -1,0 +1,17 @@
+# A throwaway pod that runs a loop that wants a whole CPU. It is deleted in Part B. Complete the marked gap (the resources of the container).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cpu-hungry
+  namespace: instavote
+  labels:
+    lab.module: m32
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: burn
+      image: busybox:1.37.0
+      command: ["sh", "-c", "while :; do :; done"]
+      resources:
+        # TODO 1: requests cpu 100m and memory 16Mi; limits cpu 200m and memory 32Mi.

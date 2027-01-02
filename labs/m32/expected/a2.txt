@@ -1,0 +1,8 @@
+POD                       RESTARTS   LAST_END
+db-7bd7659dbd-4zhfx       0          <none>
+redis-555b8f5fff-q94ll    0          <none>
+result-67475545f5-mvng5   1          Error
+vote-6f6c5c869f-4c9nw     0          <none>
+vote-6f6c5c869f-hhq26     0          <none>
+vote-6f6c5c869f-xqv8d     0          <none>
+worker-5b6b868476-p5hcn   0          <none>

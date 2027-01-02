@@ -1,0 +1,10 @@
+20000 100000
+usage_usec 139763
+nr_periods 6
+nr_throttled 6
+throttled_usec 459907
+--- 10 seconds later
+usage_usec 2161290
+nr_periods 107
+nr_throttled 107
+throttled_usec 4797165

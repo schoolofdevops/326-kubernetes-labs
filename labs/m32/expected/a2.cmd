@@ -1,0 +1,1 @@
+kubectl get pods -n instavote -l app.kubernetes.io/part-of=instavote -o custom-columns='POD:.metadata.name,RESTARTS:.status.containerStatuses[*].restartCount,LAST_END:.status.containerStatuses[*].lastState.terminated.reason'

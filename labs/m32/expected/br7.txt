@@ -1,0 +1,1 @@
+deployment.apps "report" deleted from instavote namespace

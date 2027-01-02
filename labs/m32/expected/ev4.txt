@@ -1,0 +1,7 @@
+pod/evict-besteffort created
+pod/evict-burstable created
+pod/evict-guaranteed created
+POD                PHASE    REASON
+evict-besteffort   Failed   Evicted
+evict-burstable    Failed   Evicted
+evict-guaranteed   Failed   Evicted

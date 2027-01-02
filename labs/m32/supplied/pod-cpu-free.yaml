@@ -1,0 +1,22 @@
+# The same loop as cpu-hungry with a CPU limit of 1000m (one whole CPU), which a loop in one process cannot pass. Deleted in Part B.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cpu-free
+  namespace: instavote
+  labels:
+    lab.module: m32
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: burn
+      image: busybox:1.37.0
+      command: ["sh", "-c", "while :; do :; done"]
+      resources:
+        requests:
+          cpu: 100m
+          memory: 16Mi
+        limits:
+          cpu: 1000m
+          memory: 32Mi

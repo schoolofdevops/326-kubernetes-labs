@@ -1,0 +1,2 @@
+MemoryPressure True
+[{"effect":"NoSchedule","key":"node.kubernetes.io/unschedulable","timeAdded":"2027-01-02T11:34:24Z"},{"effect":"NoSchedule","key":"node.kubernetes.io/memory-pressure","timeAdded":"2027-01-02T11:37:42Z"}]

@@ -1,0 +1,3 @@
+memory.swap.max: 0
+SwapTotal:             0 kB
+SwapFree:              0 kB

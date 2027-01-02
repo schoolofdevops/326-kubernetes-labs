@@ -1,0 +1,5 @@
+NODE                    MEMORY   DISK    PID
+k8s-lab-control-plane   False    False   False
+k8s-lab-worker          False    False   False
+k8s-lab-worker2         False    False   False
+k8s-lab-worker3         False    False   False

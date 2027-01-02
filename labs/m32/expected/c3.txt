@@ -1,0 +1,4 @@
+limit=67108864 oom.group=1
+held=10000000 current=21168128 events: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+held=20000000 current=41037824 events: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+held=30000000 current=61534208 events: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 

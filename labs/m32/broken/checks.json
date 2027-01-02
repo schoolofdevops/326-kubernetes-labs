@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"id": "report-limit-covers-its-writes", "describe": "The ephemeral-storage limit of the Deployment report is at least 128Mi, enough for the 100 MB its pods write", "run": "bash labs/m32/check.sh report-fits", "assert": {"matches": "^fits$"}, "hint": "kubectl describe pod on an evicted pod quotes the limit the kubelet applied; kubectl get deployment report -n instavote -o jsonpath='{.spec.template.spec.containers[0].resources.limits}'"},
+    {"id": "report-is-running", "describe": "The Deployment report has its pod running and no evicted pod is left", "run": "bash labs/m32/check.sh report-running", "assert": {"matches": "^running$"}, "hint": "After the repair the new pod starts by itself; kubectl delete pods -n instavote --field-selector=status.phase=Failed removes the evicted ones"},
+    {"id": "application-still-ready", "describe": "All five Deployments of the application are ready", "run": "bash labs/m32/check.sh ready", "assert": {"matches": "^ready$"}, "hint": "kubectl get deployments -n instavote"}
+  ]
+}

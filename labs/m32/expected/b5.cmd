@@ -1,0 +1,1 @@
+kubectl exec cpu-free -n instavote -- sh -c 'cat /sys/fs/cgroup/cpu.max; grep -E "^(usage_usec|nr_periods|nr_throttled|throttled_usec)" /sys/fs/cgroup/cpu.stat; sleep 10; echo "--- 10 seconds later"; grep -E "^(usage_usec|nr_periods|nr_throttled|throttled_usec)" /sys/fs/cgroup/cpu.stat'

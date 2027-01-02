@@ -1,0 +1,4 @@
+node/k8s-lab-worker3 uncordoned
+pod "evict-besteffort" deleted from instavote namespace
+pod "evict-burstable" deleted from instavote namespace
+pod "evict-guaranteed" deleted from instavote namespace

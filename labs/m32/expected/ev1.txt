@@ -1,0 +1,11 @@
+node/k8s-lab-worker3 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-xf7b2, kube-system/kube-proxy-xp2x9
+evicting pod instavote/worker-5b6b868476-p5hcn
+evicting pod instavote/result-67475545f5-mvng5
+evicting pod instavote/vote-6f6c5c869f-hhq26
+evicting pod instavote/redis-555b8f5fff-q94ll
+pod/redis-555b8f5fff-q94ll evicted
+pod/vote-6f6c5c869f-hhq26 evicted
+pod/worker-5b6b868476-p5hcn evicted
+pod/result-67475545f5-mvng5 evicted
+node/k8s-lab-worker3 drained

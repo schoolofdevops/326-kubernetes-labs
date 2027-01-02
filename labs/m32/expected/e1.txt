@@ -1,0 +1,5 @@
+vote: since start throttled 48 of 137 periods; last 3 s throttled 0 of 4; memory peak 86286336 of limit 268435456 bytes
+result: since start throttled 25 of 435 periods; last 3 s throttled 0 of 27; memory peak 27127808 of limit 268435456 bytes
+redis: since start throttled 1 of 839 periods; last 3 s throttled 1 of 31; memory peak 17645568 of limit 134217728 bytes
+db: since start throttled 99 of 245 periods; last 3 s throttled 0 of 6; memory peak 87527424 of limit 536870912 bytes
+worker: since start throttled 0 of 68 periods; last 3 s throttled 0 of 5; memory peak 14123008 of limit 134217728 bytes

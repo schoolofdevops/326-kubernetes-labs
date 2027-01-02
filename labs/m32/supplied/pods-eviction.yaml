@@ -1,0 +1,63 @@
+# Three throwaway pods for the eviction section, all placed on the node k8s-lab-worker3 (nodeName skips the scheduler): one with no resources (BestEffort),
+# one with a 64Mi request and a 512Mi limit (Burstable), one with a request equal to its limit (Guaranteed). Each one holds about 150 MB of memory.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: evict-besteffort
+  namespace: instavote
+  labels:
+    lab.module: m32
+spec:
+  nodeName: k8s-lab-worker3
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: hold
+      image: busybox:1.37.0
+      command: ["sh", "-c", "x=`head -c 150000000 /dev/zero | tr -c x x`; echo held=${#x}; sleep 3600"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: evict-burstable
+  namespace: instavote
+  labels:
+    lab.module: m32
+spec:
+  nodeName: k8s-lab-worker3
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: hold
+      image: busybox:1.37.0
+      command: ["sh", "-c", "x=`head -c 150000000 /dev/zero | tr -c x x`; echo held=${#x}; sleep 3600"]
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          cpu: 500m
+          memory: 512Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: evict-guaranteed
+  namespace: instavote
+  labels:
+    lab.module: m32
+spec:
+  nodeName: k8s-lab-worker3
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: hold
+      image: busybox:1.37.0
+      command: ["sh", "-c", "x=`head -c 150000000 /dev/zero | tr -c x x`; echo held=${#x}; sleep 3600"]
+      resources:
+        requests:
+          cpu: 50m
+          memory: 400Mi
+        limits:
+          cpu: 50m
+          memory: 400Mi

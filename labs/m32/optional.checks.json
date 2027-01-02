@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"id": "optional-demos-removed", "describe": "The pods and the Deployment of the optional sections are deleted", "run": "bash labs/m32/check.sh demos-gone", "assert": {"matches": "^gone$"}, "hint": "kubectl delete pods -l lab.module=m32 -n instavote; kubectl delete deployment report -n instavote"},
+    {"id": "optional-nodes-normal", "describe": "Every node is Ready and schedulable, has no memory-pressure taint, and no kubelet keeps the memory eviction threshold of the lab", "run": "bash labs/m32/check.sh nodes-normal", "assert": {"matches": "^normal$"}, "hint": "Put the kubelet file back from its .orig copy (the end of the eviction section), restart the kubelet and run kubectl uncordon on every node"},
+    {"id": "optional-app-unchanged", "describe": "The application still declares every request and limit and all Deployments are ready", "run": "bash labs/m32/check.sh declared && bash labs/m32/check.sh ready", "assert": {"matches": "ready$"}, "hint": "The optional sections use throwaway pods only; run labs/m32/setup.sh to put the application back"}
+  ]
+}

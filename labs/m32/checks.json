@@ -1,0 +1,13 @@
+{
+  "checks": [
+    {"id": "context-is-lab", "describe": "The current kubectl context is kind-k8s-lab", "run": "kubectl config current-context", "assert": {"matches": "^kind-k8s-lab$"}, "hint": "Switch with kubectl config use-context kind-k8s-lab"},
+    {"id": "every-container-declares", "describe": "Every container, init container and sidecar of the application's pods still has a CPU and memory request and limit", "run": "bash labs/m32/check.sh declared", "assert": {"matches": "^declared$"}, "hint": "Run labs/m32/setup.sh to put the application back as the lab starts"},
+    {"id": "qos-classes", "describe": "The database pod is Guaranteed; the web front end, queue, worker and results page are Burstable", "run": "bash labs/m32/check.sh qos", "assert": {"matches": "^classes$"}, "hint": "Module 31's values are in labs/app/base; labs/m32/setup.sh applies them"},
+    {"id": "limits-are-enforced", "describe": "The kernel inside the web front end enforces the limits of its spec (cpu.max quota 50000, memory.max 268435456)", "run": "bash labs/m32/check.sh limits-enforced", "assert": {"matches": "^enforced$"}, "hint": "Part A: kubectl exec deploy/vote -- cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max"},
+    {"id": "application-not-killed", "describe": "No container of the application was last ended as OOMKilled", "run": "bash labs/m32/check.sh not-killed", "assert": {"matches": "^none$"}, "hint": "kubectl describe pod names the container; the demonstrations of Parts B and C use throwaway pods only"},
+    {"id": "deployments-ready", "describe": "All five Deployments are ready and the web front end runs three pods", "run": "bash labs/m32/check.sh ready", "assert": {"matches": "^ready$"}, "hint": "kubectl get deployments -n instavote; kubectl describe pod on a Pending pod names the reason"},
+    {"id": "nothing-pending", "describe": "No pod of the namespace is waiting for a node", "run": "bash labs/m32/check.sh no-pending", "assert": {"matches": "^none$"}, "hint": "kubectl get pods -n instavote --field-selector=status.phase=Pending"},
+    {"id": "demo-pods-removed", "describe": "The throwaway pods of Parts B and C are deleted", "run": "bash labs/m32/check.sh demos-gone", "assert": {"matches": "^gone$"}, "hint": "kubectl delete pods -l lab.module=m32 -n instavote"},
+    {"id": "vote-is-counted", "describe": "One vote through the web front end is counted by the results page", "run": "bash labs/m32/check.sh proof", "assert": {"matches": "^counted$"}, "hint": "Check the pods with kubectl get pods -n instavote; a pod that was killed for memory is restarted, a Pending pod is not running"}
+  ]
+}

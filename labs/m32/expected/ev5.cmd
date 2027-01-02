@@ -1,0 +1,1 @@
+kubectl get events -n instavote --field-selector reason=Evicted -o json | jq -r '.items | map(select(.involvedObject.name | startswith("evict-"))) | sort_by(.lastTimestamp)[] | "\(.involvedObject.name): \(.message)"'

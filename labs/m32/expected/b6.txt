@@ -1,0 +1,2 @@
+pod "cpu-hungry" deleted from instavote namespace
+pod "cpu-free" deleted from instavote namespace

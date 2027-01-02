@@ -1,0 +1,4 @@
+pass  report-limit-covers-its-writes
+pass  report-is-running
+pass  application-still-ready
+3/3 checks passed

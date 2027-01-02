@@ -1,0 +1,2 @@
+pod "mem-hungry" deleted from instavote namespace
+pod "mem-steady" deleted from instavote namespace

@@ -1,0 +1,4 @@
+FAIL  report-limit-covers-its-writes  (kubectl describe pod on an evicted pod quotes the limit the kubelet applied; kubectl get deployment report -n instavote -o jsonpath='{.spec.template.spec.containers[0].resources.limits}')
+FAIL  report-is-running  (After the repair the new pod starts by itself; kubectl delete pods -n instavote --field-selector=status.phase=Failed removes the evicted ones)
+pass  application-still-ready
+1/3 checks passed

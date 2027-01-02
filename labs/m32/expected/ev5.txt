@@ -1,0 +1,3 @@
+evict-besteffort: The node was low on resource: memory. Threshold quantity: 31213Mi, available: 31872824Ki. Container hold was using 344Ki, request is 0, has larger consumption of memory. 
+evict-burstable: The node was low on resource: memory. Threshold quantity: 31213Mi, available: 31856340Ki. 
+evict-guaranteed: The node was low on resource: memory. Threshold quantity: 31213Mi, available: 31868996Ki. 

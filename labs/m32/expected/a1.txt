@@ -1,0 +1,4 @@
+50000 100000
+268435456
+nr_periods 81
+nr_throttled 48
