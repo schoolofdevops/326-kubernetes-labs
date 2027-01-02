@@ -1,0 +1,3 @@
+pod "vote-demo-7qsdg" deleted from instavote namespace
+pod "vote-demo-dp5v2" deleted from instavote namespace
+No resources found in instavote namespace.

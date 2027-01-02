@@ -1,5 +1,5 @@
 deployment.apps/vote patched
 NAME              DESIRED   CURRENT   READY   AGE
-vote-68bb65894c   3         3         3       4m45s
+vote-68bb65894c   3         3         3       4m32s
 vote-7487ddc998   0         0         0       21s
-vote-d95554644    0         0         0       53s
+vote-d95554644    0         0         0       52s

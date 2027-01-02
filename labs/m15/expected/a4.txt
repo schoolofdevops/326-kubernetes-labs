@@ -1,6 +1,6 @@
-pod "vote-68bb65894c-l4bd5" deleted from instavote namespace
+pod "vote-68bb65894c-4tmm5" deleted from instavote namespace
 NAME                    READY   STATUS              RESTARTS   AGE
-vote-68bb65894c-c4xlf   0/1     ContainerCreating   0          0s
-vote-68bb65894c-l4bd5   1/1     Terminating         0          20s
-vote-68bb65894c-m2grb   1/1     Running             0          21s
-vote-68bb65894c-r26hr   1/1     Running             0          20s
+vote-68bb65894c-4tmm5   1/1     Terminating         0          19s
+vote-68bb65894c-qmhlx   0/1     ContainerCreating   0          0s
+vote-68bb65894c-vrmnz   1/1     Running             0          19s
+vote-68bb65894c-wzv77   1/1     Running             0          19s

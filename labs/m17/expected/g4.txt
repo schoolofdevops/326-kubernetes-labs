@@ -5,4 +5,4 @@ Waiting for daemon set "node-agent" rollout to finish: 2 out of 4 new pods have 
 Waiting for daemon set "node-agent" rollout to finish: 3 out of 4 new pods have been updated...
 daemon set "node-agent" successfully rolled out
 NAME               READY   STATUS    RESTARTS   AGE
-node-agent-9d4vs   1/1     Running   0          5s
+node-agent-9z76m   1/1     Running   0          6s

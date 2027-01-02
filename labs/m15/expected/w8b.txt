@@ -1,0 +1,2 @@
+orphan: pod/vote-demo-5nj6l
+pod "vote-demo-5nj6l" deleted from instavote namespace

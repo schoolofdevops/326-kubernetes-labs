@@ -2,6 +2,6 @@ replicaset.apps/vote-demo created
 NAME        DESIRED   CURRENT   READY   AGE
 vote-demo   3         3         3       0s
 NAME              OWNER
-vote-demo-nnh44   vote-demo
-vote-demo-p47qz   vote-demo
-vote-demo-xtmtq   vote-demo
+vote-demo-7shmt   vote-demo
+vote-demo-c2rcl   vote-demo
+vote-demo-mj28k   vote-demo

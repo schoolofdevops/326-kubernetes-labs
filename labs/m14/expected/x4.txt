@@ -1,0 +1,2 @@
+NAME                       SHORTNAMES   APIVERSION                   NAMESPACED   KIND
+storageversionmigrations                storagemigration.k8s.io/v1   false        StorageVersionMigration

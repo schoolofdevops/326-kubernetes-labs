@@ -1,9 +1,9 @@
 replicaset.apps/vote-demo created
 replicaset.apps/vote-demo condition met
 NAME                        DESIRED   CURRENT   READY   AGE
-replicaset.apps/vote-demo   3         3         3       2s
+replicaset.apps/vote-demo   3         3         3       1s
 
 NAME                  READY   STATUS    RESTARTS   AGE
-pod/vote-demo-5knwk   1/1     Running   0          2s
-pod/vote-demo-lncjq   1/1     Running   0          2s
-pod/vote-demo-tkqfw   1/1     Running   0          2s
+pod/vote-demo-6zzc4   1/1     Running   0          1s
+pod/vote-demo-nkww2   1/1     Running   0          1s
+pod/vote-demo-qcfv6   1/1     Running   0          1s

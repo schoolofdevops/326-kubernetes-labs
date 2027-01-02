@@ -1,4 +1,4 @@
 daemonset.apps/node-agent patched
 daemonset.apps/node-agent image updated
 NAME         DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR                  AGE
-node-agent   4         4         4       0            4           lab.local/node-agent=enabled   75s
+node-agent   4         4         4       0            4           lab.local/node-agent=enabled   82s

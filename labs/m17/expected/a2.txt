@@ -1,5 +1,5 @@
 NAME               NODE
-kube-proxy-dpkpn   k8s-lab-worker
-kube-proxy-lcq5m   k8s-lab-worker2
-kube-proxy-pq2pj   k8s-lab-worker3
-kube-proxy-v5gjj   k8s-lab-control-plane
+kube-proxy-kd5sq   k8s-lab-worker2
+kube-proxy-kl2dv   k8s-lab-control-plane
+kube-proxy-qdh5t   k8s-lab-worker
+kube-proxy-xp2x9   k8s-lab-worker3

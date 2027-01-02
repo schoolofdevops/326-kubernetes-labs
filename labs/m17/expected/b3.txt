@@ -1,2 +1,2 @@
-Found 3 pods, using pod/node-agent-7h7kn
-node=k8s-lab-worker2 load=3.28 2.31 2.41
+Found 3 pods, using pod/node-agent-6htmd
+node=k8s-lab-worker load=4.50 2.76 1.90

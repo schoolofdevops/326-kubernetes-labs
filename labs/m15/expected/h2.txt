@@ -1,4 +1,4 @@
 NAME              OWNER    READY
-vote-demo-nnh44   <none>   true
-vote-demo-p47qz   <none>   true
-vote-demo-xtmtq   <none>   true
+vote-demo-7shmt   <none>   true
+vote-demo-c2rcl   <none>   true
+vote-demo-mj28k   <none>   true

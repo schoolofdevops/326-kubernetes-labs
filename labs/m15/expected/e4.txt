@@ -1,4 +1,4 @@
 NAME              NAME_LABEL   OWNER
-vote-demo-j7zgp   vote-demo    vote-demo
-vote-demo-lncjq   vote-demo    vote-demo
-vote-demo-tkqfw   vote-demo    vote-demo
+vote-demo-58nxx   vote-demo    vote-demo
+vote-demo-nkww2   vote-demo    vote-demo
+vote-demo-qcfv6   vote-demo    vote-demo

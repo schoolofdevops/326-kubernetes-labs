@@ -1,5 +1,5 @@
 ==> deleting node k8s-lab-worker4
 node "k8s-lab-worker4" deleted
 ==> removing the container k8s-lab-worker4
-node k8s-lab-worker4 is gone
+Error response from daemon: cannot remove container "/k8s-lab-worker4": could not kill: tried to kill container, but did not receive an exit event
 4

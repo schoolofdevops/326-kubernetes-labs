@@ -1,7 +1,7 @@
 NAME         DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR                  AGE
-node-agent   4         4         4       1            4           lab.local/node-agent=enabled   79s
+node-agent   4         4         4       1            4           lab.local/node-agent=enabled   86s
 NAME               NODE                    IMAGE            READY
-node-agent-nt7bp   k8s-lab-worker          busybox:1.36.1   true
-node-agent-pqrcj   k8s-lab-control-plane   busybox:1.37.0   true
-node-agent-td2w8   k8s-lab-worker2         busybox:1.37.0   true
-node-agent-tdx4d   k8s-lab-worker3         busybox:1.37.0   true
+node-agent-b57qj   k8s-lab-worker2         busybox:1.37.0   true
+node-agent-lcptb   k8s-lab-worker          busybox:1.36.1   true
+node-agent-nqrbh   k8s-lab-control-plane   busybox:1.37.0   true
+node-agent-sv2tp   k8s-lab-worker3         busybox:1.37.0   true

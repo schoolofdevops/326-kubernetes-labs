@@ -1,6 +1,7 @@
 deployment.apps/vote configured
 TOTAL  READY  UNAVAILABLE  UPDATED
+3     3     <none>   3
 4     3     1     1
+4     4     <none>   1
 4     3     1     2
-4     4     <none>   2
 4     3     1     3

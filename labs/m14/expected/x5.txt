@@ -1,0 +1,1 @@
+{"name":"storagemigration.k8s.io","versions":["v1"],"preferred":"v1"}

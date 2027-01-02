@@ -1,0 +1,5 @@
+NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/vote   3/3     3            3           53s
+
+NAME                              DESIRED   CURRENT   READY   AGE
+replicaset.apps/vote-68bb65894c   3         3         3       53s

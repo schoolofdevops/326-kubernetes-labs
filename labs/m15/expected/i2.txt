@@ -1,5 +1,4 @@
-pod/vote-bare condition met
 NAME        DESIRED   CURRENT   READY   AGE
-vote-demo   3         3         3       7s
+vote-demo   3         3         3       3s
 LAST SEEN   TYPE     REASON             OBJECT                 MESSAGE
-2s          Normal   SuccessfulDelete   replicaset/vote-demo   Deleted pod: vote-bare
+0s          Normal   SuccessfulDelete   replicaset/vote-demo   Deleted pod: vote-bare

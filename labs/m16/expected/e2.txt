@@ -3,8 +3,8 @@ Waiting for deployment "vote" rollout to finish: 1 out of 3 new replicas have be
 Waiting for deployment "vote" rollout to finish: 1 out of 3 new replicas have been updated...
 Waiting for deployment "vote" rollout to finish: 1 out of 3 new replicas have been updated...
 error: timed out waiting for the condition
-NAME                    READY   STATUS         RESTARTS   AGE
-vote-54b768647f-gg646   1/1     Running        0          36s
-vote-54b768647f-k7wjm   1/1     Running        0          60s
-vote-54b768647f-qcfr2   1/1     Running        0          33s
-vote-86c66d65cc-4d5xz   0/1     ErrImagePull   0          30s
+NAME                    READY   STATUS             RESTARTS   AGE
+vote-54b768647f-45dxw   1/1     Running            0          36s
+vote-54b768647f-99cms   1/1     Running            0          60s
+vote-54b768647f-d86dc   1/1     Running            0          33s
+vote-86c66d65cc-t57cf   0/1     ImagePullBackOff   0          30s

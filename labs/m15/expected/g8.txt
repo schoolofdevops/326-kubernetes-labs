@@ -1,5 +1,5 @@
 replicaset.apps "vote-guard" deleted from instavote namespace
-pod/vote-guard-986vs condition met
-pod/vote-guard-9j549 condition met
+pod/vote-guard-2dm22 condition met
+pod/vote-guard-d8b5x condition met
 NAME     READY   STATUS    RESTARTS   AGE
-worker   2/2     Running   0          64s
+worker   2/2     Running   0          57s

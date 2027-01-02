@@ -20,8 +20,13 @@ restore() {
     [[ "$($K get pods $N -l app.kubernetes.io/name=vote -o json | jq '[.items[] | select(.metadata.deletionTimestamp != null)] | length')" == 0 ]] && return 0; sleep 1
   done; return 1
 }
+# A rollout that reuses an old ReplicaSet copies that ReplicaSet's change-cause annotation back to the Deployment.
+# If the Deployment had none when the check started, take away what the check's own rollouts put back.
+CAUSE='{.metadata.annotations.kubernetes\.io/change-cause}'
+had_cause="$(field "$CAUSE")"
+trap '[[ -z "$had_cause" && -n "$(field "$CAUSE")" ]] && $K annotate deployment vote $N kubernetes.io/change-cause- >/dev/null 2>&1' EXIT
 case "${1:-}" in
-  rollout)   # surge 1 and unavailable 0: never fewer than 3 ready pods, never more than 4 pods; undo returns to the old image
+  rollout)  # surge 1 and unavailable 0: never fewer than 3 ready pods, never more than 4 pods; undo returns to the old image
     restore || { echo "not at the start state"; exit 0; }
     $K apply -f "$SOL" >/dev/null
     min=9; max=0

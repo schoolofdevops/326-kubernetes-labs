@@ -1,2 +1,2 @@
 node.kubernetes.io/not-ready node.kubernetes.io/unreachable node.kubernetes.io/disk-pressure node.kubernetes.io/memory-pressure node.kubernetes.io/pid-pressure node.kubernetes.io/unschedulable
-{"key":"metadata.name","operator":"In","values":["k8s-lab-worker2"]}
+{"key":"metadata.name","operator":"In","values":["k8s-lab-worker"]}

@@ -1,0 +1,4 @@
+pod: pod/vote-68bb65894c-qmhlx
+vote-68bb65894c-vrmnz ready=true
+vote-68bb65894c-wzv77 ready=true
+vote-68bb65894c-qmhlx ready=true

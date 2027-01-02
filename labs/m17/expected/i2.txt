@@ -1,9 +1,9 @@
-NAME                    STATUS   ROLES           AGE   VERSION
-k8s-lab-control-plane   Ready    control-plane   12h   v1.38.0
-k8s-lab-worker          Ready    <none>          12h   v1.38.0
-k8s-lab-worker2         Ready    <none>          12h   v1.38.0
-k8s-lab-worker3         Ready    <none>          12h   v1.38.0
-k8s-lab-worker4         Ready    <none>          24s   v1.38.0
+NAME                    STATUS   ROLES           AGE    VERSION
+k8s-lab-control-plane   Ready    control-plane   2d8h   v1.38.0
+k8s-lab-worker          Ready    <none>          2d8h   v1.38.0
+k8s-lab-worker2         Ready    <none>          2d8h   v1.38.0
+k8s-lab-worker3         Ready    <none>          2d8h   v1.38.0
+k8s-lab-worker4         Ready    <none>          26s    v1.38.0
 NAME               READY   STATUS    RESTARTS   AGE
-kindnet-pzplb      1/1     Running   0          24s
-kube-proxy-6kwxk   1/1     Running   0          24s
+kindnet-c7h49      1/1     Running   0          26s
+kube-proxy-zg549   1/1     Running   0          26s

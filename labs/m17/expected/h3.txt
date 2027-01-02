@@ -1,5 +1,5 @@
-pod "node-agent-knl7m" deleted from instavote namespace
-pod/node-agent-nt7bp condition met
-pod/node-agent-pqrcj condition met
-pod/node-agent-td2w8 condition met
-pod/node-agent-tdx4d condition met
+pod "node-agent-rlccz" deleted from instavote namespace
+pod/node-agent-b57qj condition met
+pod/node-agent-lcptb condition met
+pod/node-agent-nqrbh condition met
+pod/node-agent-sv2tp condition met
