@@ -1,0 +1,4 @@
+ partition | copies 
+-----------+--------
+(0 rows)
+
