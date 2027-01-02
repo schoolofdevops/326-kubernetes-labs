@@ -32,6 +32,13 @@ spec:
           restartPolicy: Always
           command: ["tail"]
           args: ["-F", "/shared/worker.log"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 50m
+              memory: 32Mi
           volumeMounts:
             - name: shared
               mountPath: /shared
@@ -43,6 +50,13 @@ spec:
             - |
               until nc -z -w 2 db 5432; do echo "waiting for db:5432"; sleep 2; done
               echo "db:5432 accepts connections"
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 50m
+              memory: 32Mi
       containers:
         - name: worker
           image: localhost:5001/instavote/worker:v1
@@ -73,6 +87,13 @@ spec:
           ports:
             - name: health
               containerPort: 8081
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
           volumeMounts:
             - name: shared
               mountPath: /shared

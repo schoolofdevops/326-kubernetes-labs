@@ -1,0 +1,12 @@
+deployment.apps/filler scaled
+Waiting for deployment "filler" rollout to finish: 0 of 3 updated replicas are available...
+Waiting for deployment "filler" rollout to finish: 2 of 3 updated replicas are available...
+deployment "filler" successfully rolled out
+Name:               k8s-lab-control-plane
+  cpu                850m (21%)  0 (0%)
+Name:               k8s-lab-worker
+  cpu                1650m (41%)  500m (12%)
+Name:               k8s-lab-worker2
+  cpu                1885m (47%)  1100m (27%)
+Name:               k8s-lab-worker3
+  cpu                1900m (47%)  750m (18%)

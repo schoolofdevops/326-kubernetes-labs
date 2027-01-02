@@ -1,0 +1,25 @@
+# A throwaway pod with resources set once for the whole pod (spec.resources, stable in v1.38). Its two containers declare nothing themselves.
+# Deleted at the end of the optional section.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: qos-pod-level
+  namespace: instavote
+  labels:
+    lab.module: m31
+spec:
+  terminationGracePeriodSeconds: 1
+  resources:
+    requests:
+      cpu: 200m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+  containers:
+    - name: first
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+    - name: second
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]

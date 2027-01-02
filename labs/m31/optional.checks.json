@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "id": "optional-demos-removed",
+      "describe": "The pods of the optional sections are deleted",
+      "run": "bash labs/m31/check.sh demos-gone",
+      "assert": {
+        "matches": "^gone$"
+      },
+      "hint": "kubectl delete pods -l lab.module=m31 -n instavote"
+    },
+    {
+      "id": "optional-app-unchanged",
+      "describe": "The application still declares every request and limit",
+      "run": "bash labs/m31/check.sh declared",
+      "assert": {
+        "matches": "^declared$"
+      },
+      "hint": "The optional sections use throwaway pods only; apply labs/m31/solution and the supplied files again"
+    }
+  ]
+}

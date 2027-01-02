@@ -1,0 +1,23 @@
+# A throwaway pod with a memory limit of 64Mi that asks for more memory than that. Only this pod is affected: the limit is enforced in its own
+# control group. It is deleted at the end of Part F.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mem-demo
+  namespace: instavote
+  labels:
+    lab.module: m31
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: grow
+      image: busybox:1.37.0
+      command: ["sh", "-c", "x=`head -c 100000000 /dev/zero | tr -c x x`; echo ${#x}"]
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          cpu: 200m
+          memory: 64Mi

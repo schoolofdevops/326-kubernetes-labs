@@ -1,0 +1,130 @@
+# The web front end after module 31 (requests and limits, module 31 on top of module 24): a change to its ConfigMap rolls it. The pod template carries the annotation checksum/vote-config,
+# the first 12 characters of the SHA-256 of configmap-vote.yaml; when the file changes the hash changes, the template changes and the
+# Deployment replaces its pods one at a time. Helm and Kustomize compute such a hash for you; here it is written by hand
+# (shasum -a 256 configmap-vote.yaml | cut -c1-12). Everything else is as module 23 left it: five variables from the downward API,
+# a memory limit, a projected /etc/vote, the rolling update strategy, the three probes of module 11, the hooks and the 20 second grace
+# period. The Secret db-credentials is not given to this Deployment: the web front end does not talk to the database.
+# A Service named redis makes Kubernetes put a variable called REDIS_PORT into every new pod, in a form the program cannot read:
+# the ConfigMap sets REDIS_PORT explicitly, and a variable from envFrom wins over the one the Service adds.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote
+  namespace: instavote
+  labels:
+    app.kubernetes.io/name: vote
+    app.kubernetes.io/part-of: instavote
+    app.kubernetes.io/component: frontend
+    app.kubernetes.io/version: v3
+  annotations:
+    runbook: https://wiki.lab.local/instavote/vote
+    owner: web team, reachable at web@lab.local
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vote
+  template:
+    metadata:
+      annotations:
+        checksum/vote-config: "0bf07e74116e"
+      labels:
+        app.kubernetes.io/name: vote
+        app.kubernetes.io/part-of: instavote
+        app.kubernetes.io/component: frontend
+        app.kubernetes.io/version: v3
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: vote
+          image: localhost:5001/instavote/vote:v3
+          envFrom:
+            - configMapRef:
+                name: vote-config
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: POD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: "metadata.labels['app.kubernetes.io/version']"
+            - name: MEMORY_LIMIT_MIB
+              valueFrom:
+                resourceFieldRef:
+                  resource: limits.memory
+                  divisor: 1Mi
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+              ephemeral-storage: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+              ephemeral-storage: 256Mi
+          ports:
+            - containerPort: 8080
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - sh
+                  - -c
+                  - echo '{"message":"postStart hook ran"}' > /proc/1/fd/1
+            preStop:
+              sleep:
+                seconds: 10
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 3
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          volumeMounts:
+            - name: config
+              mountPath: /etc/vote
+              readOnly: true
+      volumes:
+        - name: config
+          projected:
+            sources:
+              - configMap:
+                  name: vote-config
+              - downwardAPI:
+                  items:
+                    - path: podinfo/labels
+                      fieldRef:
+                        fieldPath: metadata.labels
+                    - path: podinfo/memory_limit_mib
+                      resourceFieldRef:
+                        containerName: vote
+                        resource: limits.memory
+                        divisor: 1Mi

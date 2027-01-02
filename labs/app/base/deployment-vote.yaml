@@ -1,4 +1,4 @@
-# The web front end after module 24: a change to its ConfigMap rolls it. The pod template carries the annotation checksum/vote-config,
+# The web front end after module 31 (requests and limits, module 31 on top of module 24): a change to its ConfigMap rolls it. The pod template carries the annotation checksum/vote-config,
 # the first 12 characters of the SHA-256 of configmap-vote.yaml; when the file changes the hash changes, the template changes and the
 # Deployment replaces its pods one at a time. Helm and Kustomize compute such a hash for you; here it is written by hand
 # (shasum -a 256 configmap-vote.yaml | cut -c1-12). Everything else is as module 23 left it: five variables from the downward API,
@@ -69,8 +69,14 @@ spec:
                   resource: limits.memory
                   divisor: 1Mi
           resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+              ephemeral-storage: 64Mi
             limits:
+              cpu: 500m
               memory: 256Mi
+              ephemeral-storage: 256Mi
           ports:
             - containerPort: 8080
           lifecycle:

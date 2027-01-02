@@ -1,0 +1,12 @@
+Name:               k8s-lab-control-plane
+  cpu                850m (21%)  0 (0%)
+  memory             220Mi (0%)  170Mi (0%)
+Name:               k8s-lab-worker
+  cpu                150m (3%)   500m (12%)
+  memory             434Mi (1%)  512Mi (1%)
+Name:               k8s-lab-worker2
+  cpu                385m (9%)   1100m (27%)
+  memory             744Mi (2%)  1226Mi (3%)
+Name:               k8s-lab-worker3
+  cpu                400m (10%)  750m (18%)
+  memory             946Mi (2%)  1Gi (3%)

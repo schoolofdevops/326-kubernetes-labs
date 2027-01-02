@@ -1,0 +1,4 @@
+pass  cpu-request-fits-a-node
+pass  vote-ready-again
+pass  no-pod-waiting
+3/3 checks passed

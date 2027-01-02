@@ -1,0 +1,6 @@
+8
+NODE                    CPU
+k8s-lab-control-plane   4
+k8s-lab-worker          4
+k8s-lab-worker2         4
+k8s-lab-worker3         4

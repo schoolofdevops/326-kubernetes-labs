@@ -1,0 +1,3 @@
+guaranteed: class Guaranteed, oom_score_adj -997
+burstable: class Burstable, oom_score_adj 998
+besteffort: class BestEffort, oom_score_adj 1000

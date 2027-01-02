@@ -1,0 +1,1 @@
+kubectl get pod -n instavote -l app.kubernetes.io/name=worker -o json | jq -r '.items[0].spec | (.initContainers[], .containers[]) | [.name, .resources.requests.cpu, .resources.requests.memory, .resources.limits.cpu, .resources.limits.memory] | @tsv'

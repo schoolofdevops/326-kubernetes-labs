@@ -1,0 +1,9 @@
+pass  context-is-lab
+pass  every-container-declares
+pass  qos-classes
+pass  vote-storage-declared
+pass  deployments-ready
+pass  nothing-pending
+pass  demo-pods-removed
+pass  vote-is-counted
+8/8 checks passed

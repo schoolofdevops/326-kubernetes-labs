@@ -1,0 +1,6 @@
+pod/qos-guaranteed created
+pod/qos-burstable created
+pod/qos-besteffort created
+pod/qos-guaranteed condition met
+pod/qos-burstable condition met
+pod/qos-besteffort condition met

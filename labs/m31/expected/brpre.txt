@@ -1,0 +1,4 @@
+FAIL  cpu-request-fits-a-node  (kubectl get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].resources.requests.cpu}'; the scheduler event names what no node has)
+FAIL  vote-ready-again  (After the repair the rollout finishes by itself: kubectl rollout status deployment/vote -n instavote)
+FAIL  no-pod-waiting  (The Pending pod of the failed rollout is replaced once the request fits)
+0/3 checks passed

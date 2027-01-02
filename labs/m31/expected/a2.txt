@@ -1,0 +1,5 @@
+NODE                    CPU   MEMORY       STORAGE
+k8s-lab-control-plane   4     32748936Ki   120956592128
+k8s-lab-worker          4     32748936Ki   120956592128
+k8s-lab-worker2         4     32748936Ki   120956592128
+k8s-lab-worker3         4     32748936Ki   120956592128

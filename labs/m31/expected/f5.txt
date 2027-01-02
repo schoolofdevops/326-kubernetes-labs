@@ -1,0 +1,2 @@
+pod "cpu-demo" deleted from instavote namespace
+pod "mem-demo" deleted from instavote namespace

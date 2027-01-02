@@ -1,0 +1,1 @@
+kubectl get pods -n instavote -o custom-columns='POD:.metadata.name,QOS:.status.qosClass,CPU_REQUEST:.spec.containers[0].resources.requests.cpu,MEMORY_LIMIT:.spec.containers[0].resources.limits.memory'

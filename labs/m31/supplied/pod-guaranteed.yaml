@@ -1,0 +1,21 @@
+# A throwaway pod that only sleeps, used to compare QoS classes. Deleted at the end of the optional section.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: qos-guaranteed
+  namespace: instavote
+  labels:
+    lab.module: m31
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: sleeper
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+      resources:
+        requests:
+          cpu: 100m
+          memory: 64Mi
+        limits:
+          cpu: 100m
+          memory: 64Mi

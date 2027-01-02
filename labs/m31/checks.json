@@ -1,0 +1,12 @@
+{
+  "checks": [
+    {"id": "context-is-lab", "describe": "The current kubectl context is kind-k8s-lab", "run": "kubectl config current-context", "assert": {"matches": "^kind-k8s-lab$"}, "hint": "Switch with kubectl config use-context kind-k8s-lab"},
+    {"id": "every-container-declares", "describe": "Every container, init container and sidecar of the application's pods has a CPU and memory request and limit", "run": "bash labs/m31/check.sh declared", "assert": {"matches": "^declared$"}, "hint": "Parts C and D: complete TODO 1 in the vote starter and TODO 1 to 3 in the worker starter, then apply them and the supplied files"},
+    {"id": "qos-classes", "describe": "The database pod is Guaranteed; the web front end, queue, worker and results page are Burstable", "run": "bash labs/m31/check.sh qos", "assert": {"matches": "^classes$"}, "hint": "Part D: the database's requests must equal its limits for CPU and memory; every other container must have at least one request and not all equal"},
+    {"id": "vote-storage-declared", "describe": "The web front end asks for and is limited in ephemeral storage", "run": "bash labs/m31/check.sh vote-storage", "assert": {"matches": "^storage$"}, "hint": "Part C: TODO 1 includes ephemeral-storage in requests and in limits"},
+    {"id": "deployments-ready", "describe": "All five Deployments are ready and the web front end runs three pods", "run": "bash labs/m31/check.sh ready", "assert": {"matches": "^ready$"}, "hint": "kubectl get deployments -n instavote; kubectl describe pod on a Pending pod names the reason"},
+    {"id": "nothing-pending", "describe": "No pod of the namespace is waiting for a node", "run": "bash labs/m31/check.sh no-pending", "assert": {"matches": "^none$"}, "hint": "Part E: scale the web front end back to 3 replicas"},
+    {"id": "demo-pods-removed", "describe": "The throwaway pods of Part F are deleted", "run": "bash labs/m31/check.sh demos-gone", "assert": {"matches": "^gone$"}, "hint": "kubectl delete pod cpu-demo mem-demo -n instavote"},
+    {"id": "vote-is-counted", "describe": "One vote through the web front end is counted by the results page", "run": "bash labs/m31/check.sh proof", "assert": {"matches": "^counted$"}, "hint": "Check the pods with kubectl get pods -n instavote; a pod that was killed for memory is restarted, a Pending pod is not running"}
+  ]
+}

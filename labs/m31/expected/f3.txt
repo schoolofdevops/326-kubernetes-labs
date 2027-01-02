@@ -1,0 +1,2 @@
+pod/mem-demo created
+pod/mem-demo condition met

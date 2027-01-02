@@ -1,0 +1,15 @@
+POD                       QOS          STOPPING
+db-7bd7659dbd-82hrl       Guaranteed   <none>
+db-7d5cfb7888-5cqzm       BestEffort   2027-01-01T18:38:08Z
+redis-555b8f5fff-ddcwj    Burstable    <none>
+redis-79b77b5469-zxmdw    BestEffort   2027-01-01T18:38:13Z
+result-66485f6885-jc6wl   BestEffort   2027-01-01T18:37:50Z
+result-67475545f5-mbzpr   Burstable    <none>
+vote-6f6c5c869f-7s72j     Burstable    <none>
+vote-6f6c5c869f-gtzlv     Burstable    <none>
+vote-6f6c5c869f-kc4sv     Burstable    <none>
+vote-78c8cb8f9f-8vv72     Burstable    2027-01-01T18:37:54Z
+vote-78c8cb8f9f-9h2kt     Burstable    2027-01-01T18:37:30Z
+vote-78c8cb8f9f-tjdvh     Burstable    2027-01-01T18:37:45Z
+worker-5b6b868476-bncxg   Burstable    <none>
+worker-68c986f456-gntms   BestEffort   2027-01-01T18:38:32Z

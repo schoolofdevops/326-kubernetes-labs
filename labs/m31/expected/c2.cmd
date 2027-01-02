@@ -1,0 +1,1 @@
+kubectl get pods -n instavote -l app.kubernetes.io/name=vote -o custom-columns='POD:.metadata.name,QOS:.status.qosClass,CPU_REQUEST:.spec.containers[0].resources.requests.cpu,CPU_LIMIT:.spec.containers[0].resources.limits.cpu,MEMORY_REQUEST:.spec.containers[0].resources.requests.memory,MEMORY_LIMIT:.spec.containers[0].resources.limits.memory,STOPPING:.metadata.deletionTimestamp'

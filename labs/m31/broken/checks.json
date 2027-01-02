@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"id": "cpu-request-fits-a-node", "describe": "The web front end's CPU request is no larger than one node offers", "run": "bash labs/m31/check.sh requests-sane", "assert": {"matches": "^sane$"}, "hint": "kubectl get deployment vote -n instavote -o jsonpath='{.spec.template.spec.containers[0].resources.requests.cpu}'; the scheduler event names what no node has"},
+    {"id": "vote-ready-again", "describe": "All five Deployments are ready and the web front end runs three pods", "run": "bash labs/m31/check.sh ready", "assert": {"matches": "^ready$"}, "hint": "After the repair the rollout finishes by itself: kubectl rollout status deployment/vote -n instavote"},
+    {"id": "no-pod-waiting", "describe": "No pod is Pending after the repair", "run": "bash labs/m31/check.sh no-pending", "assert": {"matches": "^none$"}, "hint": "The Pending pod of the failed rollout is replaced once the request fits"}
+  ]
+}

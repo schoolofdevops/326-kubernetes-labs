@@ -1,0 +1,2 @@
+pod/cpu-demo created
+pod/cpu-demo condition met

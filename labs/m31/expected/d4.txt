@@ -1,0 +1,3 @@
+log-shipper	10m	16Mi	50m	32Mi
+wait-for-db	10m	16Mi	50m	32Mi
+worker	50m	64Mi	200m	128Mi

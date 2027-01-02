@@ -1,0 +1,7 @@
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+vote   3/3     1            3           7m35s
+NAME                    READY   STATUS    RESTARTS   AGE
+vote-6f6c5c869f-7s72j   1/1     Running   0          3m37s
+vote-6f6c5c869f-gtzlv   1/1     Running   0          3m52s
+vote-6f6c5c869f-kc4sv   1/1     Running   0          4m11s
+vote-75888c58c9-dpb5x   0/1     Pending   0          1s

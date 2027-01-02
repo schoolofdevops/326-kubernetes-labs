@@ -179,3 +179,20 @@ remove_cnpg_operator() {
   fi
   return 0
 }
+
+# delete_cnpg_clusters: deletes every custom resource of the type Cluster (postgresql.cnpg.io) in every namespace and waits until the
+# Cluster objects, and the pods and volume claims they own, are gone. The operator must still be running: it is what finishes the deletion.
+# A namespace that still holds a Cluster and its volume claims does not finish terminating after the operator is removed (S179), so
+# call this before deleting a namespace that may hold one. Safe to run when the type or the operator is not there (returns 0).
+# Added by m31 (S179).
+delete_cnpg_clusters() {
+  kubectl get crd clusters.postgresql.cnpg.io >/dev/null 2>&1 || return 0
+  kubectl delete clusters.postgresql.cnpg.io --all --all-namespaces --wait=true --timeout=5m >&2 || true
+  local end=$((SECONDS + 600))
+  while [[ -n "$(kubectl get clusters.postgresql.cnpg.io --all-namespaces -o name 2>/dev/null)" \
+        || -n "$(kubectl get pods,pvc --all-namespaces -l cnpg.io/cluster -o name 2>/dev/null)" ]]; do
+    if (( SECONDS >= end )); then log "the database clusters or their pods and volume claims are still there"; return 1; fi
+    sleep 2
+  done
+  return 0
+}

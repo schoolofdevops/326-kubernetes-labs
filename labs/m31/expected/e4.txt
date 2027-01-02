@@ -1,0 +1,9 @@
+deployment.apps/filler scaled
+NAME                      READY   STATUS              RESTARTS   AGE   IP             NODE              NOMINATED NODE   READINESS GATES
+filler-569cccb545-d7lfr   0/1     Pending             0          10s   <none>         <none>            <none>           <none>
+filler-569cccb545-f4l96   1/1     Running             0          11s   10.244.1.67    k8s-lab-worker3   <none>           <none>
+filler-569cccb545-fszt9   1/1     Running             0          11s   10.244.2.93    k8s-lab-worker2   <none>           <none>
+filler-569cccb545-h8vgn   0/1     ContainerCreating   0          10s   <none>         k8s-lab-worker    <none>           <none>
+filler-569cccb545-lm5vh   1/1     Running             0          11s   10.244.3.160   k8s-lab-worker    <none>           <none>
+filler-569cccb545-rjc6l   0/1     ContainerCreating   0          10s   <none>         k8s-lab-worker3   <none>           <none>
+filler-569cccb545-vls5m   0/1     ContainerCreating   0          10s   <none>         k8s-lab-worker2   <none>           <none>

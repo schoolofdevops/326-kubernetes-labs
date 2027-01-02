@@ -1,0 +1,7 @@
+POD                     QOS         CPU_REQUEST   CPU_LIMIT   MEMORY_REQUEST   MEMORY_LIMIT   STOPPING
+vote-6f6c5c869f-7s72j   Burstable   50m           500m        128Mi            256Mi          <none>
+vote-6f6c5c869f-gtzlv   Burstable   50m           500m        128Mi            256Mi          <none>
+vote-6f6c5c869f-kc4sv   Burstable   50m           500m        128Mi            256Mi          <none>
+vote-78c8cb8f9f-8vv72   Burstable   <none>        <none>      256Mi            256Mi          2027-01-01T18:37:54Z
+vote-78c8cb8f9f-9h2kt   Burstable   <none>        <none>      256Mi            256Mi          2027-01-01T18:37:30Z
+vote-78c8cb8f9f-tjdvh   Burstable   <none>        <none>      256Mi            256Mi          2027-01-01T18:37:45Z

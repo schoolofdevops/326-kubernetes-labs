@@ -1,0 +1,4 @@
+pod "qos-besteffort" deleted from instavote namespace
+pod "qos-burstable" deleted from instavote namespace
+pod "qos-guaranteed" deleted from instavote namespace
+pod "qos-pod-level" deleted from instavote namespace

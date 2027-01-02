@@ -1,0 +1,22 @@
+# A throwaway pod that uses as much CPU as it can, with a CPU limit of 100m (one tenth of a core). It reads no data and is deleted at the end of Part F.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cpu-demo
+  namespace: instavote
+  labels:
+    lab.module: m31
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: burn
+      image: busybox:1.37.0
+      command: ["sh", "-c", "while :; do :; done"]
+      resources:
+        requests:
+          cpu: 50m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 32Mi
